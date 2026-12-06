@@ -1,168 +1,102 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Ben Bathen's Concept Drawings</title>
-    <meta charset="utf-8">
-    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
-		
-		I love 3D animation whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
-    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
-    <meta name="copyright" content="Copyright © 2015 ">
-    <meta name="author" content="Benjamin Bathen">
-
-    <link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen> 
-    <link rel="stylesheet" href="../CSS/header_style.css">
-    <script src="https://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-    <script src="../js/galleryFunctions.js"></script>
-    <script src="../js/dropdown_script.js"></script>
-	<script>
-	$(document).ready(function(){
-		MM_preloadImages('../images/GalleryNavIcons/3DSTILLS_RO.gif',
-		'../images/GalleryNavIcons/CONCEPT_RO.gif',
-		'../images/GalleryNavIcons/DRAWING_RO.gif',
-		'../images/GalleryNavIcons/VIDEO_RO.gif',
-		'../images/GalleryImages/Concept/SpaceShip_03.jpg',
-		'../images/GalleryImages/Concept/SnakeMonster.jpg',
-		'../images/GalleryImages/Concept/Guard.jpg',
-		'../images/GalleryImages/Concept/Grimace.jpg',
-		'../images/GalleryImages/Concept/2pointShip.jpg',
-		'../images/GalleryImages/Concept/ABguy.jpg',
-		'../images/GalleryImages/Concept/Guard2.jpg',
-		'../images/GalleryImages/Concept/SkeletonFront.jpg',
-		'../images/GalleryImages/Concept/Cruiser.jpg',
-		'../images/GalleryImages/Concept/Skeletonside.jpg',
-		'../images/GalleryImages/Concept/creature_02.jpg',
-		'../images/GalleryImages/Concept/creature_04.jpg',
-		'../images/GalleryImages/Concept/mr_pickles.jpg',
-		'../images/GalleryImages/Concept/HornedBunny.jpg');
-	});
-	</script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen â€” Concept Art</title>
+	<meta name="description" content="Concept drawings, character designs, vehicles, and creature sketches by Ben Bathen.">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/pages.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
+	<script src="/js/gallery_viewer.js" defer></script>
 </head>
 
 <body>
+	<!--#include virtual="/includes/header.html" -->
 
+	<main class="page-shell">
+		<header class="page-hero">
+			<p class="editorial-kicker">Gallery &middot; Character &amp; Vehicle Design</p>
+			<h1 class="page-title">Concept Art</h1>
+			<p class="page-lead">
+				Original concept sketches for spacecraft, creatures, and characters. Click any thumbnail or use arrow keys to browse.
+			</p>
+			<nav class="gallery-subnav" aria-label="Gallery categories">
+				<a class="gallery-tab" href="/galleryPages/web_development.shtml">Web Development</a>
+				<a class="gallery-tab" href="/galleryPages/stills.shtml">3D Stills</a>
+				<a class="gallery-tab is-active" href="/galleryPages/concept.shtml" aria-current="page">Concept</a>
+				<a class="gallery-tab" href="/galleryPages/drawings.shtml">Drawings</a>
+				<a class="gallery-tab" href="/galleryPages/movies.shtml">Videos</a>
+			</nav>
+		</header>
 
+		<section class="gallery-workspace" aria-label="Concept art viewer">
+			<div class="gallery-stage-card">
+				<div class="gallery-stage-frame">
+					<img id="gallery-stage-img" class="gallery-stage-img" src="/images/GalleryImages/Concept/2pointShip.jpg" alt="2-Point Ship Concept" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+				</div>
+				<div class="gallery-stage-bar">
+					<div class="gallery-stage-meta">
+						<span id="gallery-stage-title" class="gallery-stage-title">2-Point Ship</span>
+						<span id="gallery-stage-counter" class="gallery-stage-counter">01 / 14</span>
+					</div>
+					<div class="gallery-stage-controls">
+						<button type="button" id="gallery-prev" class="stage-nav-btn">&larr; Prev</button>
+						<button type="button" id="gallery-next" class="stage-nav-btn">Next &rarr;</button>
+					</div>
+				</div>
+			</div>
 
-        <!--#include virtual="/includes/header.html" -->
+			<aside class="gallery-thumbs-panel" aria-label="Concept thumbnails">
+				<p class="thumbs-heading">14 Concepts</p>
+				<div class="gallery-thumb-grid">
+					<button type="button" class="gallery-thumb-btn is-active" data-full-src="/images/GalleryImages/Concept/2pointShip.jpg" data-title="2-Point Ship"><img src="/images/GalleryImages/Concept/icons/2pointShip.jpg" alt="2-Point Ship" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/ABguy.jpg" data-title="AB Guy"><img src="/images/GalleryImages/Concept/icons/ABguy.jpg" alt="AB Guy" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/Cruiser.jpg" data-title="Cruiser"><img src="/images/GalleryImages/Concept/icons/Cruiser.jpg" alt="Cruiser" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/Grimace.jpg" data-title="Grimace"><img src="/images/GalleryImages/Concept/icons/Grimace.jpg" alt="Grimace" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/Guard.jpg" data-title="Guard Concept"><img src="/images/GalleryImages/Concept/icons/Guard.jpg" alt="Guard Concept" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/Guard2.jpg" data-title="Guard Concept 02"><img src="/images/GalleryImages/Concept/icons/Guard2.jpg" alt="Guard Concept 02" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/SkeletonFront.jpg" data-title="Skeleton Front"><img src="/images/GalleryImages/Concept/icons/SkeletonFront.jpg" alt="Skeleton Front" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/Skeletonside.jpg" data-title="Skeleton Side"><img src="/images/GalleryImages/Concept/icons/Skeletonside.jpg" alt="Skeleton Side" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/SnakeMonster.jpg" data-title="Snake Monster"><img src="/images/GalleryImages/Concept/icons/SnakeMonster.jpg" alt="Snake Monster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/SpaceShip_03.jpg" data-title="Spaceship 03"><img src="/images/GalleryImages/Concept/icons/SpaceShip_03.jpg" alt="Spaceship 03" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/creature_02.jpg" data-title="Creature 02"><img src="/images/GalleryImages/Concept/icons/creature_02.jpg" alt="Creature 02" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/creature_04.jpg" data-title="Creature 04"><img src="/images/GalleryImages/Concept/icons/creature_04.jpg" alt="Creature 04" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/mr_pickles.jpg" data-title="Mr. Pickles"><img src="/images/GalleryImages/Concept/icons/mr_pickles.jpg" alt="Mr. Pickles" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-full-src="/images/GalleryImages/Concept/HornedBunny.jpg" data-title="Horned Bunny"><img src="/images/GalleryImages/Concept/icons/HornedBunny.jpg" alt="Horned Bunny" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+				</div>
+			</aside>
+		</section>
 
-        <table id="galleryTable">
-            <tr>
-                <td></td>
-                <td rowspan="4"><img src="../images/GalleryImages/Concept/2pointShip.jpg" width="500" height="375" name="galleryImage"></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td height="320">
-                    <table width="100%" border="0" cellpadding="0" cellspacing="0">
-                        <tr>
-                            <td width="32" height="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/2pointShip.jpg',1)"><img src="../images/GalleryImages/Concept/icons/2pointShip.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td width="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/ABguy.jpg',1)"><img src="../images/GalleryImages/Concept/icons/ABguy.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td width="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/Cruiser.jpg',1)"><img src="../images/GalleryImages/Concept/icons/Cruiser.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td width="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/Grimace.jpg',1)"><img src="../images/GalleryImages/Concept/icons/Grimace.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td height="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/Guard.jpg',1)"><img src="../images/GalleryImages/Concept/icons/Guard.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td>
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/Guard2.jpg',1)"><img src="../images/GalleryImages/Concept/icons/Guard2.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td>
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/SkeletonFront.jpg',1)"><img src="../images/GalleryImages/Concept/icons/SkeletonFront.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td>
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/Skeletonside.jpg',1)"><img src="../images/GalleryImages/Concept/icons/Skeletonside.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td height="32">
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/SnakeMonster.jpg',1)"><img src="../images/GalleryImages/Concept/icons/SnakeMonster.jpg" width="32" height="32" border="0"></a>
-                            </td>
-                            <td>
-                                <a href="javascript:;" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/SpaceShip_03.jpg','Image5','','../images/GalleryImages/Concept/SpaceShip_03.jpg',1)"><img src="../images/GalleryImages/Concept/icons/SpaceShip_03.jpg" width="32" height="32" border="0" name="Image5"></a>
-                            </td>
-                            <td><img src="../images/GalleryImages/Concept/icons/creature_02.jpg" width="32" height="32" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/creature_02.jpg',1)"></td>
-                            <td><img src="../images/GalleryImages/Concept/icons/creature_04.jpg" width="32" height="32" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/creature_04.jpg',1)"></td>
-                        </tr>
-                        <tr>
-                            <td height="32"><img src="../images/GalleryImages/Concept/icons/mr_pickles.jpg" width="32" height="32" onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/mr_pickles.jpg',1)"></td>
-                            <td onClick="MM_swapImage('galleryImage','','../images/GalleryImages/Concept/HornedBunny.jpg',1)"><img src="../images/GalleryImages/Concept/icons/HornedBunny.jpg" width="32" height="32"></td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                        <tr>
-                            <td height="32">&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                            <td>&nbsp;</td>
-                        </tr>
-                    </table>
-                </td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td height="11"></td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td height="27"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-        </table>
+		<footer class="page-footer">
+			<p class="footer-note">Ben Bathen &middot; Concept Art</p>
+			<div class="footer-links">
+				<a href="/galleryPages/stills.shtml">3D Stills</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/galleryPages/drawings.shtml">Drawings</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/galleryPages/movies.shtml">Videos</a>
+			</div>
+		</footer>
+	</main>
 
-    <map name="Map">
-        <area shape="rect" coords="241,18,293,57" href="../index.html">
-        <area shape="rect" coords="298,19,351,57" href="stills.html">
-        <area shape="rect" coords="356,18,408,56" href="../resume.html">
-        <area shape="rect" coords="413,19,466,56" href="../scripts.html">
-        <area shape="rect" coords="471,19,523,55" href="../links.html">
-        <area shape="rect" coords="528,19,581,55" href="../tutorial.html">
-        <area shape="rect" coords="585,18,637,55" href="../contact.htm">
-    </map>
-
+	<div id="gallery-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-caption" hidden>
+		<div class="lightbox-backdrop" data-lightbox-close></div>
+		<figure class="lightbox-dialog">
+			<button type="button" class="lightbox-close" data-lightbox-close aria-label="Close enlarged image">
+				<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+					<path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" />
+				</svg>
+			</button>
+			<img id="gallery-lightbox-img" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer">
+			<figcaption id="gallery-lightbox-caption" class="lightbox-caption"></figcaption>
+		</figure>
+	</div>
 </body>
 
 </html>

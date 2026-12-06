@@ -1,36 +1,618 @@
-/* css classes for the tutorial page below... */
-#tutIMG{
-	position: absolute;
-	left: 50%;
-	top: 30%;
-	transform: translate(-50%, -50%);
-	padding: 16px;
+:root {
+	--canvas: #0d0f12;
+	--surface: #141820;
+	--surface-elevated: #191e28;
+	--border: rgba(255, 255, 255, 0.09);
+	--border-strong: rgba(255, 255, 255, 0.16);
+	--ink: #f4f4f5;
+	--ink-secondary: #c8cfd9;
+	--ink-muted: #8b94a3;
+	--accent: #e8a45c;
+	--accent-soft: rgba(232, 164, 92, 0.14);
+	--code-bg: rgba(255, 255, 255, 0.07);
+	--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.tutorialTbl{
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, 0%);
-	width: 75% !important;
-	background-color: black;
-	z-index: -1000;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
-.tutorialTbl td
-{
-	font-size: 15px;
-	text-align: left;
-	color: silver;
-	border: 1px solid black;
-	font-family: myFirstFont;
+html {
+	background-color: var(--canvas);
+	color: var(--ink);
+	scroll-behavior: smooth;
 }
 
-.tutorialtext
-{
-	font-size: 14px;
-	text-align: left;
-	padding: 5px;
-	font-family: myFirstFont;
-	background-color: #666666;
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	background-color: var(--canvas);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 15.5px;
+	line-height: 1.74;
+	letter-spacing: 0.008em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+.tut-page {
+	max-width: 1160px;
+	margin: 0 auto;
+	padding: 52px 28px 96px;
+}
+
+/* ==========================================================================
+   Editorial Monograph Hero Spread
+   ========================================================================== */
+
+.tut-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(320px, 500px);
+	gap: 48px;
+	align-items: start;
+	padding-bottom: 52px;
+	border-bottom: 1px solid var(--border);
+}
+
+.editorial-kicker {
+	margin: 0 0 14px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--accent);
+}
+
+.tut-title {
+	margin: 0 0 14px;
+	font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	color: var(--ink);
+	text-wrap: balance;
+}
+
+.tut-meta {
+	margin: 0 0 28px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--ink-muted);
+}
+
+.meta-sep {
+	color: rgba(255, 255, 255, 0.28);
+	user-select: none;
+}
+
+.tut-cover {
+	margin: 0;
+}
+
+.tut-cover figcaption {
+	margin-top: 12px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--ink-muted);
+}
+
+/* Bright Matte Art Plate for White-Background Technical Diagrams */
+.plate-light {
+	padding: 14px;
+	border-radius: 12px;
+	background: #f8f9fa;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.plate-light img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+/* Editorial Callout ("Box Out") — Subtle Surface Contrast + Hairline Border */
+.callout-box {
+	padding: 20px 24px;
+	border-radius: 12px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	margin: 24px 0;
+}
+
+.tut-hero .callout-box {
+	margin: 0;
+}
+
+.callout-box--warning {
+	background: rgba(232, 164, 92, 0.07);
+	border-color: rgba(232, 164, 92, 0.28);
+}
+
+.callout-label {
+	margin: 0 0 8px !important;
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	color: var(--accent);
+}
+
+.callout-box p {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.68;
+	color: var(--ink-secondary);
+}
+
+.callout-box a {
+	color: var(--accent);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(232, 164, 92, 0.45);
+	transition: color 150ms ease, border-color 150ms ease;
+}
+
+.callout-box a:hover {
+	color: #f3c48e;
+	border-bottom-color: #f3c48e;
+}
+
+/* ==========================================================================
+   Asymmetrical Reading Layout: Sticky TOC Rail + 68ch Editorial Article
+   ========================================================================== */
+
+.tut-layout {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 740px);
+	gap: 64px;
+	padding-top: 52px;
+	align-items: start;
+}
+
+.tut-toc-sticky {
+	position: sticky;
+	top: 84px;
+}
+
+.toc-title {
+	margin: 0 0 14px;
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--ink-muted);
+}
+
+.toc-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	border-top: 1px solid var(--border);
+	padding-top: 12px;
+}
+
+.toc-nav a {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 7px 10px;
+	border-radius: 7px;
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--ink-muted);
+	text-decoration: none;
+	transition: background-color 140ms ease, color 140ms ease;
+}
+
+.toc-nav a.toc-sub {
+	padding-left: 28px;
+	font-size: 12.5px;
+	font-weight: 400;
+}
+
+.toc-num {
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	color: rgba(232, 164, 92, 0.72);
+	flex-shrink: 0;
+}
+
+.toc-nav a:hover {
+	background: rgba(255, 255, 255, 0.05);
+	color: var(--ink);
+}
+
+.toc-nav a.is-active {
+	background: rgba(232, 164, 92, 0.11);
+	color: var(--ink);
+}
+
+.toc-nav a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+/* ==========================================================================
+   Main Editorial Article Typography & Visual Rhythm
+   ========================================================================== */
+
+.tut-article {
+	min-width: 0;
+}
+
+.tut-section {
+	padding: 0 0 56px;
+	margin-bottom: 56px;
+	border-bottom: 1px solid var(--border);
+	scroll-margin-top: 84px;
+}
+
+.tut-section.tut-credits {
+	margin-bottom: 0;
+	padding-bottom: 44px;
+}
+
+.section-title {
+	margin: 0 0 22px;
+	font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+	font-weight: 700;
+	line-height: 1.24;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+	text-wrap: balance;
+}
+
+.roman-num {
+	font-family: var(--font-mono);
+	font-size: 0.82em;
+	font-weight: 500;
+	color: var(--accent);
+	margin-right: 6px;
+}
+
+.section-lead {
+	font-size: 16.5px;
+	line-height: 1.66;
+	color: var(--ink);
+	margin: 0 0 32px;
+	max-width: 64ch;
+}
+
+.tut-article p {
+	margin: 0 0 18px;
+	max-width: 66ch;
+	color: var(--ink-secondary);
+}
+
+.tut-article p:last-child {
+	margin-bottom: 0;
+}
+
+.tut-article strong {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+/* Inline Technical Code & Hotkeys */
+.tut-article code,
+.tut-cover code {
+	font-family: var(--font-mono);
+	font-size: 0.87em;
+	padding: 2px 6px;
+	border-radius: 5px;
+	background: var(--code-bg);
+	color: #f0c693;
+}
+
+.tut-article kbd {
+	font-family: var(--font-mono);
+	font-size: 0.84em;
+	padding: 2px 7px;
+	border-radius: 5px;
+	background: var(--surface-elevated);
+	border: 1px solid var(--border-strong);
+	color: var(--ink);
+}
+
+/* Headings Hierarchy */
+.sub-heading {
+	margin: 36px 0 16px;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+
+.comparison-block:first-of-type .sub-heading,
+.subsection-block:first-of-type .sub-heading {
+	margin-top: 8px;
+}
+
+.problem-block {
+	padding: 32px 0;
+	border-top: 1px solid var(--border);
+}
+
+.problem-block:first-of-type {
+	padding-top: 8px;
+	border-top: none;
+}
+
+.subsection-block {
+	padding-top: 36px;
+	margin-top: 36px;
+	border-top: 1px solid var(--border);
+	scroll-margin-top: 84px;
+}
+
+.problem-heading {
+	margin: 0 0 14px;
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.34;
+	letter-spacing: -0.012em;
+	color: var(--ink);
+}
+
+.solution-heading {
+	margin: 26px 0 14px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--accent);
+}
+
+.example-file {
+	margin: 0 0 14px !important;
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	color: var(--ink-muted) !important;
+}
+
+/* Lists & Numbered Steps */
+.numbered-points,
+.detailed-steps,
+.step-list,
+.compact-list {
+	margin: 0 0 24px;
+	padding-left: 22px;
+	max-width: 66ch;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	color: var(--ink-secondary);
+}
+
+.numbered-points li::marker,
+.detailed-steps li::marker,
+.step-list li::marker,
+.compact-list li::marker {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	font-weight: 500;
+	color: var(--accent);
+}
+
+.numbered-points li p,
+.detailed-steps li p {
+	margin: 6px 0 12px;
+}
+
+.numbered-points li p:last-child,
+.detailed-steps li p:last-child {
+	margin-bottom: 0;
+}
+
+.step-list {
+	gap: 10px;
+}
+
+/* MEL Scripts Glossary */
+.script-glossary {
+	margin: 20px 0 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.script-entry {
+	display: grid;
+	grid-template-columns: 190px minmax(0, 1fr);
+	gap: 20px;
+	padding: 16px 0;
+	border-top: 1px solid var(--border);
+	align-items: baseline;
+}
+
+.script-entry:last-child {
+	border-bottom: 1px solid var(--border);
+}
+
+.script-entry dt {
+	margin: 0;
+}
+
+.script-entry dd {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.66;
+	color: var(--ink-secondary);
+}
+
+/* Side-by-Side Pros / Cons Comparison */
+.pros-cons-grid {
+	margin-top: 40px;
+	padding-top: 28px;
+	border-top: 1px solid var(--border);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 36px;
+}
+
+.pros-cons-col .sub-heading {
+	margin: 0 0 14px;
+	font-size: 15.5px;
+}
+
+.compact-list {
+	gap: 10px;
+	font-size: 14.5px;
+	line-height: 1.62;
+	margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Framed Technical Figures — Native Resolution Sharpness
+   ========================================================================== */
+
+.tut-figure {
+	margin: 28px 0;
+}
+
+.figure-frame {
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.figure-frame img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+.tut-figure--compact .figure-frame {
+	padding: 20px;
+}
+
+.tut-figure figcaption {
+	margin-top: 10px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--ink-muted);
+}
+
+/* Credits Script List */
+.credits-scripts {
+	list-style: none;
+	margin: 16px 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+}
+
+/* Quiet Footer */
+.tut-footer {
+	padding-top: 36px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: 13px;
+	color: var(--ink-muted);
+}
+
+.footer-note {
+	margin: 0 !important;
+	color: var(--ink-muted) !important;
+}
+
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.footer-links a {
+	color: var(--ink-secondary);
+	text-decoration: none;
+	transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+	color: var(--accent);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1040px) {
+	.tut-hero {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.tut-cover {
+		max-width: 628px;
+	}
+
+	.tut-layout {
+		grid-template-columns: 1fr;
+		gap: 36px;
+		padding-top: 36px;
+	}
+
+	.tut-toc-sticky {
+		position: static;
+		padding: 18px 20px;
+		border-radius: 12px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+	}
+
+	.toc-nav {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px 12px;
+	}
+
+	.toc-nav a.toc-sub {
+		padding-left: 16px;
+	}
+}
+
+@media (max-width: 700px) {
+	.tut-page {
+		padding: 36px 20px 72px;
+	}
+
+	.toc-nav {
+		grid-template-columns: 1fr;
+	}
+
+	.script-entry {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.pros-cons-grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
 }

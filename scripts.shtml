@@ -1,139 +1,207 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>SCRIPTING_EXAMPLES</title>
 	<meta charset="UTF-8">
-	
-    <link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen>
-	<link REL=StyleSheet HREF="/CSS/scripts.css" type="text/css" MEDIA=screen>
-	<link rel="stylesheet" href="/CSS/header_style.css">
-	
-	<script src="https://code.jquery.com/jquery-latest.min.js" ></script>
-	<script src="/js/dropdown_script.js"></script>
-	
-    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
-		
-		I love computer graphics whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
-    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
-    <meta name="copyright" content="Copyright 2015 ">
-    <meta name="author" content="Benjamin Bathen">
-
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen — MEL &amp; Maxscript Tools</title>
+	<meta name="description" content="Custom MEL scripts for Maya, Maxscript tools for 3ds Max, and CodePen WebGL/JS examples by Ben Bathen.">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/pages.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
 </head>
 
 <body>
+	<!--#include virtual="/includes/header.html" -->
 
-        <!--#include virtual="/includes/header.html" -->
-		<div id="codePen">
-			<div class="cntrLnk">
-				<a href='http://codepen.io/benbathen/pen/VPmyWN'>view examples on codepen</a>
+	<main class="page-shell">
+		<header class="page-hero">
+			<p class="editorial-kicker">Technical Art &middot; Maya MEL &amp; 3ds Maxscript</p>
+			<h1 class="page-title">Scripts &amp; Pipeline Tools</h1>
+			<p class="page-lead">
+				Production tools written in MEL and Maxscript for modeling, UV automation, vertex lighting, rigging, and batch asset processing.
+			</p>
+			<div class="hero-actions">
+				<a class="action-btn action-btn--accent" href="https://codepen.io/benbathen/pen/VPmyWN" target="_blank" rel="noopener noreferrer">View Examples on CodePen</a>
+				<a class="action-btn" href="/tutorial.shtml">Read AutoColor Modeling Tutorial</a>
 			</div>
+		</header>
+
+		<div class="scripts-list">
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/makeTree.zip" download>makeTree.zip</a>
+					<span class="script-badge">Maya &middot; MEL + Textures</span>
+				</div>
+				<div>
+					<p class="script-desc">Script to create a simple tree in polygons in Maya. I used NURBS splines to generate the trunk and branches, and the main trunks should be tangent to each other to avoid intersecting polygons. The texture maps can be swapped out on both the leaves and the branches. The texture maps for the leaves and branches are included in the zip file. Displacement can be added to the trunks to get rid of the computer generated look.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/createAngleMorph.ms" download>createAngleMorph.ms</a>
+					<span class="script-badge">3ds Max 2008+ &middot; Maxscript</span>
+				</div>
+				<div>
+					<p class="script-desc">Script to create morph targets between meshes with different index order. This is accomplished by comparing the edges using the dot product function as opposed to the indices of the verts themselves. For 3ds Max 2008 and above. To use the script select a corresponding vertex on each mesh.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/BB_uvTool.zip" download>bb_uvTool.mel (ZIP)</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Move UV shells left, right, up or down in increments of one. Also provides a percentage of the texture map that is used by the selected meshes. Good for convincing programmers that you aren&rsquo;t wasting pixels.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/bb_snapToClosestVert.mel" download>bb_snapToClosestVert.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Snap vertices to the closest vertex on a reference mesh within a given tolerance. Good for making sure polygonal surfaces match up, or for snapping verts to the closest vertex on a high res mesh.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/bb_vertColorSelect.mel" download>bb_vertColorSelect.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Tool for painting vertex lighting. You can adjust the vertex lighting on any component including faces and edges. No need to mess around with pesky vertex faces anymore.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/bb_batchAutomation.mel" download>bb_batchAutomation.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Runs the specified script on a directory full of <code>.mb</code> files and saves the result to an output path.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/vertexBlendShape.mel" download>vertexBlendShape.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Creates blendshapes on a polygonal object using only the vertices that have moved from their position on the original object.</p>
+					<p class="script-credit">Written by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/autoColor.mel" download>autoColor.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Color codes faces on a polygonal object based on the direction of the normal.</p>
+					<p class="script-credit">Written by Ted Forgrave, Concept by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/autoProjection.mel" download>autoProjection.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Works with autoColor to automatically create projections on the faces of a smoothed polygonal object.</p>
+					<p class="script-credit">Written by Ted Forgrave, Concept by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/autoShellAssign.mel" download>autoShellAssign.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Automatically duplicates the shaders created by autoColor to prevent overlapping UVs.</p>
+					<p class="script-credit">Written by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/half.mel" download>half.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Cuts a polygonal object in half by calculating the center point of each face and deleting anything with a negative X coordinate.</p>
+					<p class="script-credit">Written by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/quadChecker.mel" download>quadChecker.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Color codes the faces on a polygonal object based on the number of vertices it contains. Quads are green, triangles are blue, and N-sided faces are red.</p>
+					<p class="script-credit">Written by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/graphFaceMaterials.mel" download>graphFaceMaterials.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Graphs only the material on a selected face. Maya&rsquo;s default graph material button shows every shader on the polygonal object; this only shows the shader assigned to the selected face.</p>
+					<p class="script-credit">Written by Ben Bathen</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/AutoColorDocumentation.zip" download>AutoColorDocumentation.zip</a>
+					<span class="script-badge">Complete Package &middot; ~1.2 MB</span>
+				</div>
+				<div>
+					<p class="script-desc">Complete documentation of how to create UVs on a high res polygonal model using autoColor, autoProjection, and autoShellAssign. Includes all necessary MEL scripts plus example files.</p>
+				</div>
+			</article>
+
+			<article class="script-row">
+				<div class="script-file-col">
+					<a class="script-download" href="/MELscripts/Scripts/bakeToSkin.mel" download>bakeToSkin.mel</a>
+					<span class="script-badge">Maya &middot; MEL</span>
+				</div>
+				<div>
+					<p class="script-desc">Helps to set weights on a high res polygonal mesh. Bakes the weights from a wrap deformer or lattice into a skinCluster on a polygonal mesh.</p>
+					<p class="script-credit">Written by Ben Bathen &middot; Based on a GDC presentation by David Stripinis</p>
+				</div>
+			</article>
 		</div>
 
-        <div class="scriptTable">
-            <div>
-                <div class="scriptTd"><a href="MELscripts/Scripts/makeTree.zip">makeTree.zip</a></div>
-                <div class="scriptDesc">Script to create a simple tree in polygons in Maya. I used NURBS splines to generate the trunk and branches. and the main trunks should be tangent to each other to avoid intersecting polygons. the texture maps can be swapped out on both the leaves and the branches. The texture maps for the leaves and branches are included in the zip file. displacement can be added to the trunks to get rid of the computer generated look.
-                </div>
-            <div>
-
-
-            <div>
-                <div class="scriptTd"><a href="MELscripts/Scripts/createAngleMorph.ms">createAngleMorph.ms</a>
-                    <br/><a href="/movies/createBadIndexMorph/createBadIndexMorph.html">video tutorial</a></div>
-                <div class="scriptDesc">Script to create morph targets between meshes with different index order. This is accomplished by using comparing the edges using the dot product function as opposed to the indeces of the verts themselves. for 3ds Max 2008 and above. To use the script select a corresponding vertex on each mesh.
-                </div>
-            <div>
-
-
-            <div>
-                <div class="scriptTd"><a href="MELscripts/Scripts/BB_uvTool.zip">bb_uvTool.mel</a></div>
-                <div class="scriptDesc">Move UV shells left, right, up or down in increments of one. Also provides a percentage of the texture map that is used by the selected meshes. Good for convincing programmers that you aren't wasting pixels.</div>
-            <div>
-
-            <div>
-                <div class="scriptTd"><a href="MELscripts/Scripts/bb_snapToClosestVert.mel">bb_snapToClosestVert.mel</a></div>
-                <div class="scriptDesc">Snap vertices to the closest vertex on a reference mesh within a given tolerance. Good for making sure polygonal surfaces match up, or for snapping verts to the closest vertex on a high res mesh.</div>
-            <div>
-
-
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/bb_VertColorTool.mel">bb_vertColorTool.mel</a>
-                </div>
-                <div class="scriptDesc">Tool for painting vertex lighting. You can adjust the vertex lighting on any component including faces and edges. No need to mess around with pesky vertex faces anymore.</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/bb_batchAutomation.mel">bb_batchAutomation.mel</a>
-                </div>
-                <div class="scriptDesc">runs the specified script on a directory full of .mb files and saves the result to an output path.</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/vertexBlendShape.mel">vertexBlendShape.mel</a>
-                </div>
-                <div class="scriptDesc">creates blendshapes on a polygonal object using only the vertices that have moved from their postion on the original object.
-                    <br> written by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/autoColor.mel">autoColor.mel</a>
-                </div>
-                <div class="scriptDesc">color codes faces on a polygonal object based on the direction of the normal.
-                    <br> written by Ted Forgrave, Concept by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/autoProjection.mel">autoProjection.mel</a>
-                </div>
-                <div class="scriptDesc">works with autoColor to automatically create projections on the faces of a smoothed polygonal object
-                    <br> written by Ted Forgrave, Concept by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/autoShellAssign.mel">autoShellAssign.mel</a>
-                </div>
-                <div class="scriptDesc">automatically duplicates the shaders created by autocolor to prevent overlapping UVs.
-                    <br> written by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/half.mel">half.mel</a>
-                </div>
-                <div class="scriptDesc">cuts a polygonal object in half by calculating the center point of each face and deleting anything with a negative X coordinate.
-                    <br> written by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/quadChecker.mel">quadChecker.mel</a>
-                </div>
-                <div class="scriptDesc">color codes the faces on a polygonal object based on the number of vertices it contains. Quads are green Triangles are blue and N-sided faces are red.
-                    <br> written by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/graphFaceMaterials.mel">graphFaceMaterial</a>
-                </div>
-                <div class="scriptDesc">graphs the only the material on a selected face. Maya's default graph material button will show every shader on the polygonal object this only shows the shader assigned to the selected face.
-                    <br> written by Ben Bathen</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/AutoColorDocumentation.zip">Documentation.zip</a>
-                </div>
-                <div class="scriptDesc">complete documentation of how to create UVs on a High res Polygonal Model using autoColor, autoProjection and autoShellAssign. Includes all necessary MEL scripts plus example files. 1.19mb</div>
-            <div>
-            <div>
-                <div class="scriptTd">
-                    <a href="MELscripts/Scripts/bakeToSkin.mel">bakeToSkin.mel</a>
-                </div>
-                <div class="scriptDesc">helps to set weights on a high res polygonal mesh. Bakes the weights from a wrap deformer or lattice into a skinCluster on a polygonal mesh.&nbsp;
-                    <br> written by Ben Bathen.&nbsp;&nbsp;&nbsp;Based on a GDC presentation by David Stripinis.
-                </div>
-            <div>
-        </div>
-		<!--#include virtual="/includes/footer.html" -->
+		<footer class="page-footer">
+			<p class="footer-note">Ben Bathen &middot; MEL &amp; Maxscript Tools</p>
+			<div class="footer-links">
+				<a href="/3DFullscreen/demon_fs.shtml">3D Showcase</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/tutorial.shtml">Maya Tutorial</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/resume.shtml">Resume</a>
+			</div>
+		</footer>
+	</main>
 </body>
 
 </html>

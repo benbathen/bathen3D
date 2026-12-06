@@ -1,429 +1,680 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Creating High Res Polygonal Models</title>
-    <meta charset="UTF-8">
-    <link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen></link>
-	<link REL=StyleSheet HREF="/CSS/tutorial.css" type="text/css" MEDIA=screen></link>
-    <link rel="stylesheet" href="/CSS/header_style.css" type="text/css" MEDIA=screen>></link>
-	
-    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-    <script src="../js/dropdown_script.js" type="text/javascript"></script>
-    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
-		
-		I love 3D animation whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
-    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
-    <meta name="copyright" content="Copyright 2015 ">
-    <meta name="author" content="Benjamin Bathen">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Creating High Res Polygonal Models — Ben Bathen</title>
+	<meta name="description" content="Technical Maya tutorial by Ben Bathen on creating high-resolution character models using smoothed polygons, history, projection UVs, and custom MEL scripting.">
+	<meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, Smoothed Polygons, UV Mapping">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/tutorial.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
 </head>
 
 <body>
-    
+	<!--#include virtual="/includes/header.html" -->
 
-        <!--#include virtual="/includes/header.html" -->
+	<main class="tut-page">
+		<!-- Editorial Monograph Hero -->
+		<header class="tut-hero">
+			<div class="tut-hero-text">
+				<p class="editorial-kicker">Maya Character Modeling Tutorial</p>
+				<h1 class="tut-title">Creating High Res Polygonal Models</h1>
+				<p class="tut-meta">
+					<span>By Ben Bathen</span>
+					<span class="meta-sep" aria-hidden="true">&middot;</span>
+					<span>Smoothed Polygons &amp; History</span>
+					<span class="meta-sep" aria-hidden="true">&middot;</span>
+					<span>Custom MEL Pipeline</span>
+				</p>
 
-        <table class="tutorialTbl">
-            <tr >
-                <div id="tutIMG" ><img  alt="" src="images/TutorialImages/IMcover.jpg"></div>
-            </tr>
+				<aside class="callout-box" aria-label="Author's Note">
+					<p class="callout-label">Author&rsquo;s Note</p>
+					<p>
+						Just a short warning, this tutorial is a little bit dated now. For mapping UVs I&rsquo;d recommend using the Unfold 3D program available on <a href="https://www.unfold3d.com" target="_blank" rel="noopener noreferrer">www.Unfold3d.com</a>. I&rsquo;m keeping this page up for now, just because I spent a week holed up in a tiny apartment in Connecticut writing it. It&rsquo;s still a good way of working&mdash;particularly smoothing the model after rigging it.
+					</p>
+				</aside>
+			</div>
 
-            <tr>
-                <td id="tutorialtext">Just a short warning, this tutorial is a little bit dated now, For mapping UVs I'd recommend using the Unfold 3D program available on www.Unfold3d.com. I'm keeping this page up for now, just because I spent a week holed up in a tiny apartment in connecticut writing it. It's still a good way of working. Particularly smoothing the model after rigging it.
-                </td>
-            </tr>
+			<figure class="tut-cover" id="tutIMG">
+				<div class="plate-light">
+					<img
+						src="/images/TutorialImages/IMcover.jpg"
+						alt="Iguana Man character progression from low-resolution wireframe through smooth shading, autoColor UV shader groups, and final texture"
+						width="600"
+						height="336"
+						fetchpriority="high"
+						decoding="async"
+						referrerpolicy="no-referrer"
+					>
+				</div>
+				<figcaption>Fig. 0 &mdash; Progression from wireframe low-res cage to smoothed geometry, autoColor UV projection groups, and final painted texture.</figcaption>
+			</figure>
+		</header>
 
-            <tr>
-                <td class="tutorialtext">
-                    <p>Title: Creating High Res Polygonal Models. </p>
-                    <p>Outline</p>
+		<!-- Two-Column Editorial Layout: Sticky Contents Rail + Reading Column -->
+		<div class="tut-layout">
+			<aside class="tut-toc-rail" aria-label="Tutorial Outline">
+				<div class="tut-toc-sticky">
+					<p class="toc-title">Contents</p>
+					<nav class="toc-nav">
+						<a href="#overview"><span class="toc-num">I.</span> Overview</a>
+						<a href="#smoothed-polygons"><span class="toc-num">II.</span> What Are Smoothed Polygons?</a>
+						<a href="#why-smoothed"><span class="toc-num">III.</span> Why Use Smoothed Polygons?</a>
+						<a href="#technical-problems"><span class="toc-num">IV.</span> Technical Problems &amp; MEL</a>
+						<a href="#mel-scripts" class="toc-sub">MEL Scripts Reference</a>
+						<a href="#automated-process" class="toc-sub">Automated UV Process</a>
+						<a href="#production-pipeline"><span class="toc-num">V.</span> Character Setup &amp; Pipeline</a>
+						<a href="#credits"><span class="toc-num">VI.</span> Credits &amp; Scripts</a>
+					</nav>
+				</div>
+			</aside>
 
-                    <p>I.         Overview<br>
-			II. What Are Smoothed Polygons?<br>
-			III. Why Use Smoothed Polygons?
-                        
-                    </p>
-                    <p>Advantages:
-                        <br> 1. Simplicity
-                        <br> 2. Intuitive interface (no stitching).
-                        <br> 3. Speed of production.
-                        <br> 4. Built in level of detail.
-                        <br> 5. Single texture map for entire character.
-                        <br> 6. All areas of the texture will be proportional to each other.
-                    </p>
-                    <p>Disadvantages:
-                        <br> 1. Requires UV layout
-                        <br> 2. Cannot add or remove edges after laying out UVs with autoColor.
-                        <br> 2. Resolution may not be high enough for some formats.
-                        <br> 3. Less control over tessellating than with other surface types.
-                        <br> 4. Doesn't work well with Maya Fur.
-                        <br> 5. Texture seams.
-                    </p>
-                    <p>IV. What 
-			technical problems are associated with smoothed polygons? How can I use 
-			History and MEL scripting to fix these problems
-                    </p>
-                    <p>Problem 1
-                        <br> Too many vertices to skin the mesh once it is smoothed
-                        <br>
-                        Solution 1
-                        <br> Skin the low res mesh and add a polySmoothFace node after the skinCluster. Any blendShapes must come before the skinCluster
-                    </p>
-                    <p>Problem 2
-                        <br> Poly faces with more than 4 vertices can produce bad results.
-                        <br>
-                        Solution 2
-                        <br> Model using Quads and Triangles.
-                        <br>
-                        <br>
-                        Problem 3
-                        <br> UV distortion occurs after adding the polySmoothFace node.
-                        <br>
-                        Solution 3
-                        <br> Use projection nodes after the polySmoothFace node to lay out UVs on a reference object. Use MEL scripts autoColor, autoProject, and autoShellAssign to speed up the process.
-                    </p>
-                    <p>V. 
-			Handing your model over to a character setup artist.
-                        
-                        
-                        <br> 1. Production pipeline.
-                        <br> 2. Merging the UV reference file with the setup file.
-                        <br> 3. Hiding and locking the UV reference 
-                    </p>
-                </td>
-            </tr>
+			<article class="tut-article">
+				<!-- Section I -->
+				<section class="tut-section" id="overview">
+					<h2 class="section-title"><span class="roman-num">I.</span> Overview</h2>
+					<p>
+						This tutorial will concentrate on how to use smoothed polygonal geometry to create high res models in Maya 4.5. We will be going over the advantages and disadvantages of this type of surface when compared to NURBS or SubD surfaces. We will cover what sorts of technical challenges smoothed polygons present. We will use custom MEL scripts and History to overcome these challenges on your character model. Finally we will cover how to implement this type of modeling in a production pipeline, and I will show some tips on how to work with a character setup artist to merge your final polygonal model and textures into a well organized character reference file.
+					</p>
+				</section>
 
-            <tr>
-                <td class="tutorialtext">
-                    <p >Creating High Res Polygonal Models.</p>
-                    <p>I. Overview</p>
-                    <p>This tutorial will concentrate on how to use smoothed polygonal geometry to create high res models in Maya 4.5. We will be going over the advantages and disadvantages of this type of surface when compared to Nurbs or SubD surfaces. We will cover what sorts of technical challenges smoothed polygons present. We will use custom MEL scripts and History to overcome these challenges on your character model. Finally we will cover how to implement this type of modeling in a production pipeline. And I will show some tips on how to work with a character setup artist to merge your final polygonal model and textures into a well organized character reference file.
-                    </p>
-                    <p>II. What 
-			Are Smoothed Polygons?
-                        <br>
-                        <br> Smoothed Polygons are a low res Polygonal mesh with an adjustable polySmoothFace node in their history. To create smoothed Polygons use the Polygons - Smooth command in the modeling menu set of Maya. A popular technique is to use a low res mesh to control a High res mesh by connecting their shape and smoothing the result. There are also several free MEL scripts available to edit polygons in this manner Such as connectPolyShape by Dirk Bialluch. Or you can simply edit the low res mesh, add the polySmoothFace, and use the deleteInput MEL script to remove the smooth when you want to reedit the low res mesh.
-                    </p>
-                    <p>The resulting mesh is still just polygons. However it will now be much denser and will have a polySmoothFace in it's history. By using the polySmoothFace node you can create a level of detail which would be difficult to attain simply by adding edges manually. You should not move any vertices on the mesh after it has been smoothed.
-                    </p>
-                    <p>Note that there are now 2 different smooth algorithms in Maya 4.5. The exponential setting works best with the scripts we will be using in this tutorial. I will be using the exponential setting for all the examples.
-                    </p>
-                    <p>III. Why 
-			Use Smoothed Polygons?
-                    </p>
-                    <p>Advantages: 
-			
-                        <br> 1. Simplicity.
-                    </p>
-                    <p>Polygons are the oldest type of geometry in 3D computer graphics. What you see is what you get, There is no tessellation or parameterization necessary. It takes less computation to calculate a flat plane made out of polygons than one made out of NURBs.
-                        
-                    </p>
-                    <p>2. Intuitive interface.
-                    </p>
-                    <p>Most artists can pick up modeling in smoothed polygons within a few days. Because the mesh is all one piece tangency between patches is not an issue. Stitching is not necessary. During the modeling process edges and faces can be added or removed quickly and easily. Although it is always a good practice to start out with the general shape of the model and continuously add detail The order in which geometry is created is much less precarious than with a Nurbs model. Where Nurbs Modeling requires a high degree of practice and skill to learn the correct order of steps in Modeling. Modeling in Polygons is more like fighting your way out of a wet paper bag. 
-                    </p>
-                    <p>3. Speed of production.
-                    </p>
-                    <p>Models can be built much quicker in smoothed Polygons than in NURBs patches. Most Character Models take between 1 and 2 days.
-                    </p>
-                    <p>4. Built in level of detail.
-                    </p>
-                    <p>The divisions attribute of Maya's polySmoothFace node can be adjusted at any time. This creates a built in level of detail which can be adjusted depending on the distance from the camera to the model.
-                    </p>
-                    <p> 5. Single texture map for entire character.
-                        <br>
-                        <br> Using a polygonal model allows for the use of a single texture map for the entire character. This makes working on file textures in Photoshop much more simple and intuitive than working on multiple texture maps for a patch model.
-                    </p>
-                    <p>5. All areas of the texture will be proportional to each other.
-                    </p>
-                    <p>Using the custom MEL script autoProject we can keep each shell in the UV texture editor proportional to each other. This keeps the scale of texture maps consistent across the entire surface.
-                    </p>
-                    <p>Disadvantages:
-                        <br> 1. Requires UV layout
-                    </p>
-                    <p>NURBs patches already have UVs embedded into their geometry. Provided that a model is well built in NURBs a texture artist can begin texturing as soon as the modeler hands him the finished model. Before smoothed Polygons can be textured an artist must go in and manually create UVs this generally adds anywhere between a few hours to a few days to the production process.
-                    </p>
-                    <p>2. Resolution may not be high enough for some formats.
-                    </p>
-                    <p>Despite all efforts to pack the UV texture editor tightly and use areas of a map more than once the UV map of a smoothed polygonal model almost always contains Unused space. The result is that Texture maps on a smoothed polygonal model must be larger than maps on a Nurbs model to achieve the same amount of resolution.
-                    </p>
-                    <p>3. High poly count on smooth level 2.
-                    </p>
-                    <p>Using smoothed polygons you have much less control over the smoothness of the mesh than if you used NURBs. On smooth level one the model may appear slightly faceted. Smooth level two however increases the face count on a model exponentially and often overshoots the number of faces that is actually necessary. 
-                    </p>
-                    <p>4. Doesn't work well with Maya Fur.
-                        
-                    </p>
-                    <p>This type of model just doesn't work well with Maya Fur. The ability to brush the fur in an intuitive manner is severely compromised on polygonal models. NURBs models are far superior for use with Maya Fur.
-                    </p>
-                    <p>IV. What technical 
-			problems are associated with smoothed polygons? How can I use History 
-			and MEL scripting to fix these problems</p>
-                    <p>Example File:
-			CylinderSkinExample_01.mb</p>
-                    <p>Problem 1: Too many vertices 
-			to skin the mesh once it is smoothed.
-                    </p>
-                    <p>Once you smooth a polygonal mesh and delete it's history it becomes extremely difficult to bind that geometry to a skeleton. Although it is technically possible to set skin weights on all the vertices of a smoothed mesh it would be extremely labor intensive and inefficient.
-                    </p>
-                    <p>Solution 1: Skin the low 
-			res mesh and add a polySmoothFace node after the skinCluster. Any blendShapes 
-			must come before the skinCluster
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/SkinnedCylinder.jpg"></p>
-                    <p>One solution is to skin the mesh before it is smoothed. This allows the character setup artist to only set weights on the much lighter low res mesh and smooth the geometry when he is done. Any blendShapes must be added before the skinCluster.
-                    </p>
-                    <p>&nbsp;</p>
-                    <p><br>
-			Problem 2: Poly faces with more than 4 vertices can produce bad results.
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/QuadCheckerImage.jpg"></p>
-                    <p>Faces with more than 4 edges or N-sided faces will cause unpredictable results when they are smoothed. Even worse when they are animated they may cause popping in the mesh.
-                        
-                    </p>
-                    <p>
-                        <br>
-                        Solution 2: Model using Quads and Triangles. 
-                    </p>
-                    <p>For this reason it is advantageous to model primarily in Quads and Triangles. Use N-sided faces as sparingly as possible. Definitely try to avoid these faces in areas that will be deforming heavily such as elbows, knees and the area around the mouth. The MEL script quadChecker can be used to color each face on a polygonal object based on its number of edges. Quads are green. Triangles are blue. And N-sided faces are red.
-                        <br>
-                        
-                    </p>
-                    <p>Problem 3: UV distortion 
-			occurs after adding the polySmoothFace node.
-                    </p>
-                    <p>Example file: sphereExample_01.mb</p>
-                    <p ><img alt=""  src="images/TutorialImages/AutoColorImage_01.jpg"></p>
-                    <p>If you look in the UV texture editor when you add a polySmoothFace node to your mesh you may notice that the position of your UVs stays the same and the edges created by the smooth subdivide the preexisting edges. This is a problem. The UVs you now have are confusing in that they look similar to what a good UV set would be. However on closer inspection you will notice that they are no longer an accurate representation of your mesh. The surface you now have is curved while your UVs remain straight. This results in UV distortion. The extent of this distortion can range from very slight to severe depending on the original geometry of your mesh.
-                    </p>
-                    <p>Solution 3: Use projection 
-			nodes after the polySmoothFace node to lay out UVs. Use MEL scripts autoColor, 
-			autoProject, and autoShellAssign to speed up the process.
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/AutoColorImage_02.jpg"></p>
-                    <p>By using polygonal projections after the smooth node we can eliminate this distortion. Because the projections come after the smooth in history they will automatically update when the smooth level is changed. This will create an accurate representation of the surface we will eventually be painting on. It also will create a UV map that will automatically update on any smooth level.
-                    </p>
-                    <p>If the model you are painting on is totally flat this process is going to be easy. You will only need one projection. But how can we deal with a curved model containing faces that point in multiple directions. Won't there be texture stretching in areas that face away from the projection? 
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/AutoColorImage_03.jpg"></p>
-                    <p>We will need multiple projections coming from different directions to eliminate texture stretching. Faces need to have their UVs created by projections coming from the most advantageous angle. Faces with a normal facing down the positive Z axis need to be projected from the positive Z direction. Faces with a normal facing down the negative X axis need to be projected from the negative X direction.
-                    </p>
-                    <p>But how do we determine which faces get included in which projection? We need a way to pick faces on a complex polygonal object and tell Maya which direction we want them to be projected from. A common way to do this is to smooth the model and then select faces on the resulting high res mesh and project onto them. Selecting these faces is difficult because of the density of a smoothed polygonal mesh. In addition the UV map created will function on only one smooth level eliminating the built in level of detail we created by adding the polySmoothFace
-                    </p>
-                    <p>By creating selection sets on the low res model before the polySmoothFace is added we can break up the model into areas which will use different projections. After the model is smoothed these selection sets will include the new faces that result from the originals. It is easier to use this method because there are less faces to select on the low res model. Because the selection sets will update when the smooth level of the mesh changes the built in level of detail is preserved.
-                    </p>
-                    <p>A disadvantage of using regular selection sets is that there is no quick way of telling which faces are included in the set without selecting it. For this reason it is advantageous to use a special type of set called a shader group to make our selections. The main advantage of shader groups is that they are linked to a shader which can change the color of the faces in the shaded view. This can give artists a quick visual representation of which faces are included in which set. Assigning a shader to a face automatically forces that face into the shaders corresponding shader group. Also a single face can only be contained in a single shader group. Assigning it to another shader removes it from it's current shader group. This is an excellent way to set up face selections to be used with projections.
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/AutoColorImage_04.jpg"></p>
-                    <p>Manual process for laying 
-			out UVs on high res polygonal models using shader groups as selection 
-			sets.
-                        <br> 1. Assign different colored shaders to the low res mesh based on which direction they are facing
-                    </p>
-                    <p>2. Smooth the mesh to level two using the polySmoothFace
-                    </p>
-                    <p>3. Select the contents of each shaderGroup one at a time and project onto it from the most advantageous direction.
-                        
-                    </p>
-                    <p>
-                        <br> 4. Set the polySmoothFace.divisions attribute back down to zero
-                    </p>
-                    <p>
-                        <br> 5. Select the projections one at a time and move them apart. Try to pack the shells in as tightly as possible.
-                    </p>
-                    <p>
-                        <br> 6. Assign a single shader to the entire mesh at the object level.
-                    </p>
-                    <p>
-                        <br> 7. Delete unused nodes.
-                    </p>
-                    <p>
-                        <br> This process works fine and can definitely be used to create UVs on smoothed polygonal characters. However going through and assigning shaders to each face on a model by hand is labor intensive and monotonous at best. Creating projections from these shaders one at a time again is repetitive and slow. By using MEL to do these tasks for us we can spend more time painting textures and less time laying out UVs.
-                    </p>
-                    <p>Mel scripts for laying out 
-			UVs:
-                    </p>
-                    <p>autoColor:
-                    </p>
-                    <p>Creates six shaders Xpositive, XNegative, Ypositive, Ynegative, Zpositive, and Znegative. Automatically evaluates the direction of the normal for each face on a polygonal object and assigns one of six shaders to that face based on the results. 
-                    </p>
-                    <p>autoShellAssign:</p>
-                    <p>Breaks up the shaders created by autoColor. Creates a separate shader for each shell on a polygonal object. Retains the color information which will be used to direct the projections created by autoProjection
-                    </p>
-                    <p>autoProjection:</p>
-                    <p>Automatically projects the faces in each autoColor shaderGroup based on the direction determined by the shader. For example faces in the Xpositive shader Group are projected from the X positive direction.
-                    </p>
-                    <p>GraphFaceMaterials:</p>
-                    <p>Graphs the material on a polygonal face. Maya's default Graph Materials button will graph all the shaders on a polygonal object even if only one face is selected. This script graphs only the materials on the selected faces.
-                    </p>
-                    <p>scrollUp:</p>
-                    <p>Selects the next projection in the history of a polygonal object.
-                    </p>
-                    <p>scrollDown:</p>
-                    <p>Selects the previous projection in the history of a polygonal object.
-                    </p>
-                    <p>selectProjection:</p>
-                    <p>Selects the autoColor projection that a face belongs to. Select a single face on the shell you want to move. Execute selectProjection. The shell's corresponding projection is selected.
-                        
-                    </p>
-                    <p>Automated Process for Laying 
-			out UVs on high res polygonal models using custom MEL scripts.
-                    </p>
-                    <p>Example File: PrimitiveMan_Example_01.mb</p>
-                    <p><img alt=""  src="images/TutorialImages/autoColorProcess.jpg"></p>
-                    <p>1. Run autoColor on the 
-			low res polygonal mesh. This will assign color coded shaders to the faces of the polygonal object. Each shader represents a projection. The color represents which direction the projection will come from. For example the Zpositive Shader is light blue. looking at the mesh an artist can quickly tell that the faces that are light blue will be projected from the front.
-                    </p>
-                    <p>2. Edit the assignments 
-			of the faces to optimize the shells. At this point you should stop and look at the color of the faces in the mesh. Make sure that each face will be projected from the direction you want. If a face seems like it would be better off getting projected with a different shader group select that face and assign the other shader. Try to reduce the amount of seams that will occur. Remember that the autoColor script is intended to be used only as a starting point. The real decisions about direction should be made by you at this stage.
-                    </p>
-                    <p>3. Run autoShellAssign to 
-			assign a separate shader to each shell of UVs that will be created. If you try smoothing the mesh and running autoProjection after step 2 you willl notice that 6 projections are created. You will have accurate UVs and little to no texture stretching. However You will also notice that the UVs for parts of your model will be overlapping. This will cause areas of the map to repeat. Reusing areas of your texture map by overlapping UVs is good if you mean to do it. That isn't the case at this stage. We need to be able to move each shell of UVs created individualy so that we can move areas that overlap apart. 
-                    </p>
-                    <p>The MEL script autoShellAssign assigns a separate shader to each shell of UVs that will result from the projections we create. Because each of these shaders will eventually become a projection we will be able to use these projections to prevent overlapping UVs. Although this will not eliminate all overlapping it will eliminate the vast majority of the problem.
-                    </p>
-                    <p>4. Combine any shells that 
-			can use the same projection without overlapping. Use the MEL script graphFaceMaterials 
-			to find the shaders on individual shells. Although autoShellAssign is useful to prevent overlapping it has a tendency for overkill. Not every shell on an object needs to have it's own projection. In fact if it did we would quickly end up with an insane amount of history on our character. At this stage you should go back and use the graphFaceMaterials script to determine which shader is on each shell and try to combine as many of them as you can into as few shaders as possible.
-                    </p>
-                    <p>5. Smooth the mesh to level 
-			two using the polySmoothFace node. Be sure to use the exponential smooth algorithm as the linear algorithm will not update the UVs correctly once they are projected. Note that the whatever smooth level the model is at when it is projected will be the maximum smooth level for the model. Usually the highest you will want to go is level 2.
-                    </p>
-                    <p>6. Run autoProject to create 
-			projections based on the shaderGroup assignments. The autoproject script selects the faces contained in each ShaderGroup on the object one at a time and creates a projection onto those faces based on the name of the shader. For example the Z negative shader will be projected from the negative Z direction. Note that because the script works based on the names of the shaders you should not rename any of the shaders. Doing so may cause the script to fail.
-                    </p>
-                    <p>7. Set the polySmoothFace.divisions 
-			attribute back to zero. Smooth level two is usually pretty heavy you will want to set the divisions attribute back down to zero while you move the projections apart.
-                    </p>
-                    <p>8. Use the MEL scripts scrollUp 
-			scrollDown and selectProjection to select each projection individually 
-			and move them apart so that they no longer overlap. Use the projection 
-			size attribute to pack the shells in as tightly as possible. Depending on the complexity of your model and how careful you were when combining shaders during step 4 you should now have quite a few projections in the history of your mesh. The History of your object should have the polySmoothFace node first then the projections after it.
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/ProjectionHistory.jpg"></p>
-                    <p>If you look in the UV texture editor you will see that the UVs for your mesh have been created. However because the Image center X and Y attributes of all the projections are set to 0.5 the projections are all piled up on top of each other. Also there is a good chance that the scale of each of the shells is either too big or too small for the UV texture space.
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/UVeditor_01.jpg" ></p>
-                    <p>If you select your mesh and look in the channel box you will notice that a projection size attribute has been added underneath visibility. This attribute now controls the scale of all the projections created by autoProjection. By adjusting it up and down you can scale the UVs of the mesh to fit the UV texture editor. Keeping all the projections the same size will keep the scale of the UV shells proportional to each other. This will keep the scale of the texture map uniform across the entire surface of the mesh. It will also help reduce the appearance of texture seams.
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/ProjectionSize.jpg" ></p>
-                    <p>If you click on the first projection in the chain and hit the T key you will notice that the projection's move handles will show up in the UV texture editor. Use these handles to move the projections apart so that their UVs no longer overlap. By using these handles to move the projections apart instead of selecting individual UVs we can ensure that this UV set will function on any smooth level. This is because by moving the projection handles we are actually moving the projection in relationship to the UV texture editor and not the UVs. Notice that no polyTweakUV nodes are added when you move these handles.
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/ProjectionHandles.jpg" ></p>
-                    <p>Attempt to pack the UV texture editor as tightly as possible. This will ensure that your texture maps have sufficient resolution.
-                    </p>
-                    <p>Example File: PrimitiveMan_Example_02.mb
-                    </p>
-                    <p>Do not select individual UVs and move them. Do not sew any edges. Do not hit Layout UVs. Doing so will cause your UV set to go totally wacky when you change the smooth level of the mesh.
-                    </p>
-                    <p>Once you have the first projection selected you can use the scrollUp and scrollDown scripts to quickly select the next or the previous projection in history. I assign these scripts to hotkeys so I can scroll up and down quickly. I use Alt+1 for up and Alt+2 for down. ScrollUp selects the next Projection ScrollDown selects the previous one.
-                    </p>
-                    <p>you can also use the selectProjection script to tell you which projection contains a specific face. Select a face on the shell you want to move and execute selectProjection. It's corresponding projection will be selected. Again I assign this script to a hotkey, Alt+3, so I can get to it quicky.
-                    </p>
-                    <p>9. Assign a single shader 
-			to the entire mesh at the object level. At this point you no longer need the shaders that are assigned to your mesh. You should save a separate scene file containing the mesh with these shaders just in case. Then create a single shader and assign it to the entire mesh. In the hypershade use the edit delete unused nodes command to get rid of the old autoColor shaders.
-                        
-                    </p>
-                    <p>Example File: PrimitiveMan_Example_03.mb
-                    </p>
-                    <p>Note that the selectProjection script only works while the autoColor shaders are still on the object. After you remove them you will have to either pick projections manually or use the scrollUp and scrollDown scripts.
-                    </p>
-                    <p>10. Delete unused nodes.
-                    </p>
-                    <p><br>
-			Advantages and disadvantages of laying out UVs with autoColor.
-                    </p>
-                    <p>Advantages.
-                    </p>
-                    <p>1. Creates a UV set that automatically updates to match smooth level 0,1 and 2.
-                    </p>
-                    <p>2. Color feedback allows artists to better visualize the end results of the projections.
-                    </p>
-                    <p>3. UVs can be generated quickly allowing more time to be spent painting texture maps.
-                    </p>
-                    <p>4. Produces an accurate 2D representation of a 3D object.
-                    </p>
-                    <p>
-                        <br>
-                        Disadvantages.
-                    </p>
-                    <p>1. UVs cannot be selected and edited individually.
-                    </p>
-                    <p>2. Shells cannot be sewn together to eliminate texture seams.
-                    </p>
-                    <p>3. Require 3D paint software in order to be totally effective.
-                    </p>
-                    <p></p>
-                    <p><br>
-			VII. Handing your model over to a character setup artist.
-                        <br>
-                        <br>
-                        Production pipeline.
-                    </p>
-                    <p>Having a production pipeline in place when you are creating smoothed polygonal characters can eliminate wasted time, speed up production and improve the quality of the finished model. 
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/ProductionPipeline.jpg"></p>
-                    <p>This is a generic production pipeline for creating smooth polygonal models. The goal is to have as many people working at the same time as possible to eliminate wasted time.
-                        
-                    </p>
-                    <p>Note that the Modeler/Texture artist and the character setup artist are working at the same time. It is also sometimes possible to have the character setup artist provide the animators with a low res stand in for the character once the rig is built. This way the animators can start working while the setup artist is still setting weights and working out the deformations of the high res mesh.
-                    </p>
-                    <p>Remember to clean up your scene files, name all nodes and group them into an organized structure. Delete any extraneous layers. Organization will save you headaches down the line.
-                        <br>
-                        <br>
-			merging the UV reference file with the setup file.
-                    </p>
-                    <p><img alt=""  src="images/TutorialImages/UVtransfer.jpg"></p>
-                    <p>In this proposed pipeline you will notice that the modeler/texture artist and the character setup artist are should be finishing their files at about the same time. Now it is time to merge the file containing the UVs and texture information with the file containing the character rig and skin weights. The resulting file can be cleaned up and organized then saved as a reference file which animators can have access to.
-                    </p>
-                    <p>1. Clean up your file containing the UV reference All UV reference objects should be named and grouped together. Delete all layers and any extraneous geometry. Run file - optimize scene size.
-                    </p>
-                    <p>3. Import the UV reference file into the setup file.
-                    </p>
-                    <p>4. Move the UV reference group off to the side.
-                    </p>
-                    <p>5. Transfer UVs from each UV reference object to its bound counterpart. Note that a single UV reference can be used for multiple objects. For example the right and left hand can use the same UV reference. Make sure the normals are facing the right direction.
-                        
-                    </p>
-                    <p>6. Link all polygonal geometry to a control (generally the scale cube) using the MEL script smoothOperator. In order for the transfer to work correctly the UV reference and its skinned counterpart must be on the same smooth level. The MEL script smoothOperator changes the smooth level of all the geometry in a character and the UVreference at the same time. This ensures that the UV transfer always functions correctly when the characters smooth level changes.
-                    </p>
-                    <p ><img alt=""  src="images/TutorialImages/smoothOperator.jpg"></p>
-                    <p>To use smoothOperator make sure that all the polygonal geometry in the character has a polySmoothFace node. Select all the polygonal geometry in the character and the UV reference then select any object to use as a smooth control. I usually use the scaleCube or parent of the rig. Hit the link button. the last object you had selected is now a control object for the smooth level of the entire character. Select the control obect by itself. click on the numbers in the smoothOperator window to set the value of all the polySmoothFace nodes on the character.
-                    </p>
-                    <p> Hiding and locking the UV reference
-                    </p>
-                    <p>It is important that you hide and lock as much of your work as possible. The best way to avoid having your coworkers accidentally set keyframes on or delete important objects out of the scene is to turn off the visibility and lock all the channels. Put all nodes into an organized file structure. Try to group all nodes for a character into one group and eliminate any extraneous layers. This will make working on a scene with multiple characters much easier.
-                    </p>
-                    <p>Remember that if someone accidentally keys or deletes something that they shouldn't have it is partially your fault for giving them access to that object in the first place.
-                    </p>
-                    <p>1. Hide all UV reference objects and the UV reference group by turning off visibility.
-                    </p>
-                    <p>2. Lock all channels
-                    </p>
-                    <p>3. Make all channels non keyable.
-                    </p>
-                    <p>4. Place the UV reference group in the do not delete group.
-                    </p>
-                    <p>5. Try display-show all to make sure nothing shows up.
-                    </p>
+				<!-- Section II -->
+				<section class="tut-section" id="smoothed-polygons">
+					<h2 class="section-title"><span class="roman-num">II.</span> What Are Smoothed Polygons?</h2>
+					<p>
+						Smoothed polygons are a low res polygonal mesh with an adjustable <code>polySmoothFace</code> node in their history. To create smoothed polygons use the <strong>Polygons &rarr; Smooth</strong> command in the modeling menu set of Maya. A popular technique is to use a low res mesh to control a high res mesh by connecting their shape and smoothing the result. There are also several free MEL scripts available to edit polygons in this manner, such as <code>connectPolyShape</code> by Dirk Bialluch. Or you can simply edit the low res mesh, add the <code>polySmoothFace</code>, and use the <code>deleteInput</code> MEL script to remove the smooth when you want to re-edit the low res mesh.
+					</p>
+					<p>
+						The resulting mesh is still just polygons. However it will now be much denser and will have a <code>polySmoothFace</code> in its history. By using the <code>polySmoothFace</code> node you can create a level of detail which would be difficult to attain simply by adding edges manually. You should not move any vertices on the mesh after it has been smoothed.
+					</p>
+					<div class="callout-box">
+						<p class="callout-label">Smooth Algorithm Note</p>
+						<p>
+							Note that there are now 2 different smooth algorithms in Maya 4.5. The <strong>exponential</strong> setting works best with the scripts we will be using in this tutorial. I will be using the exponential setting for all the examples.
+						</p>
+					</div>
+				</section>
 
-                </td>
-            </tr>
-            <tr>
-                <td class="tutorialtext">
-                    <p>Special Thanks goes to Ted 
-			Forgrave for his assistance in developing this process and for writing 
-			the following scripts:
-                    </p>
+				<!-- Section III -->
+				<section class="tut-section" id="why-smoothed">
+					<h2 class="section-title"><span class="roman-num">III.</span> Why Use Smoothed Polygons?</h2>
 
-                    <p>autoColor.mel<br>
-			autoProjection.mel<br>
-			deleteInput.mel<br>
-			selectProjection.mel<br>
-			smoothOperator.mel </p>
-                </td>
-            </tr>
-        </table>
+					<div class="comparison-block">
+						<h3 class="sub-heading">Advantages</h3>
+						<ol class="numbered-points">
+							<li>
+								<strong>Simplicity.</strong>
+								<p>Polygons are the oldest type of geometry in 3D computer graphics. What you see is what you get&mdash;there is no tessellation or parameterization necessary. It takes less computation to calculate a flat plane made out of polygons than one made out of NURBS.</p>
+							</li>
+							<li>
+								<strong>Intuitive interface (no stitching).</strong>
+								<p>Most artists can pick up modeling in smoothed polygons within a few days. Because the mesh is all one piece, tangency between patches is not an issue. Stitching is not necessary. During the modeling process edges and faces can be added or removed quickly and easily. Although it is always a good practice to start out with the general shape of the model and continuously add detail, the order in which geometry is created is much less precarious than with a NURBS model. Where NURBS modeling requires a high degree of practice and skill to learn the correct order of steps in modeling, modeling in polygons is more like fighting your way out of a wet paper bag.</p>
+							</li>
+							<li>
+								<strong>Speed of production.</strong>
+								<p>Models can be built much quicker in smoothed polygons than in NURBS patches. Most character models take between 1 and 2 days.</p>
+							</li>
+							<li>
+								<strong>Built-in level of detail.</strong>
+								<p>The divisions attribute of Maya&rsquo;s <code>polySmoothFace</code> node can be adjusted at any time. This creates a built-in level of detail which can be adjusted depending on the distance from the camera to the model.</p>
+							</li>
+							<li>
+								<strong>Single texture map for entire character.</strong>
+								<p>Using a polygonal model allows for the use of a single texture map for the entire character. This makes working on file textures in Photoshop much more simple and intuitive than working on multiple texture maps for a patch model.</p>
+							</li>
+							<li>
+								<strong>All areas of the texture will be proportional to each other.</strong>
+								<p>Using the custom MEL script <code>autoProject</code> we can keep each shell in the UV texture editor proportional to each other. This keeps the scale of texture maps consistent across the entire surface.</p>
+							</li>
+						</ol>
+					</div>
+
+					<div class="comparison-block">
+						<h3 class="sub-heading">Disadvantages</h3>
+						<ol class="numbered-points">
+							<li>
+								<strong>Requires UV layout.</strong>
+								<p>NURBS patches already have UVs embedded into their geometry. Provided that a model is well built in NURBS, a texture artist can begin texturing as soon as the modeler hands him the finished model. Before smoothed polygons can be textured an artist must go in and manually create UVs; this generally adds anywhere between a few hours to a few days to the production process. (Also note: you cannot add or remove edges after laying out UVs with <code>autoColor</code>, and texture seams must be managed.)</p>
+							</li>
+							<li>
+								<strong>Resolution may not be high enough for some formats.</strong>
+								<p>Despite all efforts to pack the UV texture editor tightly and use areas of a map more than once, the UV map of a smoothed polygonal model almost always contains unused space. The result is that texture maps on a smoothed polygonal model must be larger than maps on a NURBS model to achieve the same amount of resolution.</p>
+							</li>
+							<li>
+								<strong>High poly count on smooth level 2 (less tessellation control).</strong>
+								<p>Using smoothed polygons you have much less control over the smoothness of the mesh than if you used NURBS. On smooth level one the model may appear slightly faceted. Smooth level two however increases the face count on a model exponentially and often overshoots the number of faces that is actually necessary.</p>
+							</li>
+							<li>
+								<strong>Doesn&rsquo;t work well with Maya Fur.</strong>
+								<p>This type of model just doesn&rsquo;t work well with Maya Fur. The ability to brush the fur in an intuitive manner is severely compromised on polygonal models. NURBS models are far superior for use with Maya Fur.</p>
+							</li>
+						</ol>
+					</div>
+				</section>
+
+				<!-- Section IV -->
+				<section class="tut-section" id="technical-problems">
+					<h2 class="section-title"><span class="roman-num">IV.</span> Technical Problems, History &amp; MEL Scripting</h2>
+					<p class="section-lead">
+						What technical problems are associated with smoothed polygons, and how can you use History and MEL scripting to fix them?
+					</p>
+
+					<!-- Problem 1 -->
+					<div class="problem-block">
+						<p class="example-file">Example File: <code>CylinderSkinExample_01.mb</code></p>
+						<h3 class="problem-heading">Problem 1: Too many vertices to skin the mesh once it is smoothed</h3>
+						<p>
+							Once you smooth a polygonal mesh and delete its history it becomes extremely difficult to bind that geometry to a skeleton. Although it is technically possible to set skin weights on all the vertices of a smoothed mesh it would be extremely labor intensive and inefficient.
+						</p>
+
+						<h4 class="solution-heading">Solution 1: Skin the low res mesh and add a <code>polySmoothFace</code> node after the <code>skinCluster</code> (any <code>blendShapes</code> must come before the <code>skinCluster</code>)</h4>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/SkinnedCylinder.jpg"
+									alt="Diagram of Maya node history order showing blendShapes before skinCluster and polySmoothFace after skinCluster"
+									width="602"
+									height="267"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 1 &mdash; History order for skinning a low-resolution mesh before applying <code>polySmoothFace</code>.</figcaption>
+						</figure>
+
+						<p>
+							One solution is to skin the mesh before it is smoothed. This allows the character setup artist to only set weights on the much lighter low res mesh and smooth the geometry when he is done. Any blendShapes must be added before the <code>skinCluster</code>.
+						</p>
+					</div>
+
+					<!-- Problem 2 -->
+					<div class="problem-block">
+						<h3 class="problem-heading">Problem 2: Poly faces with more than 4 vertices can produce bad results</h3>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/QuadCheckerImage.jpg"
+									alt="quadChecker MEL script visualization coloring quads green, triangles blue, and N-sided polygons red"
+									width="600"
+									height="177"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 2 &mdash; <code>quadChecker</code> color feedback: quads in green, triangles in blue, N-sided faces in red.</figcaption>
+						</figure>
+
+						<p>
+							Faces with more than 4 edges or N-sided faces will cause unpredictable results when they are smoothed. Even worse, when they are animated they may cause popping in the mesh.
+						</p>
+
+						<h4 class="solution-heading">Solution 2: Model using Quads and Triangles</h4>
+						<p>
+							For this reason it is advantageous to model primarily in Quads and Triangles. Use N-sided faces as sparingly as possible. Definitely try to avoid these faces in areas that will be deforming heavily such as elbows, knees and the area around the mouth. The MEL script <code>quadChecker</code> can be used to color each face on a polygonal object based on its number of edges. Quads are green, triangles are blue, and N-sided faces are red.
+						</p>
+					</div>
+
+					<!-- Problem 3 -->
+					<div class="problem-block">
+						<p class="example-file">Example File: <code>sphereExample_01.mb</code></p>
+						<h3 class="problem-heading">Problem 3: UV distortion occurs after adding the <code>polySmoothFace</code> node</h3>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/AutoColorImage_01.jpg"
+									alt="Comparison illustrating UV distortion when polySmoothFace is applied over preexisting straight UVs"
+									width="600"
+									height="217"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 3 &mdash; Preexisting straight UVs distort when a <code>polySmoothFace</code> curves the underlying surface.</figcaption>
+						</figure>
+
+						<p>
+							If you look in the UV texture editor when you add a <code>polySmoothFace</code> node to your mesh you may notice that the position of your UVs stays the same and the edges created by the smooth subdivide the preexisting edges. This is a problem. The UVs you now have are confusing in that they look similar to what a good UV set would be. However on closer inspection you will notice that they are no longer an accurate representation of your mesh. The surface you now have is curved while your UVs remain straight. This results in UV distortion. The extent of this distortion can range from very slight to severe depending on the original geometry of your mesh.
+						</p>
+
+						<h4 class="solution-heading">Solution 3: Use projection nodes after the <code>polySmoothFace</code> node to lay out UVs with <code>autoColor</code>, <code>autoProject</code>, and <code>autoShellAssign</code></h4>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/AutoColorImage_02.jpg"
+									alt="Polygonal projections placed after the smooth node in Maya history automatically updating across smooth levels"
+									width="600"
+									height="217"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 4 &mdash; Placing UV projections after the smooth node eliminates distortion and updates automatically.</figcaption>
+						</figure>
+
+						<p>
+							By using polygonal projections after the smooth node we can eliminate this distortion. Because the projections come after the smooth in history they will automatically update when the smooth level is changed. This will create an accurate representation of the surface we will eventually be painting on. It also will create a UV map that will automatically update on any smooth level.
+						</p>
+						<p>
+							If the model you are painting on is totally flat this process is going to be easy&mdash;you will only need one projection. But how can we deal with a curved model containing faces that point in multiple directions? Won&rsquo;t there be texture stretching in areas that face away from the projection?
+						</p>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/AutoColorImage_03.jpg"
+									alt="Multiple directional projections aligned to face normals along positive and negative X, Y, and Z axes"
+									width="600"
+									height="217"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 5 &mdash; Multiple axis-aligned projections prevent texture stretching across curved surfaces.</figcaption>
+						</figure>
+
+						<p>
+							We will need multiple projections coming from different directions to eliminate texture stretching. Faces need to have their UVs created by projections coming from the most advantageous angle. Faces with a normal facing down the positive Z axis need to be projected from the positive Z direction. Faces with a normal facing down the negative X axis need to be projected from the negative X direction.
+						</p>
+						<p>
+							But how do we determine which faces get included in which projection? We need a way to pick faces on a complex polygonal object and tell Maya which direction we want them to be projected from. A common way to do this is to smooth the model and then select faces on the resulting high res mesh and project onto them. Selecting these faces is difficult because of the density of a smoothed polygonal mesh. In addition, the UV map created will function on only one smooth level, eliminating the built-in level of detail we created by adding the <code>polySmoothFace</code>.
+						</p>
+						<p>
+							By creating selection sets on the low res model before the <code>polySmoothFace</code> is added we can break up the model into areas which will use different projections. After the model is smoothed these selection sets will include the new faces that result from the originals. It is easier to use this method because there are fewer faces to select on the low res model. Because the selection sets will update when the smooth level of the mesh changes, the built-in level of detail is preserved.
+						</p>
+						<p>
+							A disadvantage of using regular selection sets is that there is no quick way of telling which faces are included in the set without selecting it. For this reason it is advantageous to use a special type of set called a <strong>shader group</strong> to make our selections. The main advantage of shader groups is that they are linked to a shader which can change the color of the faces in the shaded view. This can give artists a quick visual representation of which faces are included in which set. Assigning a shader to a face automatically forces that face into the shader&rsquo;s corresponding shader group. Also a single face can only be contained in a single shader group&mdash;assigning it to another shader removes it from its current shader group. This is an excellent way to set up face selections to be used with projections.
+						</p>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/AutoColorImage_04.jpg"
+									alt="Color-coded shader groups on low-resolution faces representing six projection directions"
+									width="600"
+									height="217"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 6 &mdash; Shader groups provide immediate visual color feedback for projection face assignments.</figcaption>
+						</figure>
+
+						<h4 class="sub-heading">Manual Process Using Shader Groups as Selection Sets</h4>
+						<ol class="step-list">
+							<li>Assign different colored shaders to the low res mesh based on which direction they are facing.</li>
+							<li>Smooth the mesh to level two using the <code>polySmoothFace</code>.</li>
+							<li>Select the contents of each <code>shaderGroup</code> one at a time and project onto it from the most advantageous direction.</li>
+							<li>Set the <code>polySmoothFace.divisions</code> attribute back down to zero.</li>
+							<li>Select the projections one at a time and move them apart. Try to pack the shells in as tightly as possible.</li>
+							<li>Assign a single shader to the entire mesh at the object level.</li>
+							<li>Delete unused nodes.</li>
+						</ol>
+
+						<p>
+							This process works fine and can definitely be used to create UVs on smoothed polygonal characters. However going through and assigning shaders to each face on a model by hand is labor intensive and monotonous at best. Creating projections from these shaders one at a time again is repetitive and slow. By using MEL to do these tasks for us we can spend more time painting textures and less time laying out UVs.
+						</p>
+					</div>
+
+					<!-- MEL Scripts Reference -->
+					<div class="subsection-block" id="mel-scripts">
+						<h3 class="sub-heading">MEL Scripts for Laying Out UVs</h3>
+						<dl class="script-glossary">
+							<div class="script-entry">
+								<dt><code>autoColor</code></dt>
+								<dd>Creates six shaders: <code>Xpositive</code>, <code>XNegative</code>, <code>Ypositive</code>, <code>Ynegative</code>, <code>Zpositive</code>, and <code>Znegative</code>. Automatically evaluates the direction of the normal for each face on a polygonal object and assigns one of six shaders to that face based on the results.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>autoShellAssign</code></dt>
+								<dd>Breaks up the shaders created by <code>autoColor</code>. Creates a separate shader for each shell on a polygonal object. Retains the color information which will be used to direct the projections created by <code>autoProjection</code>.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>autoProjection</code></dt>
+								<dd>Automatically projects the faces in each <code>autoColor</code> shaderGroup based on the direction determined by the shader. For example, faces in the <code>Xpositive</code> shaderGroup are projected from the X positive direction.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>GraphFaceMaterials</code></dt>
+								<dd>Graphs the material on a polygonal face. Maya&rsquo;s default Graph Materials button will graph all the shaders on a polygonal object even if only one face is selected. This script graphs only the materials on the selected faces.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>scrollUp</code></dt>
+								<dd>Selects the next projection in the history of a polygonal object.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>scrollDown</code></dt>
+								<dd>Selects the previous projection in the history of a polygonal object.</dd>
+							</div>
+							<div class="script-entry">
+								<dt><code>selectProjection</code></dt>
+								<dd>Selects the <code>autoColor</code> projection that a face belongs to. Select a single face on the shell you want to move and execute <code>selectProjection</code>&mdash;the shell&rsquo;s corresponding projection is selected.</dd>
+							</div>
+						</dl>
+					</div>
+
+					<!-- Automated Process -->
+					<div class="subsection-block" id="automated-process">
+						<h3 class="sub-heading">Automated Process Using Custom MEL Scripts</h3>
+						<p class="example-file">Example File: <code>PrimitiveMan_Example_01.mb</code></p>
+
+						<figure class="tut-figure">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/autoColorProcess.jpg"
+									alt="Visual walkthrough of the autoColor, autoShellAssign, and autoProject workflow on a character model"
+									width="600"
+									height="191"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 7 &mdash; Color-coded shell assignment and automated projection workflow on <code>PrimitiveMan_Example_01.mb</code>.</figcaption>
+						</figure>
+
+						<ol class="detailed-steps">
+							<li>
+								<strong>Run <code>autoColor</code> on the low res polygonal mesh.</strong>
+								<p>This will assign color coded shaders to the faces of the polygonal object. Each shader represents a projection. The color represents which direction the projection will come from. For example the <code>Zpositive</code> shader is light blue&mdash;looking at the mesh an artist can quickly tell that the faces that are light blue will be projected from the front.</p>
+							</li>
+							<li>
+								<strong>Edit the assignments of the faces to optimize the shells.</strong>
+								<p>At this point you should stop and look at the color of the faces in the mesh. Make sure that each face will be projected from the direction you want. If a face seems like it would be better off getting projected with a different shader group, select that face and assign the other shader. Try to reduce the amount of seams that will occur. Remember that the <code>autoColor</code> script is intended to be used only as a starting point. The real decisions about direction should be made by you at this stage.</p>
+							</li>
+							<li>
+								<strong>Run <code>autoShellAssign</code> to assign a separate shader to each shell of UVs that will be created.</strong>
+								<p>If you try smoothing the mesh and running <code>autoProjection</code> after step 2 you will notice that 6 projections are created. You will have accurate UVs and little to no texture stretching. However you will also notice that the UVs for parts of your model will be overlapping. This will cause areas of the map to repeat. Reusing areas of your texture map by overlapping UVs is good if you mean to do it; that isn&rsquo;t the case at this stage. We need to be able to move each shell of UVs created individually so that we can move areas that overlap apart.</p>
+								<p>The MEL script <code>autoShellAssign</code> assigns a separate shader to each shell of UVs that will result from the projections we create. Because each of these shaders will eventually become a projection we will be able to use these projections to prevent overlapping UVs. Although this will not eliminate all overlapping it will eliminate the vast majority of the problem.</p>
+							</li>
+							<li>
+								<strong>Combine any shells that can use the same projection without overlapping.</strong>
+								<p>Use the MEL script <code>graphFaceMaterials</code> to find the shaders on individual shells. Although <code>autoShellAssign</code> is useful to prevent overlapping it has a tendency for overkill. Not every shell on an object needs to have its own projection. In fact if it did we would quickly end up with an insane amount of history on our character. At this stage you should go back and use the <code>graphFaceMaterials</code> script to determine which shader is on each shell and try to combine as many of them as you can into as few shaders as possible.</p>
+							</li>
+							<li>
+								<strong>Smooth the mesh to level two using the <code>polySmoothFace</code> node.</strong>
+								<p>Be sure to use the <strong>exponential</strong> smooth algorithm as the linear algorithm will not update the UVs correctly once they are projected. Note that whatever smooth level the model is at when it is projected will be the maximum smooth level for the model. Usually the highest you will want to go is level 2.</p>
+							</li>
+							<li>
+								<strong>Run <code>autoProject</code> to create projections based on the shaderGroup assignments.</strong>
+								<p>The <code>autoProject</code> script selects the faces contained in each <code>ShaderGroup</code> on the object one at a time and creates a projection onto those faces based on the name of the shader. For example the Z negative shader will be projected from the negative Z direction. Note that because the script works based on the names of the shaders you should not rename any of the shaders. Doing so may cause the script to fail.</p>
+							</li>
+							<li>
+								<strong>Set the <code>polySmoothFace.divisions</code> attribute back to zero.</strong>
+								<p>Smooth level two is usually pretty heavy; you will want to set the divisions attribute back down to zero while you move the projections apart.</p>
+							</li>
+							<li>
+								<strong>Arrange projections using <code>scrollUp</code>, <code>scrollDown</code>, and <code>selectProjection</code>.</strong>
+								<p>Select each projection individually and move them apart so that they no longer overlap. Use the <code>projection size</code> attribute to pack the shells in as tightly as possible. Depending on the complexity of your model and how careful you were when combining shaders during step 4 you should now have quite a few projections in the history of your mesh. The History of your object should have the <code>polySmoothFace</code> node first, then the projections after it.</p>
+
+								<figure class="tut-figure tut-figure--compact">
+									<div class="figure-frame">
+										<img
+											src="/images/TutorialImages/ProjectionHistory.jpg"
+											alt="Maya Channel Box showing polySmoothFace followed by projection history nodes"
+											width="230"
+											height="239"
+											loading="lazy" decoding="async" referrerpolicy="no-referrer"
+										>
+									</div>
+									<figcaption>Fig. 8 &mdash; Expected Channel Box history: <code>polySmoothFace</code> followed by projection nodes.</figcaption>
+								</figure>
+
+								<p>If you look in the UV texture editor you will see that the UVs for your mesh have been created. However because the Image Center X and Y attributes of all the projections are set to <code>0.5</code> the projections are all piled up on top of each other. Also there is a good chance that the scale of each of the shells is either too big or too small for the UV texture space.</p>
+
+								<figure class="tut-figure">
+									<div class="figure-frame">
+										<img
+											src="/images/TutorialImages/UVeditor_01.jpg"
+											alt="Maya UV Texture Editor showing overlapping initial projection shells centered at 0.5, 0.5"
+											width="600"
+											height="627"
+											loading="lazy" decoding="async" referrerpolicy="no-referrer"
+										>
+									</div>
+									<figcaption>Fig. 9 &mdash; Initial UV Texture Editor view with newly projected shells stacked at center.</figcaption>
+								</figure>
+
+								<p>If you select your mesh and look in the channel box you will notice that a <code>projection size</code> attribute has been added underneath visibility. This attribute now controls the scale of all the projections created by <code>autoProjection</code>. By adjusting it up and down you can scale the UVs of the mesh to fit the UV texture editor. Keeping all the projections the same size will keep the scale of the UV shells proportional to each other. This will keep the scale of the texture map uniform across the entire surface of the mesh. It will also help reduce the appearance of texture seams.</p>
+
+								<figure class="tut-figure tut-figure--compact">
+									<div class="figure-frame">
+										<img
+											src="/images/TutorialImages/ProjectionSize.jpg"
+											alt="Maya Channel Box highlighting the unified Projection Size custom attribute"
+											width="238"
+											height="252"
+											loading="lazy" decoding="async" referrerpolicy="no-referrer"
+										>
+									</div>
+									<figcaption>Fig. 10 &mdash; Unified <code>Projection Size</code> attribute keeps all shells scaled proportionally.</figcaption>
+								</figure>
+
+								<p>If you click on the first projection in the chain and hit the <kbd>T</kbd> key you will notice that the projection&rsquo;s move handles will show up in the UV texture editor. Use these handles to move the projections apart so that their UVs no longer overlap. By using these handles to move the projections apart instead of selecting individual UVs we can ensure that this UV set will function on any smooth level. This is because by moving the projection handles we are actually moving the projection in relationship to the UV texture editor and not the UVs. Notice that no <code>polyTweakUV</code> nodes are added when you move these handles.</p>
+
+								<figure class="tut-figure">
+									<div class="figure-frame">
+										<img
+											src="/images/TutorialImages/ProjectionHandles.jpg"
+											alt="Maya UV Texture Editor displaying projection move handles and cleanly packed UV shells"
+											width="600"
+											height="624"
+											loading="lazy" decoding="async" referrerpolicy="no-referrer"
+										>
+									</div>
+									<figcaption>Fig. 11 &mdash; Separating and packing shells with projection handles (<kbd>T</kbd>) avoids creating <code>polyTweakUV</code> nodes.</figcaption>
+								</figure>
+
+								<p>Attempt to pack the UV texture editor as tightly as possible. This will ensure that your texture maps have sufficient resolution.</p>
+								<p class="example-file">Example File: <code>PrimitiveMan_Example_02.mb</code></p>
+
+								<div class="callout-box callout-box--warning">
+									<p class="callout-label">Important Restriction</p>
+									<p>
+										Do not select individual UVs and move them. Do not sew any edges. Do not hit Layout UVs. Doing so will cause your UV set to go totally wacky when you change the smooth level of the mesh.
+									</p>
+								</div>
+
+								<p>Once you have the first projection selected you can use the <code>scrollUp</code> and <code>scrollDown</code> scripts to quickly select the next or the previous projection in history. I assign these scripts to hotkeys so I can scroll up and down quickly: I use <kbd>Alt+1</kbd> for up and <kbd>Alt+2</kbd> for down. <code>scrollUp</code> selects the next projection; <code>scrollDown</code> selects the previous one.</p>
+								<p>You can also use the <code>selectProjection</code> script to tell you which projection contains a specific face. Select a face on the shell you want to move and execute <code>selectProjection</code>. Its corresponding projection will be selected. Again I assign this script to a hotkey, <kbd>Alt+3</kbd>, so I can get to it quickly.</p>
+							</li>
+							<li>
+								<strong>Assign a single shader to the entire mesh at the object level.</strong>
+								<p>At this point you no longer need the shaders that are assigned to your mesh. You should save a separate scene file containing the mesh with these shaders just in case. Then create a single shader and assign it to the entire mesh. In the Hypershade use the <strong>Edit &rarr; Delete Unused Nodes</strong> command to get rid of the old <code>autoColor</code> shaders.</p>
+								<p class="example-file">Example File: <code>PrimitiveMan_Example_03.mb</code></p>
+								<p>Note that the <code>selectProjection</code> script only works while the <code>autoColor</code> shaders are still on the object. After you remove them you will have to either pick projections manually or use the <code>scrollUp</code> and <code>scrollDown</code> scripts.</p>
+							</li>
+							<li>
+								<strong>Delete unused nodes.</strong>
+							</li>
+						</ol>
+
+						<!-- Side-by-Side Comparison: AutoColor Pros & Cons -->
+						<div class="pros-cons-grid">
+							<div class="pros-cons-col">
+								<h4 class="sub-heading">Advantages of Laying Out UVs with <code>autoColor</code></h4>
+								<ol class="compact-list">
+									<li>Creates a UV set that automatically updates to match smooth levels 0, 1, and 2.</li>
+									<li>Color feedback allows artists to better visualize the end results of the projections.</li>
+									<li>UVs can be generated quickly, allowing more time to be spent painting texture maps.</li>
+									<li>Produces an accurate 2D representation of a 3D object.</li>
+								</ol>
+							</div>
+							<div class="pros-cons-col">
+								<h4 class="sub-heading">Disadvantages of Laying Out UVs with <code>autoColor</code></h4>
+								<ol class="compact-list">
+									<li>UVs cannot be selected and edited individually.</li>
+									<li>Shells cannot be sewn together to eliminate texture seams.</li>
+									<li>Requires 3D paint software in order to be totally effective.</li>
+								</ol>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- Section V -->
+				<section class="tut-section" id="production-pipeline">
+					<h2 class="section-title"><span class="roman-num">V.</span> Handing Your Model Over to a Character Setup Artist</h2>
+
+					<div class="subsection-block">
+						<h3 class="sub-heading">1. Production Pipeline</h3>
+						<p>
+							Having a production pipeline in place when you are creating smoothed polygonal characters can eliminate wasted time, speed up production and improve the quality of the finished model.
+						</p>
+
+						<figure class="tut-figure">
+							<div class="plate-light">
+								<img
+									src="/images/TutorialImages/ProductionPipeline.jpg"
+									alt="Flowchart of a parallel character production pipeline allowing modeling/texturing and rigging/setup to run concurrently"
+									width="600"
+									height="372"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 12 &mdash; Parallel production pipeline for smoothed polygonal characters.</figcaption>
+						</figure>
+
+						<p>
+							This is a generic production pipeline for creating smooth polygonal models. The goal is to have as many people working at the same time as possible to eliminate wasted time.
+						</p>
+						<p>
+							Note that the modeler/texture artist and the character setup artist are working at the same time. It is also sometimes possible to have the character setup artist provide the animators with a low res stand-in for the character once the rig is built. This way the animators can start working while the setup artist is still setting weights and working out the deformations of the high res mesh.
+						</p>
+						<p>
+							Remember to clean up your scene files, name all nodes and group them into an organized structure. Delete any extraneous layers. Organization will save you headaches down the line.
+						</p>
+					</div>
+
+					<div class="subsection-block">
+						<h3 class="sub-heading">2. Merging the UV Reference File with the Setup File</h3>
+
+						<figure class="tut-figure">
+							<div class="plate-light">
+								<img
+									src="/images/TutorialImages/UVtransfer.jpg"
+									alt="Diagram illustrating transferring UVs from a UV reference mesh to the rigged character mesh while syncing smooth levels"
+									width="600"
+									height="480"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 13 &mdash; Merging the UV reference geometry with the bound character setup file.</figcaption>
+						</figure>
+
+						<p>
+							In this proposed pipeline you will notice that the modeler/texture artist and the character setup artist should be finishing their files at about the same time. Now it is time to merge the file containing the UVs and texture information with the file containing the character rig and skin weights. The resulting file can be cleaned up and organized, then saved as a reference file which animators can have access to.
+						</p>
+
+						<ol class="step-list">
+							<li>Clean up your file containing the UV reference. All UV reference objects should be named and grouped together. Delete all layers and any extraneous geometry. Run <strong>File &rarr; Optimize Scene Size</strong>.</li>
+							<li>Import the UV reference file into the setup file.</li>
+							<li>Move the UV reference group off to the side.</li>
+							<li>Transfer UVs from each UV reference object to its bound counterpart. Note that a single UV reference can be used for multiple objects&mdash;for example the right and left hand can use the same UV reference. Make sure the normals are facing the right direction.</li>
+							<li>Link all polygonal geometry to a control (generally the scale cube) using the MEL script <code>smoothOperator</code>. In order for the transfer to work correctly the UV reference and its skinned counterpart must be on the same smooth level. The MEL script <code>smoothOperator</code> changes the smooth level of all the geometry in a character and the UV reference at the same time. This ensures that the UV transfer always functions correctly when the character&rsquo;s smooth level changes.</li>
+						</ol>
+
+						<figure class="tut-figure tut-figure--compact">
+							<div class="figure-frame">
+								<img
+									src="/images/TutorialImages/smoothOperator.jpg"
+									alt="smoothOperator MEL script interface in Maya with Link button and smooth division presets"
+									width="248"
+									height="83"
+									loading="lazy" decoding="async" referrerpolicy="no-referrer"
+								>
+							</div>
+							<figcaption>Fig. 14 &mdash; <code>smoothOperator</code> UI window for synchronizing character and UV-reference smooth levels.</figcaption>
+						</figure>
+
+						<p>
+							To use <code>smoothOperator</code> make sure that all the polygonal geometry in the character has a <code>polySmoothFace</code> node. Select all the polygonal geometry in the character and the UV reference, then select any object to use as a smooth control (I usually use the <code>scaleCube</code> or parent of the rig). Hit the <strong>Link</strong> button&mdash;the last object you had selected is now a control object for the smooth level of the entire character. Select the control object by itself and click on the numbers in the <code>smoothOperator</code> window to set the value of all the <code>polySmoothFace</code> nodes on the character.
+						</p>
+					</div>
+
+					<div class="subsection-block">
+						<h3 class="sub-heading">3. Hiding and Locking the UV Reference</h3>
+						<p>
+							It is important that you hide and lock as much of your work as possible. The best way to avoid having your coworkers accidentally set keyframes on or delete important objects out of the scene is to turn off the visibility and lock all the channels. Put all nodes into an organized file structure. Try to group all nodes for a character into one group and eliminate any extraneous layers. This will make working on a scene with multiple characters much easier.
+						</p>
+						<p>
+							Remember that if someone accidentally keys or deletes something that they shouldn&rsquo;t have, it is partially your fault for giving them access to that object in the first place.
+						</p>
+						<ol class="step-list">
+							<li>Hide all UV reference objects and the UV reference group by turning off visibility.</li>
+							<li>Lock all channels.</li>
+							<li>Make all channels non-keyable.</li>
+							<li>Place the UV reference group in the <em>do not delete</em> group.</li>
+							<li>Try <strong>Display &rarr; Show All</strong> to make sure nothing shows up.</li>
+						</ol>
+					</div>
+				</section>
+
+				<!-- Section VI: Credits -->
+				<section class="tut-section tut-credits" id="credits">
+					<h2 class="section-title"><span class="roman-num">VI.</span> Acknowledgments &amp; MEL Scripts</h2>
+					<div class="callout-box">
+						<p class="callout-label">Special Thanks</p>
+						<p>
+							Special thanks goes to <strong>Ted Forgrave</strong> for his assistance in developing this process and for writing the following scripts:
+						</p>
+						<ul class="credits-scripts">
+							<li><code>autoColor.mel</code></li>
+							<li><code>autoProjection.mel</code></li>
+							<li><code>deleteInput.mel</code></li>
+							<li><code>selectProjection.mel</code></li>
+							<li><code>smoothOperator.mel</code></li>
+						</ul>
+					</div>
+				</section>
+
+				<footer class="tut-footer">
+					<p class="footer-note">Ben Bathen &middot; Creating High Res Polygonal Models</p>
+					<div class="footer-links">
+						<a href="/3DFullscreen/demon_fs.shtml">3D Showcase</a>
+						<span class="meta-sep" aria-hidden="true">/</span>
+						<a href="/resume.shtml">Resume</a>
+						<span class="meta-sep" aria-hidden="true">/</span>
+						<a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to Top</a>
+					</div>
+				</footer>
+			</article>
+		</div>
+	</main>
+
+	<script>
+		(function () {
+			if (!('IntersectionObserver' in window)) return;
+			var links = document.querySelectorAll('.toc-nav a[href^="#"]');
+			var linkById = Object.create(null);
+			var targets = [];
+			for (var i = 0; i < links.length; i++) {
+				var target = document.querySelector(links[i].getAttribute('href'));
+				if (target) {
+					linkById[target.id] = links[i];
+					targets.push(target);
+				}
+			}
+			if (!targets.length) return;
+
+			var activeLink = null;
+			var observer = new IntersectionObserver(function (entries) {
+				for (var e = 0; e < entries.length; e++) {
+					var entry = entries[e];
+					if (!entry.isIntersecting) continue;
+					var nextLink = linkById[entry.target.id];
+					if (nextLink && nextLink !== activeLink) {
+						if (activeLink) activeLink.classList.remove('is-active');
+						nextLink.classList.add('is-active');
+						activeLink = nextLink;
+					}
+				}
+			}, { rootMargin: '-96px 0px -65% 0px', threshold: 0 });
+
+			for (var t = 0; t < targets.length; t++) {
+				observer.observe(targets[t]);
+			}
+		})();
+	</script>
 </body>
 
 </html>

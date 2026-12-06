@@ -1,203 +1,568 @@
-
-canvas
-{ 
-	width: 100%; height: 100% 
-}
-
-body
-{ 
-	background-color: #555555;
-	margin-left: Auto;
-	margin-right: Auto;
-	margin-top: Auto;
-	margin-bottom: Auto;
-	overflow-y: hidden;
-	overflow-x: hidden;
-}
-
-h1
-{
-	color: white;
-	opacity: 0.4;
-	position: absolute; 
-	left: 20px; 
-	top: 20px;	
-	z-index: 1; 
-	opacity: 0.4;
-	padding: 5px;
-	text-decoration: none; 
-	text-align: left;
-	font-size: 200%;
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
-	border-style: solid;
-	border-width: 1px;
-	border-color: white;
-}
-
 @font-face {
-    font-family: myFirstFont;
-    src: url('/fonts/Venera-500.otf');
-    font-weight: bold;
-}
-
-h2
-{
-	position: absolute;
-	bottom: 20px;
-	color: white;
-	z-index: 1; 
-	padding: 5px;
-	text-decoration: none; 
-	text-align: left;
-	font-size: 30px;
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
-
-}
-
-.uiElements{
 	font-family: myFirstFont;
-	border-radius: 5px;
-	background-color: rgba(100, 100, 100, 0.1);
-	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.75);
-	border-top-color: white;
-	border-style: solid;
-	border-width: 0.5px;
-	border-left-color: rgba(175, 175, 175, 1.0);
-	border-right-color: rgba(100, 100, 100, 1.0);
-	border-bottom-color: rgba(20, 20, 20, 1.0);
+	src: url('/fonts/Venera-500.otf') format('opentype');
+	font-weight: 500;
+	font-display: swap;
 }
 
-#next
-{
-	right: 40px;
+:root {
+	--hud-surface: rgba(11, 13, 17, 0.25);
+	--hud-surface-strong: rgba(11, 13, 17, 0.28);
+	--hud-surface-hover: rgba(255, 255, 255, 0.12);
+	--hud-border: rgba(255, 255, 255, 0.16);
+	--hud-border-hover: rgba(255, 255, 255, 0.28);
+	--hud-divider: rgba(255, 255, 255, 0.14);
+	--hud-text: #f4f4f5;
+	--hud-text-muted: #d1d5db;
+	--hud-accent: #e8a45c;
+	--hud-accent-soft: rgba(232, 164, 92, 0.2);
+	--hud-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+	--hud-radius: 12px;
+	--hud-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--hud-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-#previous
-{
-	left: 40px;
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: #0d0f12;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-h2:hover
-{
-	color: white;
-	opacity: 0.7;
-	font-weight: bold; 
-	font-style: italic; 
+canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
-h3
-{
-	color: white;
-	opacity: 0.4;
-	position: absolute; 
-	right: 20px; 
-	top: 100px;	
-	z-index: 1; 
-	opacity: 0.4;
+/* ==========================================================================
+   3D Portfolio Overlay HUD
+   Uses [id="3d_ui"] because CSS IDs starting with a digit are invalid as #3d_ui
+   ========================================================================== */
+
+[id="3d_ui"] {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	pointer-events: none;
+	font-family: var(--hud-font-sans);
+	color: var(--hud-text);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+	box-sizing: border-box;
+}
+
+[id="3d_ui"] *,
+[id="3d_ui"] *::before,
+[id="3d_ui"] *::after {
+	box-sizing: border-box;
+}
+
+/* Subtle perimeter scrims to maintain legibility on bright or busy 3D scenes */
+[id="3d_ui"]::before,
+[id="3d_ui"]::after {
+	content: '';
+	position: fixed;
+	left: 0;
+	right: 0;
+	pointer-events: none;
+	z-index: 0;
+}
+
+[id="3d_ui"]::before {
+	top: 0;
+	height: 100px;
+	background: linear-gradient(to bottom, rgba(8, 10, 14, 0.2), rgba(8, 10, 14, 0));
+}
+
+[id="3d_ui"]::after {
+	bottom: 0;
+	height: 112px;
+	background: linear-gradient(to top, rgba(8, 10, 14, 0.24), rgba(8, 10, 14, 0));
+}
+
+/* Top Bar Layout */
+[id="3d_ui"] .hud-top {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px 0;
+}
+
+/* Top-Left Brand + Navigation Cluster */
+[id="3d_ui"] .hud-brand-cluster {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	pointer-events: none;
+}
+
+[id="3d_ui"] .hud-brand-bar {
+	pointer-events: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 10px 9px 16px;
+	border-radius: var(--hud-radius);
+	background: var(--hud-surface);
+	border: 1px solid var(--hud-border);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	box-shadow: var(--hud-shadow);
+}
+
+[id="3d_ui"] .hud-brand-link {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	text-decoration: none;
+	color: var(--hud-text);
+	transition: opacity 160ms ease;
+}
+
+[id="3d_ui"] .hud-brand-link:hover {
+	opacity: 0.9;
+}
+
+[id="3d_ui"] .hud-brand-link:focus-visible {
+	outline: 2px solid var(--hud-accent);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+[id="3d_ui"] .hud-brand-name {
+	font-family: myFirstFont, var(--hud-font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	line-height: 1.25;
+	color: #ffffff;
+	white-space: nowrap;
+}
+
+[id="3d_ui"] .hud-brand-sub {
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--hud-text-muted);
+	line-height: 1.2;
+}
+
+/* Icon Toggle Buttons */
+[id="3d_ui"] .hud-icon-btn {
+	pointer-events: auto;
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--hud-text-muted);
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+[id="3d_ui"] .hud-icon-btn:hover {
+	background: var(--hud-surface-hover);
+	border-color: var(--hud-border);
+	color: #ffffff;
+}
+
+[id="3d_ui"] .hud-icon-btn:active {
+	transform: scale(0.95);
+}
+
+[id="3d_ui"] .hud-icon-btn:focus-visible {
+	outline: 2px solid var(--hud-accent);
+	outline-offset: 2px;
+}
+
+[id="3d_ui"] .hud-icon {
+	width: 17px;
+	height: 17px;
+	display: block;
+}
+
+[id="3d_ui"] #hud-nav-toggle[aria-expanded="true"] .hud-icon--menu,
+[id="3d_ui"] #hud-nav-toggle[aria-expanded="false"] .hud-icon--close {
+	display: none;
+}
+
+/* Vertical Navigation Panel */
+[id="3d_ui"] .hud-nav {
+	pointer-events: auto;
+	min-width: 176px;
+	padding: 6px;
+	border-radius: var(--hud-radius);
+	background: var(--hud-surface);
+	border: 1px solid var(--hud-border);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	box-shadow: var(--hud-shadow);
+	transform-origin: top left;
+	transition: opacity 180ms ease, transform 180ms ease;
+}
+
+[id="3d_ui"] .hud-nav.is-collapsed {
+	opacity: 0;
+	transform: translateY(-6px) scale(0.98);
+	pointer-events: none;
+	visibility: hidden;
+}
+
+[id="3d_ui"] .hud-nav-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+[id="3d_ui"] .hud-nav-list li {
+	margin: 0;
+	padding: 0;
+}
+
+[id="3d_ui"] .hud-nav-list a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 34px;
+	padding: 6px 12px 6px 14px;
+	border-radius: 7px;
+	font-family: var(--hud-font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: rgba(244, 244, 245, 0.8);
+	transition: background-color 150ms ease, color 150ms ease, padding-left 150ms ease;
+}
+
+[id="3d_ui"] .hud-nav-list a::before {
+	content: '';
+	position: absolute;
+	left: 5px;
+	top: 50%;
+	width: 2px;
+	height: 0;
+	border-radius: 2px;
+	background: var(--hud-accent);
+	transform: translateY(-50%);
+	transition: height 150ms ease, opacity 150ms ease;
+	opacity: 0;
+}
+
+[id="3d_ui"] .hud-nav-list a:visited {
+	color: rgba(244, 244, 245, 0.76);
+}
+
+[id="3d_ui"] .hud-nav-list a:hover {
+	color: #ffffff;
+	background: var(--hud-surface-hover);
+	padding-left: 16px;
+}
+
+[id="3d_ui"] .hud-nav-list a:hover::before {
+	height: 14px;
+	opacity: 1;
+}
+
+[id="3d_ui"] .hud-nav-list a:focus-visible {
+	outline: 2px solid var(--hud-accent);
+	outline-offset: -2px;
+	color: #ffffff;
+}
+
+/* Top-Right Camera Controls Legend */
+[id="3d_ui"] .hud-controls-cluster {
+	pointer-events: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px;
+	border-radius: var(--hud-radius);
+	background: var(--hud-surface);
+	border: 1px solid var(--hud-border);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	box-shadow: var(--hud-shadow);
+}
+
+[id="3d_ui"] .hud-controls-legend {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 8px 0 10px;
+	font-size: 12px;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+[id="3d_ui"] .hud-controls-legend.is-collapsed {
+	display: none;
+}
+
+[id="3d_ui"] .hud-control-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+[id="3d_ui"] .hud-control-icon {
+	width: 15px;
+	height: 15px;
+	color: var(--hud-accent);
+	flex-shrink: 0;
+}
+
+[id="3d_ui"] .hud-control-key {
+	font-weight: 600;
+	color: var(--hud-text);
+	letter-spacing: 0.01em;
+}
+
+[id="3d_ui"] .hud-control-action {
+	font-weight: 400;
+	color: var(--hud-text-muted);
+}
+
+[id="3d_ui"] .hud-control-sep {
+	width: 1px;
+	height: 14px;
+	background: var(--hud-divider);
+}
+
+[id="3d_ui"] .hud-help-btn {
+	width: 30px;
+	height: 30px;
+	background: transparent;
+}
+
+[id="3d_ui"] .hud-help-btn[aria-expanded="true"] {
+	color: var(--hud-text);
+}
+
+/* Bottom Floating Scene Switcher Dock */
+[id="3d_ui"] .hud-bottom {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 22px;
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	padding: 0 16px;
+	pointer-events: none;
+}
+
+[id="3d_ui"] .hud-scene-dock {
+	pointer-events: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 100%;
 	padding: 5px;
-	text-decoration: none; 
-	text-align: right;
-	font-size: 15px;
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
-	border-style: solid;
-	border-width: 1px;
-	border-color: white;
+	border-radius: 14px;
+	background: var(--hud-surface-strong);
+	border: 1px solid var(--hud-border);
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	box-shadow: var(--hud-shadow);
 }
 
-ul
-{
-	position: absolute; 
-	z-index: 1; 
-	left: 20px; 
-	top: 100px;
-	opacity: 0.6;
-	width: 150;
-	padding: 5px;
-	list-style-type: none;
-	border-style: solid;
-	border-width: 1px;
-	border-color: white;
+[id="3d_ui"] .hud-scene-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 16px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--hud-text);
+	font-family: var(--hud-font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-A:link
-{
-	color: white;
-	opacity: 0.4;
-	font-weight: bold;
-	text-decoration: none; 
-	text-align: left;
-	font-size: 150%;
+[id="3d_ui"] .hud-scene-btn:hover {
+	background: var(--hud-surface-hover);
+	border-color: var(--hud-border);
+	color: #ffffff;
 }
 
-
-A:active
-{
-	color: white;
-	opacity: 0.4; 
-	text-decoration: none; 
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+[id="3d_ui"] .hud-scene-btn:active {
+	background: var(--hud-accent-soft);
+	border-color: rgba(232, 164, 92, 0.35);
 }
 
-
-A:visited
-{
-	color: white;
-	opacity: 0.2; 
-	text-decoration: none; 
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+[id="3d_ui"] .hud-scene-btn:focus-visible {
+	outline: 2px solid var(--hud-accent);
+	outline-offset: -2px;
 }
 
-
-A:hover
-{
-	color: white;
-	opacity: 0.8;
-	font-size: 32px;
-	font-weight: bold; 
-	font-style: italic; 
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+[id="3d_ui"] .hud-arrow {
+	width: 16px;
+	height: 16px;
+	color: var(--hud-accent);
+	flex-shrink: 0;
+	transition: transform 160ms ease;
 }
 
-#loading
-{
-	color: white;
-	opacity: .5;
-	position: absolute; 
-	top: 20%;
-    left: 50%;
-	width: 1000px;
-	height: 60px;
-	margin-left: -500px;
-	margin-top: -30px;
-	z-index: 1; 
-	text-decoration: none; 
-	text-align: center;
-	vertical-align: middle;
-	font-size: 175%;
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+[id="3d_ui"] .hud-scene-btn--prev:hover .hud-arrow--prev {
+	transform: translateX(-3px);
 }
 
-#stats *{
-	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+[id="3d_ui"] .hud-scene-btn--next:hover .hud-arrow--next {
+	transform: translateX(3px);
+}
+
+[id="3d_ui"] .hud-label-short {
+	display: none;
+}
+
+[id="3d_ui"] .hud-dock-divider {
+	width: 1px;
+	height: 24px;
+	background: var(--hud-divider);
+	flex-shrink: 0;
+}
+
+[id="3d_ui"] .hud-scene-meta {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 0 16px;
+	min-width: 148px;
+	justify-content: center;
+	white-space: nowrap;
+}
+
+[id="3d_ui"] .hud-scene-title {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: #ffffff;
+}
+
+[id="3d_ui"] .hud-scene-index {
+	font-family: var(--hud-font-mono);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	font-variant-numeric: tabular-nums;
+	color: var(--hud-text-muted);
+}
+
+[id="3d_ui"] .hud-scene-index:empty {
+	display: none;
+}
+
+/* Legacy Three.js Stats Overlay (kept subtle if mounted) */
+#stats * {
+	font-family: var(--hud-font-mono);
 	background-color: transparent;
-	color: white;
-	font-size: 90%;
+	color: var(--hud-text);
+	font-size: 11px;
 	opacity: 0.8;
 }
 
-#percentage{
-	font-size: 130%;
+/* Responsive Refinements */
+@media (max-width: 960px) {
+	[id="3d_ui"] .hud-top {
+		padding: 16px 16px 0;
+	}
+
+	[id="3d_ui"] .hud-controls-legend {
+		gap: 8px;
+		font-size: 11px;
+	}
 }
 
-#assets
-{
-	font-size: 85%;
+@media (max-width: 720px) {
+	[id="3d_ui"] .hud-brand-name {
+		font-size: 12px;
+	}
+
+	[id="3d_ui"] .hud-controls-legend {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+		padding: 6px 8px;
+	}
+
+	[id="3d_ui"] .hud-control-sep {
+		display: none;
+	}
+
+	[id="3d_ui"] .hud-controls-cluster {
+		align-items: flex-start;
+	}
+
+	[id="3d_ui"] .hud-bottom {
+		bottom: 16px;
+	}
+
+	[id="3d_ui"] .hud-scene-btn {
+		padding: 0 12px;
+		font-size: 12px;
+	}
+
+	[id="3d_ui"] .hud-label-full {
+		display: none;
+	}
+
+	[id="3d_ui"] .hud-label-short {
+		display: inline;
+	}
+
+	[id="3d_ui"] .hud-scene-meta {
+		min-width: 0;
+		padding: 0 10px;
+		gap: 6px;
+	}
+
+	[id="3d_ui"] .hud-scene-title {
+		font-size: 12px;
+	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	[id="3d_ui"] *,
+	[id="3d_ui"] *::before,
+	[id="3d_ui"] *::after {
+		transition: none !important;
+	}
+}
 
-
-
-
-
-
-
+/* Disable expensive backdrop blur only on software WebGL renderers */
+html.is-software-gl [id="3d_ui"] .hud-brand-bar,
+html.is-software-gl [id="3d_ui"] .hud-nav,
+html.is-software-gl [id="3d_ui"] .hud-controls-cluster,
+html.is-software-gl [id="3d_ui"] .hud-scene-dock {
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}

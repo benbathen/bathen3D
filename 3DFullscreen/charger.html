@@ -9,11 +9,9 @@
 
 <body>
     <!--#include virtual="/includes/3dmenus.html" -->
-    <script src="https://ajax.googleapis.com/ajax/libs/threejs/r83/three.min.js"></script>
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <script src="js/simplex_noise/simplex-noise.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/threejs/r83/three.min.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js" crossorigin="anonymous"></script>
     <script src="js/controls/OrbitControls.js"></script>
-    <script src="js/typedarray.js"></script>
     <script src="js/fade_3dmenu.js"></script>
 	<script src="js/SubdivisionModifier.js"></script>  
 	<script src="js/assignUVs.js"></script>
@@ -35,8 +33,8 @@
         var group = new THREE.Object3D();
 
         //create a cubeCamera for the reflections on the car
-        cubeCamera = new THREE.CubeCamera(1, 2000, 1024); // parameters: near, far, resolution
-        cubeCamera.renderTarget.minFilter = THREE.LinearMipMapLinearFilter; // mipmap filter
+        var cubeCamera = new THREE.CubeCamera(1, 2000, 1024); // parameters: near, far, resolution
+        cubeCamera.renderTarget.texture.minFilter = THREE.LinearMipMapLinearFilter; // mipmap filter
         cubeCamera.position.y = 30;
         scene.add(cubeCamera);
 
@@ -83,7 +81,7 @@
                 //specularMap: spec_tex,
                 emissive: 0x222222,
                 ambient: 0xAAAAAA,
-                envMap: cubeCamera.renderTarget,
+                envMap: cubeCamera.renderTarget.texture,
                 transparent: false,
                 specular: 0x888888,
                 shininess: 100
@@ -103,7 +101,7 @@
             cubeCamera.updateCubeMap(renderer, scene);
             bodyMesh.visible = true;
             group.add(bodyMesh);
-        });
+        }, undefined, function() {});
 		
 		//add a plane for the shadow
         var geometry = new THREE.PlaneGeometry(20, 20);
@@ -123,7 +121,6 @@
         camera.position.set(7.176876051397759, 4.687126956627193, 11.604238446872838);
         //camera.rotation(-0.28510892345912675, 0.58201659225967,	0.15974372486803115);
         controls = new THREE.OrbitControls(camera);
-        controls.addEventListener('change', render);
 
         scene.fog = new THREE.Fog(0x6283AA, 0, 300);
 
@@ -131,7 +128,7 @@
         window.onresize = function(event) {
             renderer.setSize(window.innerWidth, window.innerHeight);
             camera.aspect = window.innerWidth / window.innerHeight;
-            location.reload(true);
+            camera.updateProjectionMatrix();
         }
 
 

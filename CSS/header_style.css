@@ -1,90 +1,371 @@
 @font-face {
-    font-family: myFirstFont;
-    src: url('/fonts/Venera-500.otf');
-    font-weight: bold;
+	font-family: myFirstFont;
+	src: url('/fonts/Venera-500.otf') format('opentype');
+	font-weight: 500;
+	font-display: swap;
 }
 
-.ddItem{
-	border: 1px solid black;
-	background-color: grey;
+#navbar.site-header {
+	position: sticky;
+	top: 0;
+	left: 0;
+	right: 0;
 	width: 100%;
-	border-top: 1px solid white;
-	border-left: 1px solid grey;
-	border-bottom: 1px solid darkgrey;
-	border-bottom: 1px solid black;
-}
-
-.ddItem:hover{
-	background-color: white;	
-}
-
-
-.btn{
-	display: inline-block;
-	color: white;
-	text-shadow: 0 0 3px white;
-	margin: 1%;
-	width: 10%;
-	height: 10%;
-	text-align: center;
-	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
-    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Safari 5.1 to 6.0 */
-    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Opera 11.1 to 12.0 */
-    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Firefox 3.6 to 15 */
-    background: linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* Standard syntax */
-	border-top: 1px solid white;
-	border-left: 1px solid grey;
-	border-bottom: 1px solid darkgrey;
-	border-bottom: 1px solid black;
-	border-radius: 5px;
-	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
-	z-index: 10;
-}
-
-#dropDown{
-	position: absolute;
-	left: 30%;
-	top: 10%;
-	background-color: grey;
-	display: none;
-	font-size: 0.9em;
-	padding: 5px;
-	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
-    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Safari 5.1 to 6.0 */
-    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Opera 11.1 to 12.0 */
-    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Firefox 3.6 to 15 */
-    background: linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* Standard syntax */
-	border-top: 1px solid white;
-	border-left: 1px solid grey;
-	border-bottom: 1px solid darkgrey;
-	border-bottom: 1px solid black;
-	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
-	z-index: 2;
-}
-
-
-#navbar {
-	position: absolute;
-	left: 50%;
-	top: 0%;
-	transform: translate(-50%, 0%);
-    width: 100%;
-	background-color: transparent;
-	text-align: center;
-	vertical-align: middle;
 	z-index: 100;
-	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
-	background-color: rgba(0, 0, 0, 0.3);
-	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
-    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* For Safari 5.1 to 6.0 */
-    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.5)); /* For Opera 11.1 to 12.0 */
-    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* For Firefox 3.6 to 15 */
-    background: linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* Standard syntax */
-	border-top: 1px solid white;
-	border-left: 1px solid grey;
-	border-bottom: 1px solid darkgrey;
-	border-bottom: 1px solid black;
-	z-index: 1;
+	background: rgba(13, 15, 18, 0.86);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+	backdrop-filter: blur(14px) saturate(135%);
+	-webkit-backdrop-filter: blur(14px) saturate(135%);
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	box-sizing: border-box;
 }
 
+#navbar.site-header *,
+#navbar.site-header *::before,
+#navbar.site-header *::after {
+	box-sizing: border-box;
+}
 
+#navbar .site-header-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	height: 60px;
+	padding: 0 28px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+}
+
+/* Zone 1: Single-element Brand Wordmark */
+#navbar a.site-brand,
+#navbar a.site-brand:link,
+#navbar a.site-brand:visited {
+	font-family: myFirstFont, 'Plus Jakarta Sans', sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	line-height: 1;
+	color: #f4f4f5;
+	text-decoration: none;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: opacity 160ms ease;
+}
+
+#navbar a.site-brand:hover {
+	opacity: 0.85;
+	color: #ffffff;
+	font-style: normal;
+	font-weight: 500;
+}
+
+#navbar a.site-brand:focus-visible {
+	outline: 2px solid #e8a45c;
+	outline-offset: 5px;
+	border-radius: 4px;
+}
+
+/* Zone 2: Clean Single-Line Navigation */
+#navbar .site-nav {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	min-width: 0;
+}
+
+#navbar a.site-nav-link,
+#navbar a.site-nav-link:link,
+#navbar a.site-nav-link:visited {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 8px 0;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 13.5px;
+	font-weight: 500;
+	letter-spacing: 0.015em;
+	color: #a8b0bc;
+	text-decoration: none;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: color 160ms ease;
+}
+
+#navbar a.site-nav-link::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 2px;
+	height: 1.5px;
+	background: #e8a45c;
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#navbar a.site-nav-link:hover,
+#navbar a.site-nav-link.is-active {
+	color: #f4f4f5;
+	font-style: normal;
+	font-weight: 500;
+}
+
+#navbar a.site-nav-link:hover::after,
+#navbar a.site-nav-link.is-active::after {
+	transform: scaleX(1);
+}
+
+#navbar a.site-nav-link:focus-visible {
+	outline: 2px solid #e8a45c;
+	outline-offset: 4px;
+	border-radius: 4px;
+	color: #ffffff;
+}
+
+/* Gallery Dropdown */
+#navbar .site-nav-dropdown {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+#navbar .site-nav-chevron {
+	width: 13px;
+	height: 13px;
+	opacity: 0.72;
+	transition: transform 160ms ease;
+}
+
+#navbar .site-nav-dropdown:hover .site-nav-chevron,
+#navbar .site-nav-dropdown:focus-within .site-nav-chevron,
+#navbar .site-nav-dropdown.is-open .site-nav-chevron {
+	transform: rotate(180deg);
+}
+
+#navbar #dropDown.site-dropdown-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: -12px;
+	min-width: 192px;
+	padding: 6px;
+	border-radius: 10px;
+	background: rgba(18, 21, 27, 0.96);
+	border: 1px solid rgba(255, 255, 255, 0.11);
+	box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-4px);
+	pointer-events: none;
+	transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+	z-index: 120;
+}
+
+/* Invisible hover bridge so moving cursor from trigger to menu never drops focus */
+#navbar #dropDown.site-dropdown-menu::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -10px;
+	height: 10px;
+}
+
+#navbar .site-nav-dropdown:hover #dropDown.site-dropdown-menu,
+#navbar .site-nav-dropdown:focus-within #dropDown.site-dropdown-menu,
+#navbar .site-nav-dropdown.is-open #dropDown.site-dropdown-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+#navbar a.ddItem,
+#navbar a.ddItem:link,
+#navbar a.ddItem:visited {
+	display: block;
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	color: #cbd2dc;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 140ms ease, color 140ms ease;
+}
+
+#navbar a.ddItem:hover {
+	background: rgba(255, 255, 255, 0.08);
+	color: #ffffff;
+	font-style: normal;
+	font-weight: 500;
+}
+
+#navbar a.ddItem:focus-visible {
+	outline: 2px solid #e8a45c;
+	outline-offset: -2px;
+	color: #ffffff;
+}
+
+/* Zone 3: Primary Action + Mobile Trigger */
+#navbar .site-header-action {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+#navbar a.site-cta,
+#navbar a.site-cta:link,
+#navbar a.site-cta:visited {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	padding: 0 16px;
+	border-radius: 8px;
+	border: 1px solid rgba(232, 164, 92, 0.42);
+	background: rgba(232, 164, 92, 0.12);
+	color: #f3c48e;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.015em;
+	text-decoration: none;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#navbar a.site-cta:hover {
+	background: rgba(232, 164, 92, 0.22);
+	border-color: rgba(232, 164, 92, 0.7);
+	color: #ffffff;
+	font-style: normal;
+	font-weight: 600;
+}
+
+#navbar a.site-cta:focus-visible {
+	outline: 2px solid #e8a45c;
+	outline-offset: 2px;
+}
+
+/* Mobile Toggle Button */
+#navbar .site-mobile-toggle {
+	display: none;
+	appearance: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.04);
+	color: #e4e7ec;
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+#navbar .site-mobile-toggle:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+}
+
+#navbar .site-mobile-toggle:focus-visible {
+	outline: 2px solid #e8a45c;
+	outline-offset: 2px;
+}
+
+#navbar .site-toggle-icon {
+	width: 18px;
+	height: 18px;
+}
+
+#navbar .site-mobile-toggle[aria-expanded="false"] .site-toggle-icon--close,
+#navbar .site-mobile-toggle[aria-expanded="true"] .site-toggle-icon--menu {
+	display: none;
+}
+
+/* Mobile Drawer */
+#navbar .site-mobile-drawer {
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(13, 15, 18, 0.98);
+	padding: 12px 20px 18px;
+}
+
+#navbar .site-mobile-drawer[hidden] {
+	display: none;
+}
+
+#navbar .site-mobile-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+#navbar .site-mobile-nav a,
+#navbar .site-mobile-nav a:link,
+#navbar .site-mobile-nav a:visited {
+	display: block;
+	padding: 10px 12px;
+	border-radius: 8px;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	color: #d1d5db;
+	text-decoration: none;
+	transition: background-color 140ms ease, color 140ms ease;
+}
+
+#navbar .site-mobile-nav a:hover,
+#navbar .site-mobile-nav a.is-active {
+	background: rgba(255, 255, 255, 0.07);
+	color: #ffffff;
+	font-style: normal;
+	font-weight: 500;
+}
+
+@media (max-width: 960px) {
+	#navbar .site-header-inner {
+		padding: 0 20px;
+		gap: 16px;
+	}
+
+	#navbar .site-nav {
+		display: none;
+	}
+
+	#navbar .site-mobile-toggle {
+		display: inline-flex;
+	}
+}
+
+@media (max-width: 480px) {
+	#navbar a.site-brand,
+	#navbar a.site-brand:link,
+	#navbar a.site-brand:visited {
+		font-size: 11.5px;
+		letter-spacing: 0.11em;
+	}
+
+	#navbar a.site-cta,
+	#navbar a.site-cta:link,
+	#navbar a.site-cta:visited {
+		height: 34px;
+		padding: 0 12px;
+		font-size: 12px;
+	}
+}
+
+@media print {
+	#navbar.site-header {
+		display: none !important;
+	}
+}

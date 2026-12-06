@@ -1,168 +1,211 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>BenBathen'sLinks</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    
-	<link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen>
-	<link REL=StyleSheet HREF="/CSS/links.css" type="text/css" MEDIA=screen>
-	<link rel="stylesheet" href="/CSS/header_style.css">
-	
-    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-    <script src="/js/dropdown_script.js"></script>
-	<script>
-	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-	  ga('create', 'UA-100392301-1', 'auto');
-	  ga('send', 'pageview');
-
-	</script>
-
-    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
-		
-		I love 3D animation whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
-    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
-    <meta name="copyright" content="Copyright © 2015 ">
-    <meta name="author" content="Benjamin Bathen">
-    <script>
-        function showDescription(name) {
-            $(name).fadeTo('slow', 1);
-            $(name).css('display', 'block');
-            $(name).css('visibility', 'visibility');
-        }
-
-        function hideDescription(name) {
-            $(name).fadeTo('slow', 0);
-            $(name).css('display', 'none');
-            $(name).css('visibility', 'none');
-        }
-
-        window.onload = function() {
-            $('div', $('#placeholder')).each(function() {
-				$(name).css('display', 'none');
-                $(this).css('visibility', 'none');
-            });
-        };
-    </script>
-
-
-
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen — Links</title>
+	<meta name="description" content="Curated links to artists, collaborators, studios, and WebGL / Three.js resources from Ben Bathen.">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/pages.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
 </head>
 
 <body>
 	<!--#include virtual="/includes/header.html" -->
-    <div id="linksBkg">
-        
 
-        <table class="links">
-            <tr>
-                <td class="linkcell">
-                    <a onmouseover="showDescription('#melly')" onmouseout="hideDescription('#melly')" href="http://www.missmonster.com/">Melly Curphy </a>
-                    <br/>
-                    <a onmouseover="showDescription('#felipe')" onmouseout="hideDescription('#felipe')" href="http://www.felipesmith.com">Felipe Smith</a>
-                    <br/>
-                    <a onmouseover="showDescription('#mark')" onmouseout="hideDescription('#mark')" href="http://www.molitorious.com">Mark Molitor</a>
-                    <br/>
-                    <a onmouseover="showDescription('#phillip')" onmouseout="hideDescription('#phillip')" href="http://www.artofphilipstraub.com/">Philip Straub</a>
-                    <br/>
-                    <a onmouseover="showDescription('#covell')" onmouseout="hideDescription('#covell')" href="http://www.markcovell.com">Mark Covell</a>
-                    <br/>
-                    <a onmouseover="showDescription('#lynx')" onmouseout="hideDescription('#lynx')" href="http://www.darklynx.com">DarkLynx</a>
-                    <br/>
-                    <a onmouseover="showDescription('#richard')" onmouseout="hideDescription('#richard')" href="http://www.freelance-animation.com/">Richard Cheek</a>
-                    <br/>
-                    <a onmouseover="showDescription('#rick')" onmouseout="hideDescription('#rick')" href="http://members.cox.net/rikgonzo/">Rick Gonzales</a>
-                    <br/>
-                    <a onmouseover="showDescription('#david')" onmouseout="hideDescription('#david')" href="http://www.dvschafer.com/">David Schaeffer</a>
-                    <br/>
-                    <a onmouseover="showDescription('#bobby')" onmouseout="hideDescription('#bobby')" href="http://bobbyroe.com/2014/">Bobby Roe</a>
-                </td>
-                <td class="linkcell">
-                    <a onmouseover="showDescription('#toontown')" onmouseout="hideDescription('#toontown')" href="http://play.toontown.com/webHome.php">Toontown Online</a>
-                    <br/>
-                    <a onmouseover="showDescription('#disney')" onmouseout="hideDescription('#disney')" href="http://disney.go.com/home/today/index.html">Disney </a>
-                    <br/>
-                    <a onmouseover="showDescription('#turbosquid')" onmouseout="hideDescription('#turbosquid')" href="http://www.turbosquid.com">TurboSquid</a>
-                    <br/>
-                    <a onmouseover="showDescription('#harmonix')" onmouseout="hideDescription('#harmonix')" href="http://www.harmonixmusic.com">Harmonix Music Systems</a>
-                    <br/>
-                    <a onmouseover="showDescription('#anderson')" onmouseout="hideDescription('#anderson')" href="http://www.anderson3.com">Anderson</a>
-                    <br/>
-                    <a onmouseover="showDescription('#webgl')" onmouseout="hideDescription('#webgl')" href="https://developer.mozilla.org/en-US/docs/Web/WebGL">WebGL Mozilla Explanation</a>
-                    <br/>
-                    <a onmouseover="showDescription('#threejs')" onmouseout="hideDescription('#threejs')" href="http://threejs.org/">Three.js</a>
-                    <br/>
-					 <a onmouseover="showDescription('#wikiGallery')" onmouseout="hideDescription('#wikiGallery')" href="http://www.wikigallery.org">WikiGallery</a>
-                    <br/>
-                </td>
-            </tr>
-        </table>
+	<main class="page-shell" id="linksBkg">
+		<header class="page-hero">
+			<p class="editorial-kicker">Directory &middot; Friends &amp; Resources</p>
+			<h1 class="page-title">Links</h1>
+			<p class="page-lead">
+				Artists, technical directors, studios I&rsquo;ve worked with, and favorite WebGL &amp; art references.
+			</p>
+		</header>
 
-        <div id='placeholder'>
-            <div id="melly" class="description">
-                <p>Missmonster.com is the portfolio website of Melita Curphy. She is originally from Texas but currently lives in Chicago.  She attended the School of the Art Institute of Chicago ’96-2000 after graduating from the Idyllwild School of Music and the Arts in California. Her sculpture, leather and casting work is self taught..</p>
-            </div>
-            <div id="felipe" class="description">
-                <p>Felipe Smith is an artist from Argentina. He does character design for Nickelodeon while drawing full comic books for both Marvel and DC at the same time.  He is a hurricane like force of comic book art, writing, inking, and coloring.</p>
-            </div>
-            <div id="mark" class="description">
-                <p>Mark Molitor is an illustrator from Chicago. He has mad skills.</p>
-            </div>
-            <div id="phillip" class="description">
-                <p>Phillip Straub is an art director. He bench presses other art directors to "warm up the guns" before painting.  He was an art director at EA but he left because he thought they didn't work enough hours.</p>
-            </div>
-            <div id="covell" class="description">
-                <p>Mark Covell is an illustrator and storyboard artist. He does the storyboards for Family Guy. Especially the ones that have to do with Def Leppard.</p>
-            </div>
-            <div id="lynx" class="description">
-                <p>Eric Lynn is a 3D modeler in San Diego. This man has taken the term 'low poly' to an extreme.</p>
-            </div>
-            <div id="richard" class="description">
-                <p>Richard Cheek is an animator and technical artist from England. Everybody in England would be speaking German if it wasn't for us.</p>
-            </div>
-            <div id="david" class="description">
-                <p>David Schaeffer is an experienced technical artist, visual effects specialist and imagineer from Hollywood. He does amazing work with art and technology. </p>
-            </div>
-            <div id="rick" class="description">
-                <p>Rick Gonzales is an experienced and dedicated Lead Artist that excels both in his own artistic ability and in managing and mentoring others.</p>
-            </div>
-            <div id="bobby" class="description">
-                <p>I don't know Bobby Roe, but there is one thing I do know, His website is awesome.</p>
-            </div>
-            <div id="toontown" class="description">
-                <p>Toontown was an MMORPG created at the Disney Virtual Reality studio. It won Online game of the year and it's fan site still has a huge cult following.</p>
-            </div>
-            <div id="disney" class="description">
-                <p>So apparently there was another artist that went to school in Chicago and then moved out to Los Angeles a long time ago. His companies website is alright too.</p>
-            </div>
-            <div id="turbosquid" class="description">
-                <p>a digital marketplace to buy or sell 3D models. so far I have made $9.</p>
-            </div>
-            <div id="harmonix" class="description">
-                <p>My previous company, Harmonix, the creators of Rock Band. A very cool place that makes very cool games.</p>
-            </div>
-            <div id="turbosquid" class="description">
-                <p>Some excellent links and resources from Mozilla, the makers of Firefox, on WebGL. If you are interested in doing 3D for the web this is a great place.</p>
-            </div>
-            <div id="webgl" class="description">
-                <p>Some excellent links and resources from Mozilla, the makers of Firefox, on WebGL. If you are interested in doing 3D for the web this is a great place.</p>
-            </div>
-            <div id="anderson" class="description">
-                <p>A motion graphics studio with some pretty cool stuff. Mike Carangelo is one of their most talented artists.</p>
-            </div>
-            <div id="threejs" class="description">
-                <p>Mr. Doob's javascript api for working with WebGL. This is a fantastic open source project and I would definitely recommend using it or even contributing to it. Thanks Mr. Doob.</p>
-            </div>
-			 <div id="wikiGallery" class="description">
-                <p> wikigallery.org, the largest "Open Community" Fine Art Wiki Project in the world. wikigallery.org receives millions of visitors monthly. The wikigallery.org database of Fine Art images and articles is in the millions and wikigallery.org continues to grow daily.  wikigallery.org is a nonprofit organization. </p>
-            </div>
-        </div>
-    </div>
-	<!--#include virtual="/includes/footer.html" -->
+		<div class="links-sections">
+			<!-- Section 01: Artists & Collaborators -->
+			<section aria-labelledby="links-artists">
+				<div class="section-header">
+					<span class="section-index">01</span>
+					<h2 id="links-artists" class="section-title">Artists &amp; Collaborators</h2>
+				</div>
+
+				<div class="links-grid">
+					<a class="link-card" href="http://www.missmonster.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Melly Curphy</span>
+							<span class="link-card-domain">missmonster.com</span>
+						</div>
+						<p class="link-card-desc">Missmonster.com is the portfolio website of Melita Curphy. She is originally from Texas but currently lives in Chicago. She attended the School of the Art Institute of Chicago &rsquo;96&ndash;2000 after graduating from the Idyllwild School of Music and the Arts in California. Her sculpture, leather and casting work is self taught.</p>
+					</a>
+
+					<a class="link-card" href="http://www.felipesmith.com" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Felipe Smith</span>
+							<span class="link-card-domain">felipesmith.com</span>
+						</div>
+						<p class="link-card-desc">Felipe Smith is an artist from Argentina. He does character design for Nickelodeon while drawing full comic books for both Marvel and DC at the same time. He is a hurricane like force of comic book art, writing, inking, and coloring.</p>
+					</a>
+
+					<a class="link-card" href="http://www.molitorious.com" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Mark Molitor</span>
+							<span class="link-card-domain">molitorious.com</span>
+						</div>
+						<p class="link-card-desc">Mark Molitor is an illustrator from Chicago. He has mad skills.</p>
+					</a>
+
+					<a class="link-card" href="http://www.artofphilipstraub.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Philip Straub</span>
+							<span class="link-card-domain">artofphilipstraub.com</span>
+						</div>
+						<p class="link-card-desc">Phillip Straub is an art director. He bench presses other art directors to &ldquo;warm up the guns&rdquo; before painting. He was an art director at EA but he left because he thought they didn&rsquo;t work enough hours.</p>
+					</a>
+
+					<a class="link-card" href="http://www.markcovell.com" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Mark Covell</span>
+							<span class="link-card-domain">markcovell.com</span>
+						</div>
+						<p class="link-card-desc">Mark Covell is an illustrator and storyboard artist. He does the storyboards for Family Guy. Especially the ones that have to do with Def Leppard.</p>
+					</a>
+
+					<a class="link-card" href="http://www.darklynx.com" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">DarkLynx (Eric Lynn)</span>
+							<span class="link-card-domain">darklynx.com</span>
+						</div>
+						<p class="link-card-desc">Eric Lynn is a 3D modeler in San Diego. This man has taken the term &lsquo;low poly&rsquo; to an extreme.</p>
+					</a>
+
+					<a class="link-card" href="http://www.freelance-animation.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Richard Cheek</span>
+							<span class="link-card-domain">freelance-animation.com</span>
+						</div>
+						<p class="link-card-desc">Richard Cheek is an animator and technical artist from England. Everybody in England would be speaking German if it wasn&rsquo;t for us.</p>
+					</a>
+
+					<a class="link-card" href="http://members.cox.net/rikgonzo/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Rick Gonzales</span>
+							<span class="link-card-domain">rikgonzo</span>
+						</div>
+						<p class="link-card-desc">Rick Gonzales is an experienced and dedicated Lead Artist that excels both in his own artistic ability and in managing and mentoring others.</p>
+					</a>
+
+					<a class="link-card" href="http://www.dvschafer.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">David Schaeffer</span>
+							<span class="link-card-domain">dvschafer.com</span>
+						</div>
+						<p class="link-card-desc">David Schaeffer is an experienced technical artist, visual effects specialist and imagineer from Hollywood. He does amazing work with art and technology.</p>
+					</a>
+
+					<a class="link-card" href="http://bobbyroe.com/2014/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Bobby Roe</span>
+							<span class="link-card-domain">bobbyroe.com</span>
+						</div>
+						<p class="link-card-desc">I don&rsquo;t know Bobby Roe, but there is one thing I do know: his website is awesome.</p>
+					</a>
+				</div>
+			</section>
+
+			<!-- Section 02: Studios, Tools & Resources -->
+			<section aria-labelledby="links-resources">
+				<div class="section-header">
+					<span class="section-index">02</span>
+					<h2 id="links-resources" class="section-title">Studios, Tools &amp; WebGL Resources</h2>
+				</div>
+
+				<div class="links-grid">
+					<a class="link-card" href="https://threejs.org/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Three.js</span>
+							<span class="link-card-domain">threejs.org</span>
+						</div>
+						<p class="link-card-desc">Mr. Doob&rsquo;s JavaScript API for working with WebGL. This is a fantastic open source project and I would definitely recommend using it or even contributing to it. Thanks Mr. Doob.</p>
+					</a>
+
+					<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/WebGL" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">WebGL Mozilla Explanation</span>
+							<span class="link-card-domain">developer.mozilla.org</span>
+						</div>
+						<p class="link-card-desc">Some excellent links and resources from Mozilla, the makers of Firefox, on WebGL. If you are interested in doing 3D for the web this is a great place.</p>
+					</a>
+
+					<a class="link-card" href="https://www.harmonixmusic.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Harmonix Music Systems</span>
+							<span class="link-card-domain">harmonixmusic.com</span>
+						</div>
+						<p class="link-card-desc">My previous company, Harmonix, the creators of Rock Band. A very cool place that makes very cool games.</p>
+					</a>
+
+					<a class="link-card" href="https://www.disney.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Disney</span>
+							<span class="link-card-domain">disney.com</span>
+						</div>
+						<p class="link-card-desc">So apparently there was another artist that went to school in Chicago and then moved out to Los Angeles a long time ago. His company&rsquo;s website is alright too.</p>
+					</a>
+
+					<a class="link-card" href="http://play.toontown.com/webHome.php" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Toontown Online</span>
+							<span class="link-card-domain">play.toontown.com</span>
+						</div>
+						<p class="link-card-desc">Toontown was an MMORPG created at the Disney Virtual Reality studio. It won Online Game of the Year and its fan site still has a huge cult following.</p>
+					</a>
+
+					<a class="link-card" href="https://www.turbosquid.com/" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">TurboSquid</span>
+							<span class="link-card-domain">turbosquid.com</span>
+						</div>
+						<p class="link-card-desc">A digital marketplace to buy or sell 3D models. So far I have made $9.</p>
+					</a>
+
+					<a class="link-card" href="http://www.anderson3.com" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">Anderson</span>
+							<span class="link-card-domain">anderson3.com</span>
+						</div>
+						<p class="link-card-desc">A motion graphics studio with some pretty cool stuff. Mike Carangelo is one of their most talented artists.</p>
+					</a>
+
+					<a class="link-card" href="http://www.wikigallery.org" target="_blank" rel="noopener noreferrer">
+						<div class="link-card-head">
+							<span class="link-card-title">WikiGallery</span>
+							<span class="link-card-domain">wikigallery.org</span>
+						</div>
+						<p class="link-card-desc">wikigallery.org, the largest &ldquo;Open Community&rdquo; Fine Art Wiki Project in the world. wikigallery.org receives millions of visitors monthly. The database of Fine Art images and articles is in the millions and continues to grow daily. wikigallery.org is a nonprofit organization.</p>
+					</a>
+				</div>
+			</section>
+		</div>
+
+		<footer class="page-footer">
+			<p class="footer-note">Ben Bathen &middot; Links &amp; References</p>
+			<div class="footer-links">
+				<a href="/3DFullscreen/demon_fs.shtml">3D Showcase</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/scripts.shtml">Scripts</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/resume.shtml">Resume</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/contact.shtml">Contact</a>
+			</div>
+		</footer>
+	</main>
 </body>
 
 </html>

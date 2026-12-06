@@ -1,196 +1,184 @@
 <!DOCTYPE html>
-<html>
-   <head>
-      <title>BEN BATHEN'S 3D PORTFOLIO</title>
-	  <meta charset="utf-8">
-	  <link REL=StyleSheet HREF="../CSS/style3D.css" type="text/css" MEDIA=screen>
-   </head>
-   <body>
-      <script>
-		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+<html lang="en">
 
-		  ga('create', 'UA-100392301-1', 'auto');
-		  ga('send', 'pageview');
+<head>
+	<title>BEN BATHEN'S 3D PORTFOLIO</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+	<link rel="stylesheet" href="../CSS/style3D.css" type="text/css" media="screen">
+</head>
 
-		</script>
-		<div id="fb-root"></div>
-		<script>
-			(function(d, s, id) {
-				var js, fjs = d.getElementsByTagName(s)[0];
-				if (d.getElementById(id)) return;
-				js = d.createElement(s);
-				js.id = id;
-				js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.9";
-				fjs.parentNode.insertBefore(js, fjs);
-			}(document, 'script', 'facebook-jssdk'));
-		</script>
-		<div class="fb-share-button" style="position: fixed"
-			data-href="https://www.benbathen.com" 
-			data-layout="button_count" 
-			data-size="small" data-mobile-iframe="true">
-			<a class="fb-xfbml-parse-ignore" 
-			target="_blank" 
-			href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.benbathen.com%2F&amp;src=sdkpreparse">Share</a>
-		</div>
-		<!--#include virtual="../includes/3dmenus.html" -->
-		<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-		<script src="js/three.min.js"></script>
-		<script src="js/simplex_noise/simplex-noise.min.js"></script>
-		<script src="js/controls/OrbitControls.js"></script>
-		<script src="js/typedarray.js"></script>
-		<script src="js/fade_3dmenu.js"></script>
-		<script>
-			var controls;
-			
+<body>
+	<!--#include virtual="../includes/3dmenus.html" -->
+	<script src="js/three.min.js"></script>
+	<script src="js/simplex_noise/simplex-noise.min.js"></script>
+	<script src="js/controls/OrbitControls.js"></script>
+	<script src="js/scene_runtime.js"></script>
+	<script src="js/fade_3dmenu.js"></script>
+	<script>
+		(function () {
+			'use strict';
+
 			var scene = new THREE.Scene();
-			var camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 2000); 
-			var randX = (Math.random() * 20) + 40;
-			var randY = (Math.random() * 40) + 15;
-			var randZ = (Math.random() * 30) + 40;
-			camera.position.set(randX, randY, randZ);
-			camera.lookAt(new THREE.Vector3(0,5,0));
+			var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+			camera.position.set(
+				(Math.random() * 20) + 40,
+				(Math.random() * 40) + 15,
+				(Math.random() * 30) + 40
+			);
+			camera.lookAt(new THREE.Vector3(0, 5, 0));
 
-			controls = new THREE.OrbitControls( camera );
-			controls.addEventListener( 'change', render );
-			var loader = new THREE.JSONLoader(); // init the loader util
+			var controls = new THREE.OrbitControls(camera);
+			var loader = new THREE.JSONLoader();
 			var textureLoader = new THREE.TextureLoader();
-			
+
 			var group = new THREE.Object3D();
-			
-			var renderer = new THREE.WebGLRenderer({ alpha: true, antialiasing: true }); 
-			renderer.setSize(window.innerWidth, window.innerHeight);
-			renderer.setPixelRatio(2);
-			document.body.appendChild(renderer.domElement); 
-			
-			window.onresize = function(event) {
-					renderer.setSize(window.innerWidth, window.innerHeight); 
-					camera.aspect = window.innerWidth/ window.innerHeight;
-			}
-			
+			scene.add(group);
+
+			var renderer = Bathen3D.createRenderer({ alpha: true, antialias: true });
+			document.body.appendChild(renderer.domElement);
+
 			scene.fog = new THREE.Fog(0xff941a, 0, 2000);
-			
-			// load the spaceship
+
+			// Load the spaceship
 			loader.load('models/spaceship/spaceship.js', function (geometry) {
-				var tex = textureLoader.load('sourceimages/spaceship/spaceship_color.jpg');
-				var spec_tex = textureLoader.load('sourceimages/spaceship/spaceship_spec.jpg');
-				var material = new THREE.MeshPhongMaterial({map: tex, specularMap: spec_tex, emissive: 0x000000, specular: 0x888888, shininess: 50});
+				var tex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/spaceship_color.jpg');
+				var specTex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/spaceship_spec.jpg');
+				var material = new THREE.MeshPhongMaterial({
+					map: tex,
+					specularMap: specTex,
+					emissive: 0x000000,
+					specular: 0x888888,
+					shininess: 50,
+					side: THREE.DoubleSide
+				});
 				material.reflectivity = 1;
-				material.side = THREE.DoubleSide;
-				mesh = new THREE.Mesh(geometry,	material);
-				group.add( mesh );
-				scene.add(group);
-			});		
+				group.add(new THREE.Mesh(geometry, material));
+			});
 
-			// load the spaceship windshield
+			// Load the spaceship windshield
 			loader.load('models/spaceship/glass.js', function (geometry) {
-				var material = new THREE.MeshPhongMaterial({color: 0x55FFAA, reflectivity: .5, transparent: true, opacity: 0.4, specular: 0xFFFFFF, shininess: 200});
-				material.side = THREE.DoubleSide;
-				mesh = new THREE.Mesh(geometry,	material);
-				group.add( mesh );
+				var material = new THREE.MeshPhongMaterial({
+					color: 0x55FFAA,
+					reflectivity: 0.5,
+					transparent: true,
+					opacity: 0.4,
+					specular: 0xFFFFFF,
+					shininess: 200,
+					side: THREE.DoubleSide
+				});
+				group.add(new THREE.Mesh(geometry, material));
 			});
 
-			// load the pilot
+			// Load the pilot
 			loader.load('models/spaceship/pilot.js', function (geometry) {
-				var tex = textureLoader.load('sourceimages/spaceship/pilot.png');
-				var material = new THREE.MeshPhongMaterial({map: tex});
-				material.side = THREE.DoubleSide;
-				mesh = new THREE.Mesh(geometry,	material);
-				group.add( mesh );
-			});			
+				var tex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/pilot.png');
+				group.add(new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({
+					map: tex,
+					side: THREE.DoubleSide
+				})));
+			});
 
-			var shadow_mesh = {};
-			// load the spaceship shadow
+			// Load the spaceship shadow
 			loader.load('models/spaceship/shadow.js', function (geometry) {
-				var tex = textureLoader.load('sourceimages/spaceship/shadow.png');
-				var material = new THREE.MeshPhongMaterial({map: tex, transparent: true, opacity: 0.99});
-				material.side = THREE.FrontSide;
-				shadow_mesh = new THREE.Mesh(geometry,	material);
-				shadow_mesh.position.y = .4;
-				scene.add( shadow_mesh );
-			});		
+				var tex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/shadow.png');
+				var shadowMesh = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({
+					map: tex,
+					transparent: true,
+					opacity: 0.99,
+					side: THREE.FrontSide
+				}));
+				shadowMesh.position.y = 0.4;
+				scene.add(shadowMesh);
+			});
 
-			//create the small moon
-			var map = textureLoader.load( "sourceimages/palace/small_moon.png" );
-			var material = new THREE.SpriteMaterial( { map: map, color: 0xffffff, transparent: true, opacity: .5, fog: true } ); 
-			material.blending = THREE.AdditiveBlending;
-			var sprite = new THREE.Sprite( material ); 
+			// Small moon sprite
+			var moonMap = Bathen3D.getTexture(textureLoader, 'sourceimages/palace/small_moon.png');
+			var moonMat = new THREE.SpriteMaterial({
+				map: moonMap,
+				color: 0xffffff,
+				transparent: true,
+				opacity: 0.5,
+				fog: true,
+				blending: THREE.AdditiveBlending
+			});
+			var sprite = new THREE.Sprite(moonMat);
 			sprite.position.set(0, 0, 800);
-			var scale = 400;
-			sprite.scale.set(scale, scale, scale);
-			var small_moon_group = new THREE.Object3D();
-			small_moon_group.position.set(0,0,0);
-			small_moon_group.add(sprite);
-			small_moon_group.rotation.x = (Math.PI / 4) * -1;
-			small_moon_group.rotation.y = (Math.PI / 9)  * -1;
-			scene.add(small_moon_group);			
-			
-			// load the environment
+			sprite.scale.set(400, 400, 400);
+			var smallMoonGroup = new THREE.Object3D();
+			smallMoonGroup.add(sprite);
+			smallMoonGroup.rotation.x = -(Math.PI / 4);
+			smallMoonGroup.rotation.y = -(Math.PI / 9);
+			scene.add(smallMoonGroup);
+
+			// Environment cylinder
 			loader.load('models/spaceship/environment_cylinder.js', function (geometry) {
-				var tex = textureLoader.load('sourceimages/spaceship/background.png');
-				tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-				tex.repeat.set( 2, 1 );
-				var material = new THREE.MeshBasicMaterial({map: tex, transparent: true, opacity: .99});
-				material.side = THREE.FrontSide;
-				mesh = new THREE.Mesh(geometry,	material);;
-				mesh.position.y = -1;
-				scene.add( mesh );
+				var tex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/background.png', function (t) {
+					t.wrapS = t.wrapT = THREE.RepeatWrapping;
+					t.repeat.set(2, 1);
+				});
+				var envMesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+					map: tex,
+					transparent: true,
+					opacity: 0.99,
+					side: THREE.FrontSide
+				}));
+				envMesh.position.y = -1;
+				scene.add(envMesh);
 			});
-			
-			var geometry = new THREE.CubeGeometry( 1500, 1500, 1500 );
-			var material = new THREE.MeshBasicMaterial( {color: 0xffcd61} ); 
-			material.side = THREE.BackSide;
-			var cube = new THREE.Mesh( geometry, material ); 
-			scene.add( cube );
-			
-			//create the ground texture
-			var ground_tex = textureLoader.load('sourceimages/spaceship/dirt_blur.png');
-			ground_tex.wrapS = ground_tex.wrapT = THREE.RepeatWrapping;
-			ground_tex.repeat.set( 10, 10 );
-			// load the ground
+
+			// Skybox cube
+			var cube = new THREE.Mesh(
+				new THREE.CubeGeometry(1500, 1500, 1500),
+				new THREE.MeshBasicMaterial({ color: 0xffcd61, side: THREE.BackSide })
+			);
+			scene.add(cube);
+
+			// Scrolling ground
+			var groundTex = Bathen3D.getTexture(textureLoader, 'sourceimages/spaceship/dirt_blur.png', function (t) {
+				t.wrapS = t.wrapT = THREE.RepeatWrapping;
+				t.repeat.set(10, 10);
+			});
 			loader.load('models/spaceship/ground.js', function (geometry) {
-				var material = new THREE.MeshBasicMaterial({map: ground_tex, transparent: false, opacity: .99});
-				material.side = THREE.FrontSide;
-				mesh = new THREE.Mesh(geometry,	material);
-				scene.add( mesh );
+				scene.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+					map: groundTex,
+					transparent: false,
+					opacity: 0.99,
+					side: THREE.FrontSide
+				})));
 			});
-				
-			// create a key light
-			var light1 = new THREE.HemisphereLight(0xFFFFFF, 0x000000, 1);
-			scene.add(light1);
+
+			// Hemisphere key light
+			scene.add(new THREE.HemisphereLight(0xFFFFFF, 0x000000, 1));
 
 			var count = Math.random() * 10;
 			var scalePos = 5;
+			var rollFactor = (Math.PI / 6) * 0.2;
 			var simplex = new SimplexNoise();
-			
-			window.onresize = function(event) {
-				renderer.setSize(window.innerWidth, window.innerHeight);
-				camera.aspect = window.innerWidth/window.innerHeight;
-				location.reload(true);
-			}
-			
-			var render = function () { 
 
-				//animate the ship itself
-				count += .0025;
-				Xpos = ((simplex.noise2D(count, count + -5)) - 0.5) * scalePos;
-				Ypos = ((simplex.noise2D(count + 2, count + -8)) - 0.5) * scalePos;
-				Zpos = ((simplex.noise2D(count -3, count + 4)) - 0.5) * scalePos;
-				group.position.set(Xpos, Ypos + 1, Zpos);
-				group.rotation.z = ((Math.PI/3) - ((Math.PI/3) /2)) * (simplex.noise2D(count + 5, count - 5)) * 0.2;
+			Bathen3D.bindResize(renderer, camera);
+			Bathen3D.registerCleanup(function () {
+				Bathen3D.disposeScene(scene, renderer);
+			});
 
-				//controls.update();			
-			
-				requestAnimationFrame(render); 
-				//UV animation for ground 
-				ground_tex.offset.y -= .03;	
-				renderer.render(scene, camera); 
-			};
-			
-			render(); 
-      </script> 
+			Bathen3D.createLoop(function () {
+				count += 0.0025;
+				var xPos = (simplex.noise2D(count, count - 5) - 0.5) * scalePos;
+				var yPos = (simplex.noise2D(count + 2, count - 8) - 0.5) * scalePos;
+				var zPos = (simplex.noise2D(count - 3, count + 4) - 0.5) * scalePos;
+				group.position.set(xPos, yPos + 1, zPos);
+				group.rotation.z = rollFactor * simplex.noise2D(count + 5, count - 5);
 
-   </body>
+				// Keep UV offset bounded to avoid precision loss over long sessions
+				groundTex.offset.y = (groundTex.offset.y - 0.03) % 1;
+				controls.update();
+				renderer.render(scene, camera);
+			});
+		})();
+	</script>
+</body>
+
 </html>

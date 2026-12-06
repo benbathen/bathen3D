@@ -1,60 +1,60 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
 	<title>GLSL Shader</title>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<style>
 		body {
 			margin: 0;
+			overflow: hidden;
+			background: #0d0f12;
 		}
 
 		canvas {
+			display: block;
 			width: 100%;
-			height: 100%
+			height: 100%;
 		}
 	</style>
 
-	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
 	<script src="./js/r132/build/three.js"></script>
+	<script src="./js/r132/examples/js/loaders/OBJLoader.js"></script>
+	<script src="js/scene_runtime.js"></script>
 	<script src="js/BB_Utils.js"></script>
 </head>
 
 <body>
-	<script type="module">
-		importGLSL('glsl/glslVertexShader.glsl', 'glsl/glslFragmentShader.glsl');
-		import { OBJLoader } from './js/r132/examples/jsm/loaders/OBJLoader.js';
+	<script>
+		(function () {
+			'use strict';
 
-		function generateScene() {
+			importGLSL('glsl/glslVertexShader.glsl', 'glsl/glslFragmentShader.glsl');
+
 			var scene = new THREE.Scene();
 			var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
-			var renderer = new THREE.WebGLRenderer({ alpha: true });
-			renderer.setClearColor('rgba(0,0,0, 0.5)');
-			renderer.setSize(window.innerWidth, window.innerHeight);
+			var renderer = Bathen3D.createRenderer({ alpha: true, antialias: true });
+			renderer.setClearColor(0x000000, 0.5);
 			document.body.appendChild(renderer.domElement);
 
-			const loader = new OBJLoader();
-			const texLoader = new THREE.TextureLoader();
+			var loader = new THREE.OBJLoader();
+			var texLoader = new THREE.TextureLoader();
 
-			// load a resource
-			const loadedObj = loader.load(
-				// resource URL
+			function setRepeat(t) {
+				t.wrapS = t.wrapT = THREE.RepeatWrapping;
+			}
+
+			var loadedObj = null;
+			loader.load(
 				'/3DFullscreen/models/glslShader/glslModel.obj',
-				// called when resource is loaded
 				function (object) {
-					var map1 = texLoader.load('sourceimages/demon/ground/ground_color2.jpg')
-					map1.wrapS = map1.wrapT = THREE.RepeatWrapping;
+					var map1 = Bathen3D.getTexture(texLoader, 'sourceimages/demon/ground/ground_color2.jpg', setRepeat);
+					var map2 = Bathen3D.getTexture(texLoader, 'sourceimages/demon/ground/ground_displacement.jpg', setRepeat);
+					var dispMap = Bathen3D.getTexture(texLoader, 'sourceimages/demon/ground/fractal_grime.jpg', setRepeat);
+					var transition = Bathen3D.getTexture(texLoader, 'sourceimages/demon/ground/ground_colorTransition.jpg', setRepeat);
 
-					var map2 = texLoader.load('sourceimages/demon/ground/ground_displacement.jpg')
-					map2.wrapS = map2.wrapT = THREE.RepeatWrapping;
-
-					var dispMap = texLoader.load('sourceimages/demon/ground/fractal_grime.jpg')
-					dispMap.wrapS = dispMap.wrapT = THREE.RepeatWrapping;
-
-					var transition = texLoader.load('sourceimages/demon/ground/ground_colorTransition.jpg')
-					transition.wrapS = transition.wrapT = THREE.RepeatWrapping;
-
-					//create the ground Geometry
 					var groundMat = new THREE.ShaderMaterial({
 						uniforms: {
 							map1: { value: map1 },
@@ -69,37 +69,34 @@
 					});
 
 					object.children[0].material = groundMat;
-					console.log(object);
+					loadedObj = object;
 					scene.add(object);
 				},
-				// called when loading is in progresses
-				function (xhr) {
-					// console.log((xhr.loaded / xhr.total * 100) + '% loaded');
-				},
-				// called when loading has errors
+				undefined,
 				function (error) {
-					console.log(error);
+					console.error(error);
 				}
 			);
 
-			const light = new THREE.PointLight(0xff0000, 1, 100);
+			var light = new THREE.PointLight(0xff0000, 1, 100);
 			light.position.set(20, 20, 20);
 			scene.add(light);
 
 			camera.position.set(0, 10, 5);
 			camera.lookAt(new THREE.Vector3(0, 0, 0));
 
-			var render = function () {
-				if(loadedObj){
-				loadedObj.rotation.x += .001;
-				}
-				requestAnimationFrame(render);
-				renderer.render(scene, camera);
-			};
-			render();
-		}
+			Bathen3D.bindResize(renderer, camera);
+			Bathen3D.registerCleanup(function () {
+				Bathen3D.disposeScene(scene, renderer);
+			});
 
-		setTimeout(generateScene(), 1000);
+			Bathen3D.createLoop(function () {
+				if (loadedObj) {
+					loadedObj.rotation.x += 0.001;
+				}
+				renderer.render(scene, camera);
+			});
+		})();
 	</script>
 </body>
 

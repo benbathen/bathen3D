@@ -651,6 +651,7 @@ THREE.OrbitControls = function ( object, domElement ) {
 	function onMouseDown( event ) {
 
 		if ( scope.enabled === false ) return;
+		if ( event.target && event.target.closest && event.target.closest( '[id="3d_ui"]' ) ) return;
 
 		event.preventDefault();
 
@@ -759,6 +760,7 @@ THREE.OrbitControls = function ( object, domElement ) {
 	function onTouchStart( event ) {
 
 		if ( scope.enabled === false ) return;
+		if ( event.target && event.target.closest && event.target.closest( '[id="3d_ui"]' ) ) return;
 
 		switch ( event.touches.length ) {
 

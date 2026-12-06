@@ -1,130 +1,76 @@
-function preExistsException(message) {
-    this.message = message;
-    this.name = "ArgumentException";
-}
-
-
-function stars(count, radius, vertexShaderPath, fragmentShaderPath, imagePath) {
-    this.vertexShaderPath = vertexShaderPath;
-    this.fragmentShaderPath = fragmentShaderPath;
-    this.points = null;
+function stars(count, radius, vertexShaderPath, fragmentShaderPath, imagePath, sharedTextureLoader) {
+	this.vertexShaderPath = vertexShaderPath;
+	this.fragmentShaderPath = fragmentShaderPath;
+	this.points = null;
 	this.radius = radius;
-    this.imagePath = imagePath;
-    this.importGLSL(vertexShaderPath, fragmentShaderPath);
-    this.createStars(count, this.radius);
-}
+	this.imagePath = imagePath;
 
-stars.prototype.rand = function(xmin, xmax) {
-    return Math.random() * (xmax - xmin) + xmin;
-}
-
-stars.prototype.importGLSL = function() {
-	try{
-		var vertexFile = this.vertexShaderPath.split('/').pop().split('.')[0]
-		var fragmentFile = this.fragmentShaderPath.split('/').pop().split('.')[0]
-
-		if ($("#" + vertexFile).length == 0 ) {
-			$.ajax({
-				url: this.vertexShaderPath,
-				type: 'GET',
-				async: false,
-				success: function(data) {
-					var newdiv = document.createElement("script");
-					newdiv.type = 'x-shader/x-vertex';
-					newdiv.id = vertexFile;
-					newdiv.appendChild(document.createTextNode(data));
-					$(document.body).prepend(newdiv);
-
-				}
-			})
-
-			console.log( "imported vertexShader: " + this.vertexShaderPath );
-		} else {
-			throw new preExistsException("A GLSL shader named " + vertexFile + " already exists!!");
-		}
-
-
-		if ( $("#" + fragmentFile).length == 0 ) {
-			$.ajax({
-				url: this.fragmentShaderPath,
-				type: 'GET',
-				async: false,
-				success: function(data) {
-					var newdiv = document.createElement("script");
-					newdiv.type = 'x-shader/x-fragment';
-					newdiv.id = fragmentFile;
-					newdiv.appendChild(document.createTextNode(data));
-					$(document.body).prepend(newdiv);
-
-				},
-			})
-
-			console.log( "imported fragmentShader: " + this.fragmentShaderPath );
-		} else {
-			throw new preExistsException("A GLSL shader named " + fragmentFile + " already exists!!");
-		}
-	}catch(err){
-		console.log(err.message);
+	if (typeof window.importGLSL === 'function') {
+		window.importGLSL(vertexShaderPath, fragmentShaderPath);
 	}
+	this.createStars(count, this.radius, sharedTextureLoader);
 }
 
+stars.prototype.rand = function (xmin, xmax) {
+	return Math.random() * (xmax - xmin) + xmin;
+};
 
-stars.prototype.createStars = function(count, radius) {
-    var textureLoader = new THREE.TextureLoader();
-    var particles = count;
-    var geometry = new THREE.BufferGeometry();
-    var positions = new Float32Array(particles * 3);
-    var size = new Float32Array(particles);
-    var opacity = new Float32Array(particles);
-    var radius = this.radius;
-    for (var i = 0; i < positions.length; i += 3) {
-		var rndVec = new THREE.Vector3(this.rand(-radius, radius), this.rand(-100, radius), this.rand(-radius, radius));
-		rndVec = rndVec.setLength(radius);
-        positions[i + 0] = rndVec.x;
-        positions[i + 1] = rndVec.y;
-        positions[i + 2] = rndVec.z;
-    }
+stars.prototype.createStars = function (count, radius, sharedTextureLoader) {
+	var textureLoader = sharedTextureLoader || new THREE.TextureLoader();
+	var particles = count;
+	var geometry = new THREE.BufferGeometry();
+	var positions = new Float32Array(particles * 3);
+	var size = new Float32Array(particles);
+	var opacity = new Float32Array(particles);
+	var r = this.radius;
 
-    for (var i = 0; i < positions.length; i++) {
-        size[i] = this.rand(0, 30);
-        opacity[i] = this.rand(0.01, 1.0);
-    }
+	// Single-pass initialization with scalar normalization (0 heap Vector3 allocations, fixes 3x over-iteration)
+	for (var i = 0; i < particles; i++) {
+		var i3 = i * 3;
+		var x = this.rand(-r, r);
+		var y = this.rand(-100, r);
+		var z = this.rand(-r, r);
+		var len = Math.sqrt(x * x + y * y + z * z) || 1;
+		var scale = r / len;
+		positions[i3] = x * scale;
+		positions[i3 + 1] = y * scale;
+		positions[i3 + 2] = z * scale;
 
-    geometry.addAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.addAttribute('size', new THREE.BufferAttribute(size, 1));
-    geometry.addAttribute('opacity', new THREE.BufferAttribute(opacity, 1));
+		size[i] = this.rand(0, 30);
+		opacity[i] = this.rand(0.01, 1.0);
+	}
 
-    geometry.computeBoundingSphere();
+	geometry.addAttribute('position', new THREE.BufferAttribute(positions, 3));
+	geometry.addAttribute('size', new THREE.BufferAttribute(size, 1));
+	geometry.addAttribute('opacity', new THREE.BufferAttribute(opacity, 1));
 
-    var texture = textureLoader.load(this.imagePath);
+	geometry.computeBoundingSphere();
 
-    var uniforms = {
-        texture: {
-            type: "t",
-            value: texture
-        },
-    };
+	var texture = window.Bathen3D
+		? window.Bathen3D.getTexture(textureLoader, this.imagePath)
+		: textureLoader.load(this.imagePath);
 
-    this.material = new THREE.ShaderMaterial({
-        uniforms: uniforms,
-        vertexShader: document.getElementById('starsVertexShader').textContent,
-        fragmentShader: document.getElementById('starsFragmentShader').textContent,
-        transparent: true,
-        alphaTest: 0.5,
-        blending: THREE.AdditiveBlending
-    });
+	var uniforms = {
+		texture: {
+			type: 't',
+			value: texture
+		}
+	};
 
-    this.material.depthTest = false;
+	this.material = new THREE.ShaderMaterial({
+		uniforms: uniforms,
+		vertexShader: document.getElementById('starsVertexShader').textContent,
+		fragmentShader: document.getElementById('starsFragmentShader').textContent,
+		transparent: true,
+		alphaTest: 0.5,
+		blending: THREE.AdditiveBlending
+	});
 
-    this.points = new THREE.Points(geometry, this.material);
-    this.points.renderOrder = 10;
-    return this.points;
-}
+	this.material.depthTest = false;
 
-stars.prototype.animate = function() {
-    try {
-        //this.points.material.uniforms.time.value += 0.1;
-    } catch (err) {
-        console.log(err);
-    }
-}
+	this.points = new THREE.Points(geometry, this.material);
+	this.points.renderOrder = 10;
+	return this.points;
+};
+
+stars.prototype.animate = function () {};

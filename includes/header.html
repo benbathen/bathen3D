@@ -1,21 +1,66 @@
- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<header id="navbar" class="site-header" role="banner">
+	<div class="site-header-inner">
+		<a href="/" class="site-brand" aria-label="Ben Bathen Home">BEN BATHEN</a>
 
-<div id="navbar">
-   <div class="btn"><a href='../index.shtml'><span>HOME</span></a></div>
-   <div class="btn" id="galleryBtn"><a href='../galleryPages/stills.shtml'><span onmouseover="showDD()" onmouseout="hideDD()">GALLERY</span></a>
-	  <div id="dropDown">
-		 <div class="ddItem"><a href='/galleryPages/web_development.shtml'><span>WEB<br/>DEVELOPMENT</span></a></div>
-		 <div class="ddItem"><a href='/galleryPages/stills.shtml'><span>3D STILLS</span></a></div>
-		 <div class="ddItem"><a href='/galleryPages/concept.shtml'><span>CONCEPT</span></a></div>
-		 <div class="ddItem"><a href='/galleryPages/drawings.shtml'><span>DRAWINGS</span></a></div>
-		 <div class="ddItem"><a href='/galleryPages/movies.shtml'><span>VIDEOS</span></a></div>
-	  </div>
-   </div>
-   <div class="btn"><a href='../scripts.shtml'><span>SCRIPTS</span></a></div>
-   <div class="btn"><a href='../links.shtml'><span>LINKS</span></a></div>
-   <div class="btn"><a href='../tutorial.shtml'><span>TUTORIAL</span></a></div>
-   <div class="btn"><a href='../resume.shtml'><span>RESUME</span></a></div>
-   <div class="btn"><a href='../contact.shtml'><span>CONTACT</span></a></div>
-</div>
+		<nav class="site-nav" aria-label="Primary Navigation">
+			<a class="site-nav-link" href="/" data-nav-path="/">Home</a>
 
+			<div class="site-nav-dropdown" id="galleryBtn">
+				<a class="site-nav-link site-nav-trigger" href="/galleryPages/stills.shtml" aria-haspopup="true" aria-expanded="false">
+					<span>Gallery</span>
+					<svg class="site-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+						<path d="M4.5 6.25 8 9.75l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</a>
+				<div id="dropDown" class="site-dropdown-menu" role="menu">
+					<a class="ddItem" role="menuitem" href="/galleryPages/web_development.shtml">Web Development</a>
+					<a class="ddItem" role="menuitem" href="/galleryPages/stills.shtml">3D Stills</a>
+					<a class="ddItem" role="menuitem" href="/galleryPages/concept.shtml">Concept</a>
+					<a class="ddItem" role="menuitem" href="/galleryPages/drawings.shtml">Drawings</a>
+					<a class="ddItem" role="menuitem" href="/galleryPages/movies.shtml">Videos</a>
+				</div>
+			</div>
 
+			<a class="site-nav-link" href="/scripts.shtml" data-nav-path="/scripts.shtml">Scripts</a>
+			<a class="site-nav-link" href="/links.shtml" data-nav-path="/links.shtml">Links</a>
+			<a class="site-nav-link" href="/tutorial.shtml" data-nav-path="/tutorial.shtml">Tutorial</a>
+			<a class="site-nav-link" href="/resume.shtml" data-nav-path="/resume.shtml">Resume</a>
+			<a class="site-nav-link" href="/contact.shtml" data-nav-path="/contact.shtml">Contact</a>
+		</nav>
+
+		<div class="site-header-action">
+			<a href="/3DFullscreen/demon_fs.shtml" class="site-cta">3D Showcase</a>
+			<button
+				type="button"
+				id="site-mobile-toggle"
+				class="site-mobile-toggle"
+				aria-label="Toggle navigation menu"
+				aria-expanded="false"
+				aria-controls="site-mobile-drawer"
+			>
+				<svg class="site-toggle-icon site-toggle-icon--menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+					<path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke-linecap="round" />
+				</svg>
+				<svg class="site-toggle-icon site-toggle-icon--close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+					<path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="site-mobile-drawer" class="site-mobile-drawer" hidden>
+		<nav class="site-mobile-nav" aria-label="Mobile Navigation">
+			<a href="/">Home</a>
+			<a href="/galleryPages/stills.shtml">Gallery — 3D Stills</a>
+			<a href="/galleryPages/web_development.shtml">Gallery — Web Development</a>
+			<a href="/galleryPages/concept.shtml">Gallery — Concept</a>
+			<a href="/galleryPages/drawings.shtml">Gallery — Drawings</a>
+			<a href="/galleryPages/movies.shtml">Gallery — Videos</a>
+			<a href="/scripts.shtml">Scripts</a>
+			<a href="/links.shtml">Links</a>
+			<a href="/tutorial.shtml">Tutorial</a>
+			<a href="/resume.shtml">Resume</a>
+			<a href="/contact.shtml">Contact</a>
+		</nav>
+	</div>
+</header>

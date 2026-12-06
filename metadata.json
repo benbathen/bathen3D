@@ -1,0 +1,5 @@
+{
+  "name": "Ben Bathen's 3D Portfolio",
+  "description": "WebGL and Three.js 3D portfolio showcase with custom GLSL shaders",
+  "requestFramePermissions": []
+}

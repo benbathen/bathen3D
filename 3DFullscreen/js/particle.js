@@ -7,7 +7,6 @@ var renderer = new THREE.WebGLRenderer({
 });
 var textureLoader = new THREE.TextureLoader();
 var controls = new THREE.OrbitControls(camera);
-controls.addEventListener('change', render);
 var points;
 
 

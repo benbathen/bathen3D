@@ -1,208 +1,370 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Ben Bathen Resume</title>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" HREF="CSS/resume.css" type="text/css" MEDIA=screen>
-    <link rel="stylesheet" HREF="CSS/style.css" type="text/css" MEDIA=screen>
-    <link rel="stylesheet" href="CSS/header_style.css">
-    <script src="https://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-    <script src="../js/dropdown_script.js"></script>
-    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
-		
-		I love 3D animation whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
-    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
-    <meta name="copyright" content="Copyright © 2015 ">
-    <meta name="author" content="Benjamin Bathen">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen — Resume</title>
+	<meta name="description" content="Resume of Ben Bathen — Senior Technical Artist, 3D Animator, Back-End Java Developer, and WebGL / Angular Front-End Engineer with experience at Disney, Rockstar, Sony, Harmonix, Google (via InfoObjects), and Capgemini.">
+	<meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, Technical Artist, Angular, Java, Ben Bathen">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/resume.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
 </head>
 
-<body> <!--#include virtual="/includes/header.html" --> <div id="resumeBkg"> <div class="resumetext"> <h1>SUMMARY</h1> Over the course of my career I've worked as a Disney Animator, Senior Technical Artist, Back End Java Developer, and webGL Front End Developer. I'm very proficient at scripting and finding creative ways to used technology. I've completed multiple computer science courses through Harvard Extension and UCLA. I also have a BFA from the School of the Art Institute of Chicago in art and technology. </div>
+<body>
+	<!--#include virtual="/includes/header.html" -->
 
-        <div class="skills">
-            <h1>SKILLS</h1>
-            <ul>
-                <li>Java, XML, Restful Web Services</li>
-                <li>HTML, CSS, Javascript, JQuery, Ajax</li>
-				<li>Amazon Web Services, Debian server administration using SSH</li>
-                <li>Angular.js, React.js, Bootstrap.js</li>
-                <li>Node.js, Three.js, WebGL</li>
-                <li>MEL, Python, Maxscript</li>
-                <li>3D Modeling.</li>
-                <li>Texture painting and advanced shading networks.</li>
-                <li>Particle dynamics and geometry instancing.</li>
-                <li>Video editing, compositing.</li>
-            </ul>
-            <br/>
-            <h1>SOFTWARE</h1>
-            <ul>
-                <li>Eclipse</li>
-                <li>Netbeans</li>
-                <li>Maya</li>
-                <li>3ds max</li>
-                <li>Blender</li>
-                <li>Gimp</li>
-                <li>ZBrush</li>
-                <li>MotionBuilder</li>
-                <li>Bodypaint</li>
-                <li>Adobe Creative Suite</li>
-                <li>Perforce</li>
-                <li>Alienbrain</li>
-            </ul>
-        </div>
-        <div id="iguanaImg">
-            <span id="iguana">
-				<img  src="images/ResumeIguanaMan_02.jpg" alt="">
-			<span>
-        </div>
+	<main class="resume-page" id="resumeBkg">
+		<!-- Editorial Masthead & Intro Spread -->
+		<section class="resume-hero" aria-labelledby="resume-name">
+			<div class="resume-hero-copy">
+				<p class="editorial-kicker">Curriculum Vitae</p>
+				<h1 id="resume-name" class="resume-title">Ben Bathen</h1>
+				<p class="resume-disciplines">
+					<span>Senior Technical Artist</span>
+					<span class="meta-sep" aria-hidden="true">&middot;</span>
+					<span>WebGL &amp; Front-End Engineer</span>
+					<span class="meta-sep" aria-hidden="true">&middot;</span>
+					<span>3D Animator</span>
+				</p>
 
-        <div id="work">
-            WORK EXPERIENCE
-        </div>
+				<div class="resume-summary">
+					<h2 class="sr-only">Summary</h2>
+					<p>
+						Over the course of my career I've worked as a Disney Animator, Senior Technical Artist, Back End Java Developer, and WebGL Front End Developer. I'm very proficient at scripting and finding creative ways to use technology. I've completed multiple computer science courses through Harvard Extension and UCLA. I also have a BFA from the School of the Art Institute of Chicago in art and technology.
+					</p>
+				</div>
 
-        <div class="resumetext2">
-            <h1><a href="http://www.NumbersUsa.com">Capgemini/Halliburton</a></h1>
-            Front End Developer
-            <br>
-              I am a front end developer at a software consulting company called Capgemini working on a contract for Halliburton the petroleum company.  We created a web based 3D visualization of Halliburton's oil pipeline to help the pipeline engineers become more efficient.   we used three.js/WebGL, GLSL shaders, Maya, and Angular to create the visualization as an angular component.  Other technologies include RxJs, Jasmine, Karma, Azure, and Git.  
-        </div>
+				<div class="resume-actions" id="download">
+					<a class="btn-primary" href="/MELscripts/BenBathen_Resume.doc" download="BenBathen_Resume.doc">
+						<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+							<path d="M10 3.5v9m0 0-3.25-3.25M10 12.5l3.25-3.25M4 15.5h12" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<span>Download Resume (.doc)</span>
+					</a>
+					<button type="button" class="btn-secondary" onclick="window.print()">
+						<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+							<path d="M6 7V3.5h8V7M6 13.5H4.5A1.5 1.5 0 0 1 3 12V8.5A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5V12a1.5 1.5 0 0 1-1.5 1.5H14M6 11.5h8v5H6v-5Z" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<span>Print / Save PDF</span>
+					</button>
+				</div>
+			</div>
 
-		<div class="resumetext2">
-            <h1><a href="http://www.NumbersUsa.com">Nexient</a></h1>
-            Angular Front End Developer
-            <br>
-              I am a front end developer at a software consulting company called Nexient. I contribute to the front end of web based applications written in the Angular framework.  We are currently using Angular 12 with Rxjs.   I write components, services and unit tests and work with the back end developers.   We have completed contracts for both ITS Logistics and Uline.
-        </div>
-		
-		<div class="resumetext2">
-            <h1><a href="http://www.NumbersUsa.com">InfoObjects</a></h1>
-            Angular Front End Developer
-            <br>
-                I am a contractor for a technology firm called InfoObjects on site at Google in Sunnyvale, CA.  I work with Google’s power topology team to create a user interface in Angular and Three.js/WebGL.   The project I am on helps manage the electricity for googles data centers and configure individual racks for the best possible efficiency.  I did the data visualization in three.js and used Angular 10 with RXJS for the rest of the UI.. 
-        </div>
+			<figure class="resume-portrait" id="iguanaImg">
+				<div class="portrait-frame">
+					<img
+						src="/images/ResumeIguanaMan_02.jpg"
+						alt="Iguana Man — Original 3D character render by Ben Bathen"
+						width="338"
+						height="552"
+						fetchpriority="high"
+						decoding="async"
+						referrerpolicy="no-referrer"
+					>
+				</div>
+				<figcaption>Iguana Man — Original 3D character render</figcaption>
+			</figure>
+		</section>
 
-        <div class="resumetext2">
-            <h1><a href="http://www.NumbersUsa.com">NumbersUSA</a></h1>
-            Contract Software Engineer
-            <br>
-                I use Angular 6.0 Javascript/Typescript, Python with Flask REST services and MySql to help create and maintain the website for 
-NumbersUSA a non profit group in Northern Virginia.  I'm responsible for both front end and back end development tasks.  I have been brought in as 
-a contractor to replace portions of the website created with Drupal/PHP with an Angular MVC user interface. 
+		<!-- 01. Skills & Software -->
+		<section class="resume-section" aria-labelledby="section-skills">
+			<div class="section-rail">
+				<span class="section-index">01</span>
+				<h2 id="section-skills" class="section-heading">Skills &amp; Software</h2>
+			</div>
 
-        </div>
-	
+			<div class="section-body skills-grid">
+				<div class="skills-group">
+					<h3 class="subsection-heading">Technical &amp; Artistic Skills</h3>
+					<ul class="editorial-list">
+						<li>Java, XML, Restful Web Services</li>
+						<li>HTML, CSS, Javascript, jQuery, Ajax</li>
+						<li>Amazon Web Services, Debian server administration using SSH</li>
+						<li>Angular.js, React.js, Bootstrap.js</li>
+						<li>Node.js, Three.js, WebGL</li>
+						<li>MEL, Python, Maxscript</li>
+						<li>3D Modeling</li>
+						<li>Texture painting and advanced shading networks</li>
+						<li>Particle dynamics and geometry instancing</li>
+						<li>Video editing, compositing</li>
+					</ul>
+				</div>
 
-	<div class="resumetext2">
-            <h1><a href="http://www.IFPRI.org ">International Food and Poverty Research Institute</a></h1>
-            Contract Web Developer
-            <br> 
-		I use JavaScript, Java, HTML5, CSS, and PHP to help maintain and modify the website for IFPRI, the international food and poverty research institute, a non profit in downtown Washington DC with the goal of sustainably reducing poverty and hunger worldwide.   I work with google charts and google analytics as well as several JavaScript frameworks.   We also make heavy use of Amazon Web Services and several Linux distributions including Debian and Ubuntu.
+				<div class="skills-group">
+					<h3 class="subsection-heading">Software &amp; Tooling</h3>
+					<ul class="software-list">
+						<li>Eclipse</li>
+						<li>Netbeans</li>
+						<li>Maya</li>
+						<li>3ds Max</li>
+						<li>Blender</li>
+						<li>GIMP</li>
+						<li>ZBrush</li>
+						<li>MotionBuilder</li>
+						<li>BodyPaint</li>
+						<li>Adobe Creative Suite</li>
+						<li>Perforce</li>
+						<li>Alienbrain</li>
+					</ul>
+				</div>
+			</div>
+		</section>
 
-        </div>
-		
-		<div class="resumetext2">
-            <h1><a href="http://www.firstmarblehead.com/ ">Ark Network Security Solutions</a></h1>
-            Front End Developer
-            <br> 
-Created a 3D user interface for a cyber security application using html5, three.js  css and javascript with jquery. I work with WebGL using three.js as well as traditional 2D web development. I write shaders in GLSL and do front end web development. In addition I mentored the junior web developer and I was able to convince the company to switch from git to perforce for their source control system. I installed and configured both the server and the client for the development team and migrated the data from our previous source control system into perforce. I also maintained the perforce source control system as an administrator for the project.
+		<!-- 02. Work Experience -->
+		<section class="resume-section" id="work" aria-labelledby="section-experience">
+			<div class="section-rail">
+				<span class="section-index">02</span>
+				<h2 id="section-experience" class="section-heading">Work Experience</h2>
+			</div>
 
-        </div>
+			<div class="section-body experience-list">
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Capgemini / Halliburton</h3>
+						<p class="experience-role">Front End Developer</p>
+					</header>
+					<p class="experience-desc">
+						I am a front end developer at a software consulting company called Capgemini working on a contract for Halliburton, the petroleum company. We created a web based 3D visualization of Halliburton's oil pipeline to help the pipeline engineers become more efficient. We used Three.js/WebGL, GLSL shaders, Maya, and Angular to create the visualization as an Angular component. Other technologies include RxJS, Jasmine, Karma, Azure, and Git.
+					</p>
+				</article>
 
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Nexient</h3>
+						<p class="experience-role">Angular Front End Developer</p>
+					</header>
+					<p class="experience-desc">
+						I am a front end developer at a software consulting company called Nexient. I contribute to the front end of web based applications written in the Angular framework. We are currently using Angular 12 with RxJS. I write components, services and unit tests and work with the back end developers. We have completed contracts for both ITS Logistics and Uline.
+					</p>
+				</article>
 
-        <div class="resumetext2">
-            <h1><a href="http://www.firstmarblehead.com/ ">First Marblehead</a></h1>
-            Application Developer
-            <br> Use Java and Oracle to write web based software in JBoss. Participate and contribute to scrum meetings using the Agile development methodology.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">InfoObjects</h3>
+						<p class="experience-role">Angular Front End Developer</p>
+					</header>
+					<p class="experience-desc">
+						I am a contractor for a technology firm called InfoObjects on site at Google in Sunnyvale, CA. I work with Google&rsquo;s power topology team to create a user interface in Angular and Three.js/WebGL. The project I am on helps manage the electricity for Google&rsquo;s data centers and configure individual racks for the best possible efficiency. I did the data visualization in Three.js and used Angular 10 with RxJS for the rest of the UI.
+					</p>
+				</article>
 
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org"><a href="https://www.numbersusa.com" target="_blank" rel="noopener noreferrer">NumbersUSA</a></h3>
+						<p class="experience-role">Contract Software Engineer</p>
+					</header>
+					<p class="experience-desc">
+						I use Angular 6.0 JavaScript/TypeScript, Python with Flask REST services and MySQL to help create and maintain the website for NumbersUSA, a non-profit group in Northern Virginia. I'm responsible for both front end and back end development tasks. I have been brought in as a contractor to replace portions of the website created with Drupal/PHP with an Angular MVC user interface.
+					</p>
+				</article>
 
-        <div class="resumetext2">
-            <a href="http://www.sdl.com/ "><h1>SDL</h1></a>
-            Java Developer
-            <br> Write code in Java and XML for a Restful Web Services Application. Learning a lot about object oriented programming, databases, and Web Development.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org"><a href="https://www.ifpri.org" target="_blank" rel="noopener noreferrer">International Food Policy Research Institute (IFPRI)</a></h3>
+						<p class="experience-role">Contract Web Developer</p>
+					</header>
+					<p class="experience-desc">
+						I use JavaScript, Java, HTML5, CSS, and PHP to help maintain and modify the website for IFPRI, the International Food and Poverty Research Institute, a non-profit in downtown Washington DC with the goal of sustainably reducing poverty and hunger worldwide. I work with Google Charts and Google Analytics as well as several JavaScript frameworks. We also make heavy use of Amazon Web Services and several Linux distributions including Debian and Ubuntu.
+					</p>
+				</article>
 
-        <div class="resumetext2">
-            <a href="http://www.harmonixmusic.com/ "><h1>Harmonix Music Systems</h1></a>
-            <i><a href="http://www.rockband.com/ ">Rock Band 2</a>, <a href="http://www.thebeatlesrockband.com/ "></a></i><i><a href="http://www.thebeatlesrockband.com/ ">the Beatles Rock Band</a>, </i><i><a href="http://www.rockband.com/zine/rock-band-3-announcements ">Rock Band 3</a></i>
-            <br> Senior Technical Artist
-            <br> Write tools in Maxscript, MEL, and Python as well as harmonix's proprietary scripting language to solve problems of a technical nature related to the artwork. Help to establish a production pipeline. Help set up and maintain character rigs.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Ark Network Security Solutions</h3>
+						<p class="experience-role">Front End Developer</p>
+					</header>
+					<p class="experience-desc">
+						Created a 3D user interface for a cyber security application using HTML5, Three.js, CSS and JavaScript with jQuery. I work with WebGL using Three.js as well as traditional 2D web development. I write shaders in GLSL and do front end web development. In addition I mentored the junior web developer and I was able to convince the company to switch from Git to Perforce for their source control system. I installed and configured both the server and the client for the development team and migrated the data from our previous source control system into Perforce. I also maintained the Perforce source control system as an administrator for the project.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://www.cdiabu.com/ "><h1>Boston Universities Center For Digital Imaging Arts</h1></a>
-            <i>Introduction to Environment Modeling </i>
-            <br> Instructor
-            <br> Taught an entry level course in environment modeling to 3D animation students at Boston Universities Center for Digital Imaging arts.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">First Marblehead</h3>
+						<p class="experience-role">Application Developer</p>
+					</header>
+					<p class="experience-desc">
+						Use Java and Oracle to write web based software in JBoss. Participate and contribute to scrum meetings using the Agile development methodology.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://games.disney.com/video-games "><h1>Walt Disney Virtual Reality Studio</h1></a>
-            <i>Pirates of the Carribean Online</i>
-            <br> 3D Artist
-            <br> Model and Texture Characters and Environments and props for Pirates of the Carribean Online a massively multiplayer online game from Disney. Write tools in MEL for the art team.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">SDL</h3>
+						<p class="experience-role">Java Developer</p>
+					</header>
+					<p class="experience-desc">
+						Write code in Java and XML for a Restful Web Services Application. Learning a lot about object oriented programming, databases, and Web Development.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://www.rockstargames.com//"><h1>Rockstar San Diego</h1></a>
-            <i>Unreleased PS2 title</i><br>
-			Environment Modeler / Texture Artist<br> 
-            Model and Texture Low Poly Environments for use in PS2 and Xbox games. Wrote tools in MEL for the art staff
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org"><a href="https://www.harmonixmusic.com/" target="_blank" rel="noopener noreferrer">Harmonix Music Systems</a></h3>
+						<p class="experience-role">
+							<span>Senior Technical Artist</span>
+							<span class="meta-sep" aria-hidden="true">&middot;</span>
+							<em class="experience-credits">Rock Band 2, The Beatles: Rock Band, Rock Band 3</em>
+						</p>
+					</header>
+					<p class="experience-desc">
+						Write tools in Maxscript, MEL, and Python as well as Harmonix's proprietary scripting language to solve problems of a technical nature related to the artwork. Help to establish a production pipeline. Help set up and maintain character rigs.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://us.playstation.com/corporate/about/ "><h1>Sony Computer Entertainment America</h1></a>
-            <i>Neopets, 
-					  <a href="http://2ksports.com/games/mlb2k6/ ">MLB 2006</a>, <a href="https://socom3html-prod.svo.online.scea.com:10061/SOCOM3_HTML/account/Account_Login.jsp ">Socom 3</a></i>(Freelance Contractor)<br>
-					  3D Modeler / Texture Artist,
-            <br> Model and Texture High Poly Characters for Playstation Cutscenes.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Boston University&rsquo;s Center for Digital Imaging Arts</h3>
+						<p class="experience-role">
+							<span>Instructor</span>
+							<span class="meta-sep" aria-hidden="true">&middot;</span>
+							<em class="experience-credits">Introduction to Environment Modeling</em>
+						</p>
+					</header>
+					<p class="experience-desc">
+						Taught an entry level course in environment modeling to 3D animation students at Boston University&rsquo;s Center for Digital Imaging Arts.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://www.mobygames.com/company/funnybone-interactive "><h1>Funnybone Interactive/Vivendi Universal</h1></a> 3D Artist
-            <br> Use Maya and write code in MEL to create graphics for childrens educational software.
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Walt Disney Virtual Reality Studio</h3>
+						<p class="experience-role">
+							<span>3D Artist</span>
+							<span class="meta-sep" aria-hidden="true">&middot;</span>
+							<em class="experience-credits">Pirates of the Caribbean Online</em>
+						</p>
+					</header>
+					<p class="experience-desc">
+						Model and texture characters, environments, and props for Pirates of the Caribbean Online, a massively multiplayer online game from Disney. Write tools in MEL for the art team.
+					</p>
+				</article>
 
-        <div class="resumetext2"><a href="http://www.icanlearn.com/ "><h1>JRL Enterprises Inc</h1></a> Illustrator / Animator
-            <br> Created graphics, characters and animation for children&#8217;s educational software.
-        </div>
-		
-		 <div class="resumetext">
-            <h1>EDUCATION </h1> The School of the Art Institute of Chicago
-            <ul>
-                <li>Bachelor of Fine Arts, concentrations in art and technology
-                </li>
-                <li>3D animation summer class, concentration in particle dynamics and expressions
-                </li>
-            </ul>
-            UMASS Boston
-            <ul>
-	      	<li>Currently Pursuing the MS in Information Technology with a certificate in Computer Science</li>
-            </ul>
-            Harvard University Extension School
-            <ul>
-                <li>Precalculus</li>
-                <li>Introduction to Computer Science Using Java I</li>
-                <li>Introduction to Computer Science Using Java II</li>
-                <li>Fundamentals of Website Development</li>
-            </ul>
-            UCLA Extension
-            <ul>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org"><a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">Rockstar San Diego</a></h3>
+						<p class="experience-role">
+							<span>Environment Modeler / Texture Artist</span>
+							<span class="meta-sep" aria-hidden="true">&middot;</span>
+							<em class="experience-credits">Unreleased PS2 Title</em>
+						</p>
+					</header>
+					<p class="experience-desc">
+						Model and texture low poly environments for use in PS2 and Xbox games. Wrote tools in MEL for the art staff.
+					</p>
+				</article>
 
-                <li>Introduction to C programming</li>
-                <li>C/C++ functional and object oriented programming</li>
-                <li>Introduction to games programming in Python</li>
-            </ul>
-            Gnomon School of Visual Effects
-            <ul>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Sony Computer Entertainment America</h3>
+						<p class="experience-role">
+							<span>3D Modeler / Texture Artist (Freelance Contractor)</span>
+							<span class="meta-sep" aria-hidden="true">&middot;</span>
+							<em class="experience-credits">Neopets, MLB 2006, SOCOM 3</em>
+						</p>
+					</header>
+					<p class="experience-desc">
+						Model and texture high poly characters for PlayStation cutscenes.
+					</p>
+				</article>
 
-                <li>Mel programming applications.</li>
-            </ul>
-            Glendale Community College
-            <ul>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">Funnybone Interactive / Vivendi Universal</h3>
+						<p class="experience-role">3D Artist</p>
+					</header>
+					<p class="experience-desc">
+						Use Maya and write code in MEL to create graphics for children&rsquo;s educational software.
+					</p>
+				</article>
 
-                <li>Introduction to algorithms in Java</li>
-            </ul>
-        </div>
+				<article class="experience-item">
+					<header class="experience-header">
+						<h3 class="experience-org">JRL Enterprises Inc.</h3>
+						<p class="experience-role">Illustrator / Animator</p>
+					</header>
+					<p class="experience-desc">
+						Created graphics, characters and animation for children&rsquo;s educational software.
+					</p>
+				</article>
+			</div>
+		</section>
 
-        <div id="download">
-            <a href="MELscripts/BenBathen_Resume.pdf ">Dowload <br>My <br>Resume</a>
-        </div>
+		<!-- 03. Education -->
+		<section class="resume-section" aria-labelledby="section-education">
+			<div class="section-rail">
+				<span class="section-index">03</span>
+				<h2 id="section-education" class="section-heading">Education</h2>
+			</div>
+
+			<div class="section-body education-grid">
+				<article class="education-item">
+					<h3 class="education-school">The School of the Art Institute of Chicago</h3>
+					<ul class="editorial-list">
+						<li>Bachelor of Fine Arts, concentrations in art and technology</li>
+						<li>3D animation summer class, concentration in particle dynamics and expressions</li>
+					</ul>
+				</article>
+
+				<article class="education-item">
+					<h3 class="education-school">UMASS Boston</h3>
+					<ul class="editorial-list">
+						<li>Currently pursuing the MS in Information Technology with a certificate in Computer Science</li>
+					</ul>
+				</article>
+
+				<article class="education-item">
+					<h3 class="education-school">Harvard University Extension School</h3>
+					<ul class="editorial-list">
+						<li>Precalculus</li>
+						<li>Introduction to Computer Science Using Java I</li>
+						<li>Introduction to Computer Science Using Java II</li>
+						<li>Fundamentals of Website Development</li>
+					</ul>
+				</article>
+
+				<article class="education-item">
+					<h3 class="education-school">UCLA Extension</h3>
+					<ul class="editorial-list">
+						<li>Introduction to C programming</li>
+						<li>C/C++ functional and object oriented programming</li>
+						<li>Introduction to games programming in Python</li>
+					</ul>
+				</article>
+
+				<article class="education-item">
+					<h3 class="education-school">Gnomon School of Visual Effects</h3>
+					<ul class="editorial-list">
+						<li>MEL programming applications</li>
+					</ul>
+				</article>
+
+				<article class="education-item">
+					<h3 class="education-school">Glendale Community College</h3>
+					<ul class="editorial-list">
+						<li>Introduction to algorithms in Java</li>
+					</ul>
+				</article>
+			</div>
+		</section>
+
+		<footer class="resume-footer">
+			<p class="footer-note">Ben Bathen &middot; 3D Technical Art &amp; WebGL Engineering</p>
+			<div class="footer-links">
+				<a href="/3DFullscreen/demon_fs.shtml">3D Showcase</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/tutorial.shtml">Maya Modeling Tutorial</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/MELscripts/BenBathen_Resume.doc" download="BenBathen_Resume.doc">Download .doc</a>
+			</div>
+		</footer>
+	</main>
 </body>
 
 </html>

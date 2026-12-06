@@ -1,46 +1,60 @@
 /*
-//a series of utilities for working with javascript
-//
-*/
+ * Zero-dependency GLSL shader loader with memoization cache.
+ * Eliminates jQuery dependency, prevents duplicate synchronous XHR fetches,
+ * and avoids throwing exceptions when a shader is already loaded.
+ */
+(function (global) {
+	'use strict';
 
-//import two files one for the vertex shader and one for the fragment shader.  
-//append them as special scripts at the top of the body.
-function importGLSL (vertexPath, fragmentPath){
-	var vertexFile = vertexPath.split('/').pop().split('.')[0]
-	var fragmentFile = fragmentPath.split('/').pop().split('.')[0]		
-	
-	$.ajax({
-		url: vertexPath,
-		type: 'GET',
-		async: false,
-		success: function(data) {
-			var newdiv = document.createElement("script");
-			newdiv.type = 'x-shader/x-vertex';
-			newdiv.id = vertexFile;
-			newdiv.appendChild(document.createTextNode(data));
-			$(document.body).prepend(newdiv);
+	var shaderSourceCache = Object.create(null);
 
+	function extractShaderId(shaderPath) {
+		return shaderPath.split('/').pop().split('.')[0];
+	}
+
+	function fetchTextSync(url) {
+		if (Object.prototype.hasOwnProperty.call(shaderSourceCache, url)) {
+			return shaderSourceCache[url];
 		}
-	})
+		var xhr = new XMLHttpRequest();
+		xhr.open('GET', url, false);
+		xhr.send(null);
+		if (xhr.status >= 200 && xhr.status < 300) {
+			shaderSourceCache[url] = xhr.responseText;
+			return xhr.responseText;
+		}
+		return '';
+	}
 
-	$.ajax({
-		url: fragmentPath,
-		type: 'GET',
-		async: false,
-		success: function(data) {
-			var newdiv = document.createElement("script");
-			newdiv.type = 'x-shader/x-fragment';
-			newdiv.id = fragmentFile;
-			newdiv.appendChild(document.createTextNode(data));
-			$(document.body).prepend(newdiv);
+	function injectShader(shaderPath, mimeType) {
+		var shaderId = extractShaderId(shaderPath);
+		if (document.getElementById(shaderId)) {
+			return true;
+		}
+		var source = fetchTextSync(shaderPath);
+		if (!source) {
+			return false;
+		}
+		var scriptEl = document.createElement('script');
+		scriptEl.type = mimeType;
+		scriptEl.id = shaderId;
+		scriptEl.textContent = source;
+		var target = document.body || document.head || document.documentElement;
+		target.insertBefore(scriptEl, target.firstChild);
+		return true;
+	}
 
-		},
-	})
-	
-	return true;
-}
+	global.importGLSL = function importGLSL(vertexPath, fragmentPath) {
+		if (vertexPath) {
+			injectShader(vertexPath, 'x-shader/x-vertex');
+		}
+		if (fragmentPath) {
+			injectShader(fragmentPath, 'x-shader/x-fragment');
+		}
+		return true;
+	};
 
-function rand(xmin, xmax) {
-	// random real number in range {min, max}, including min but excluding max
-	return Math.random() * (xmax - xmin) + xmin;
-}
+	global.rand = function rand(xmin, xmax) {
+		return Math.random() * (xmax - xmin) + xmin;
+	};
+})(window);
