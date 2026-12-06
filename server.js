@@ -225,15 +225,16 @@ app.get('/index.shtml', (_req, res) => {
   res.redirect(301, '/');
 });
 
-// Serve .shtml files (and 3DFullscreen HTML pages containing SSI includes) with memoized SSI + compression
-app.get(/(\.shtml$|^\/3DFullscreen\/(charger|glslShader)\.html$)/i, (req, res, next) => {
+// Serve /, /index.html, .shtml files, and 3DFullscreen HTML pages containing SSI includes with memoized SSI + compression
+app.get(/(^\/$|^\/index\.html$|\.shtml$|^\/3DFullscreen\/(charger|glslShader)\.html$)/i, (req, res, next) => {
   let decodedPath;
   try {
     decodedPath = decodeURIComponent(req.path);
   } catch {
     return res.status(400).send('Bad Request');
   }
-  const safePath = path.normalize(decodedPath).replace(/^(\.\.[/\\])+/, '');
+  const normalizedPath = decodedPath === '/' ? '/index.html' : decodedPath;
+  const safePath = path.normalize(normalizedPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.resolve(ROOT_DIR, safePath.replace(/^\/+/, ''));
   if (!isInsideRoot(filePath)) {
     return next();

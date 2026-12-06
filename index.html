@@ -1,92 +1,429 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ben Bathen's 3D Portfolio</title>
-  <meta name="description" content="WebGL and Three.js 3D portfolio showcase with custom GLSL shaders">
-  <meta property="og:title" content="Ben Bathen's 3D Portfolio">
-  <meta property="og:description" content="WebGL and Three.js 3D portfolio showcase with custom GLSL shaders">
-  <style>
-    body {
-      margin: 0;
-      padding: 2rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #111;
-      color: #eee;
-      line-height: 1.6;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    h1 {
-      margin-top: 0;
-      font-size: 1.75rem;
-      letter-spacing: 0.04em;
-    }
-    h2 {
-      margin-top: 2rem;
-      font-size: 1.1rem;
-      color: #aaa;
-      border-bottom: 1px solid #333;
-      padding-bottom: 0.4rem;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    li {
-      margin: 0.6rem 0;
-    }
-    a {
-      color: #4da6ff;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .note {
-      margin-top: 2rem;
-      padding: 0.85rem 1rem;
-      background: #1b1b1b;
-      border: 1px solid #333;
-      font-size: 0.9rem;
-      color: #bbb;
-    }
-  </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen's 3D Portfolio</title>
+	<meta name="description" content="WebGL and Three.js 3D portfolio showcase with custom GLSL shaders">
+	<meta property="og:title" content="Ben Bathen's 3D Portfolio">
+	<meta property="og:description" content="WebGL and Three.js 3D portfolio showcase with custom GLSL shaders">
+	<meta name="author" content="Benjamin Bathen">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/home.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
 </head>
+
 <body>
-  <main>
-    <h1>BEN BATHEN'S 3D PORTFOLIO</h1>
-    <p>Static WebGL / Three.js &amp; GLSL portfolio pages imported from <code>benbathen/bathen3D</code>.</p>
+	<!--#include virtual="/includes/header.html" -->
 
-    <h2>3D Fullscreen Scenes</h2>
-    <ul>
-      <li><a href="/3DFullscreen/demon_fs.shtml">Demon Scene (3DFullscreen/demon_fs.shtml)</a></li>
-      <li><a href="/3DFullscreen/head_fs.shtml">Realistic Head Scene (3DFullscreen/head_fs.shtml)</a></li>
-      <li><a href="/3DFullscreen/charger.html">Charger Scene (3DFullscreen/charger.html)</a></li>
-      <li><a href="/3DFullscreen/glslShader.html">GLSL Shader Scene (3DFullscreen/glslShader.html)</a></li>
-      <li><a href="/3DFullscreen/palace_fs.shtml">Palace Scene (3DFullscreen/palace_fs.shtml)</a></li>
-      <li><a href="/3DFullscreen/spaceship_fs.shtml">Spaceship Scene (3DFullscreen/spaceship_fs.shtml)</a></li>
-      <li><a href="/3DFullscreen/mcqueen_fs.shtml">McQueen Scene (3DFullscreen/mcqueen_fs.shtml)</a></li>
-      <li><a href="/3DFullscreen/customShader.shtml">Custom Shader Scene (3DFullscreen/customShader.shtml)</a></li>
-    </ul>
+	<main class="home-page">
+		<!-- Split-Screen Editorial Hero -->
+		<section class="hero-section" aria-labelledby="home-hero-title">
+			<div class="hero-split">
+				<div class="hero-copy">
+					<p class="editorial-kicker">3D Technical Artist &middot; WebGL &amp; Front-End Engineer</p>
+					<h1 id="home-hero-title" class="hero-title">
+						Interactive 3D worlds, <span class="hero-title-italic">custom shaders</span> &amp; sculpted characters.
+					</h1>
+					<p class="hero-lead">
+						Portfolio of Ben Bathen &mdash; spanning real-time Three.js &amp; GLSL visualization, character modeling, rigging pipelines, and full-stack web engineering across Disney, Harmonix, Rockstar, Sony, Google, and Capgemini.
+					</p>
+					<div class="hero-actions">
+						<a href="/3DFullscreen/demon_fs.shtml" class="btn-primary">
+							<span>Launch 3D Showcase</span>
+							<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+								<path d="M5 15 15 5m0 0H7.5M15 5v7.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</a>
+						<a href="/resume.shtml" class="btn-secondary">
+							<span>View Resume</span>
+						</a>
+					</div>
+				</div>
 
-    <h2>Galleries &amp; Portfolio Pages</h2>
-    <ul>
-      <li><a href="/galleryPages/web_development.shtml">Web Development</a></li>
-      <li><a href="/galleryPages/stills.shtml">3D Stills Gallery</a></li>
-      <li><a href="/galleryPages/concept.shtml">Concept Art</a></li>
-      <li><a href="/galleryPages/drawings.shtml">Drawings &amp; Paintings</a></li>
-      <li><a href="/galleryPages/movies.shtml">Videos &amp; Demo Reels</a></li>
-      <li><a href="/2D.shtml">2D Slideshow</a></li>
-      <li><a href="/scripts.shtml">MEL &amp; Maxscript Tools</a></li>
-      <li><a href="/tutorial.shtml">Maya Modeling Tutorial</a></li>
-      <li><a href="/resume.shtml">Resume</a></li>
-      <li><a href="/links.shtml">Links</a></li>
-      <li><a href="/contact.shtml">Contact</a></li>
-    </ul>
-  </main>
+				<a href="/3DFullscreen/demon_fs.shtml" class="hero-visual" aria-label="Launch interactive 3D Demon WebGL showcase">
+					<div class="hero-visual-media">
+						<img
+							src="/images/IndexImages/demon.jpg"
+							alt="Demon — Original 3D character render by Ben Bathen"
+							width="640"
+							height="640"
+							fetchpriority="high"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="hero-visual-bar">
+						<div class="hero-visual-meta">
+							<span class="hero-visual-label">Featured Interactive WebGL Scene</span>
+							<span class="hero-visual-title">Demon &mdash; Real-Time Character Sculpt</span>
+						</div>
+						<span class="hero-visual-cta" aria-hidden="true">
+							<span>Inspect 3D</span>
+							<svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+								<path d="M5 15 15 5m0 0H7.5M15 5v7.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</span>
+					</div>
+				</a>
+			</div>
+
+			<div class="hero-metrics" aria-label="Portfolio overview">
+				<div class="metric-cell">
+					<p class="metric-value">05</p>
+					<p class="metric-label">Interactive WebGL 3D Scenes</p>
+				</div>
+				<div class="metric-cell">
+					<p class="metric-value">90+</p>
+					<p class="metric-label">3D Stills, Concepts &amp; Drawings</p>
+				</div>
+				<div class="metric-cell">
+					<p class="metric-value">15</p>
+					<p class="metric-label">MEL &amp; Maxscript Pipeline Tools</p>
+				</div>
+				<div class="metric-cell">
+					<p class="metric-value metric-value--studios">Disney &middot; Harmonix &middot; Rockstar &middot; Sony &middot; Google</p>
+					<p class="metric-label">Production &amp; Engineering Credits</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 01. Interactive 3D WebGL Showcase -->
+		<section class="home-section" aria-labelledby="section-3d-title">
+			<div class="section-header">
+				<div class="section-heading-group">
+					<span class="section-index">01</span>
+					<h2 id="section-3d-title" class="section-title">Interactive 3D Showcase</h2>
+				</div>
+				<p class="section-note">Orbit, zoom, and inspect live Three.js geometry and surface shaders directly in the browser.</p>
+			</div>
+
+			<div class="scene-bento">
+				<a href="/3DFullscreen/demon_fs.shtml" class="scene-card scene-card--lead">
+					<div class="scene-media">
+						<img
+							class="scene-img--demon"
+							src="/images/IndexImages/demon.jpg"
+							alt="Demon interactive 3D WebGL scene"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="scene-caption">
+						<div class="scene-caption-text">
+							<p class="scene-meta">01 <span class="meta-sep" aria-hidden="true">/</span> Three.js &middot; Character Sculpt &amp; Specular Maps</p>
+							<h3 class="scene-name">Demon</h3>
+						</div>
+						<span class="scene-arrow" aria-hidden="true">Launch &rarr;</span>
+					</div>
+				</a>
+
+				<a href="/3DFullscreen/head_fs.shtml" class="scene-card scene-card--feature">
+					<div class="scene-media">
+						<img
+							class="scene-img--head"
+							src="/images/IndexImages/IndexHead.jpg"
+							alt="Realistic Head interactive 3D WebGL scene"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="scene-caption">
+						<div class="scene-caption-text">
+							<p class="scene-meta">02 <span class="meta-sep" aria-hidden="true">/</span> Three.js &middot; Facial Topology</p>
+							<h3 class="scene-name">Realistic Head</h3>
+						</div>
+						<span class="scene-arrow" aria-hidden="true">Launch &rarr;</span>
+					</div>
+				</a>
+
+				<a href="/3DFullscreen/palace_fs.shtml" class="scene-card scene-card--compact">
+					<div class="scene-media">
+						<img
+							class="scene-img--center"
+							src="/images/IndexImages/palace.jpg"
+							alt="Palace interactive 3D environment scene"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="scene-caption">
+						<div class="scene-caption-text">
+							<p class="scene-meta">03 <span class="meta-sep" aria-hidden="true">/</span> Environment</p>
+							<h3 class="scene-name">Palace</h3>
+						</div>
+						<span class="scene-arrow" aria-hidden="true">Launch &rarr;</span>
+					</div>
+				</a>
+
+				<a href="/3DFullscreen/spaceship_fs.shtml" class="scene-card scene-card--compact">
+					<div class="scene-media">
+						<img
+							class="scene-img--center"
+							src="/images/IndexImages/SpaceShip.jpg"
+							alt="Spaceship interactive 3D hard-surface model"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="scene-caption">
+						<div class="scene-caption-text">
+							<p class="scene-meta">04 <span class="meta-sep" aria-hidden="true">/</span> Hard-Surface</p>
+							<h3 class="scene-name">Spaceship</h3>
+						</div>
+						<span class="scene-arrow" aria-hidden="true">Launch &rarr;</span>
+					</div>
+				</a>
+
+				<a href="/3DFullscreen/mcqueen_fs.shtml" class="scene-card scene-card--compact">
+					<div class="scene-media">
+						<img
+							class="scene-img--center"
+							src="/images/GalleryImages/Stills/lightning_mcqueen.jpg"
+							alt="Lightning McQueen interactive 3D vehicle scene"
+							width="500"
+							height="375"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="scene-caption">
+						<div class="scene-caption-text">
+							<p class="scene-meta">05 <span class="meta-sep" aria-hidden="true">/</span> Vehicle Study</p>
+							<h3 class="scene-name">Lightning McQueen</h3>
+						</div>
+						<span class="scene-arrow" aria-hidden="true">Launch &rarr;</span>
+					</div>
+				</a>
+			</div>
+
+			<div class="shader-strip" aria-label="Shader studies and slideshow">
+				<span class="shader-strip-label">Shaders &amp; Slideshow</span>
+				<div class="shader-strip-links">
+					<a href="/3DFullscreen/glslShader.html" class="shader-link">
+						<span>GLSL Shader Scene</span>
+						<svg class="shader-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+							<path d="M4.5 11.5 11.5 4.5m0 0H6m5.5 0V10" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</a>
+					<a href="/3DFullscreen/customShader.shtml" class="shader-link">
+						<span>Custom Shader Scene</span>
+						<svg class="shader-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+							<path d="M4.5 11.5 11.5 4.5m0 0H6m5.5 0V10" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</a>
+					<a href="/2D.shtml" class="shader-link">
+						<span>2D Artwork Slideshow</span>
+						<svg class="shader-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+							<path d="M4.5 11.5 11.5 4.5m0 0H6m5.5 0V10" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 02. Galleries & Disciplines -->
+		<section class="home-section" aria-labelledby="section-galleries-title">
+			<div class="section-header">
+				<div class="section-heading-group">
+					<span class="section-index">02</span>
+					<h2 id="section-galleries-title" class="section-title">Galleries &amp; Disciplines</h2>
+				</div>
+				<p class="section-note">Selected engineering projects, pre-rendered 3D artwork, traditional studies, and motion reels.</p>
+			</div>
+
+			<div class="gallery-grid">
+				<a href="/galleryPages/web_development.shtml" class="discipline-card discipline-card--wide">
+					<div class="discipline-media">
+						<img
+							src="/images/GalleryImages/web_development/aadt.jpg"
+							alt="Web development projects and interactive UI interfaces"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="discipline-body">
+						<div class="discipline-top">
+							<h3 class="discipline-title">Web Development</h3>
+							<span class="discipline-count">9 Projects &middot; 2 Live Demos</span>
+						</div>
+						<p class="discipline-desc">Front-end applications, interactive Angular &amp; jQuery prototypes, and enterprise Java/JSF interfaces.</p>
+					</div>
+				</a>
+
+				<a href="/galleryPages/stills.shtml" class="discipline-card discipline-card--wide">
+					<div class="discipline-media">
+						<img
+							src="/images/IndexImages/dining_room.jpg"
+							alt="Mental Ray dining room 3D still render"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="discipline-body">
+						<div class="discipline-top">
+							<h3 class="discipline-title">3D Stills Gallery</h3>
+							<span class="discipline-count">44 Renders</span>
+						</div>
+						<p class="discipline-desc">Character sculpts, Mental Ray architectural lighting, low-poly game models, and shading studies.</p>
+					</div>
+				</a>
+
+				<a href="/galleryPages/concept.shtml" class="discipline-card discipline-card--third">
+					<div class="discipline-media">
+						<img
+							src="/images/GalleryImages/Concept/2pointShip.jpg"
+							alt="Two-point perspective spacecraft concept art"
+							width="500"
+							height="375"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="discipline-body">
+						<div class="discipline-top">
+							<h3 class="discipline-title">Concept Art</h3>
+							<span class="discipline-count">14 Pieces</span>
+						</div>
+						<p class="discipline-desc">Environment thumbnails, vehicle silhouettes, and visual development sketches.</p>
+					</div>
+				</a>
+
+				<a href="/galleryPages/drawings.shtml" class="discipline-card discipline-card--third">
+					<div class="discipline-media">
+						<img
+							src="/images/GalleryImages/Drawings/GrunSelbstbildnis.jpg"
+							alt="Self-portrait painting by Ben Bathen"
+							width="500"
+							height="375"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="discipline-body">
+						<div class="discipline-top">
+							<h3 class="discipline-title">Drawings &amp; Paintings</h3>
+							<span class="discipline-count">21 Works</span>
+						</div>
+						<p class="discipline-desc">Observational portraiture, figure studies, and traditional studio paintings.</p>
+					</div>
+				</a>
+
+				<a href="/galleryPages/movies.shtml" class="discipline-card discipline-card--third">
+					<div class="discipline-media">
+						<img
+							src="/images/IndexImages/IguanaMan.jpg"
+							alt="Iguana Man character animation reel preview"
+							width="640"
+							height="640"
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+						>
+					</div>
+					<div class="discipline-body">
+						<div class="discipline-top">
+							<h3 class="discipline-title">Videos &amp; Demo Reels</h3>
+							<span class="discipline-count">11 Videos</span>
+						</div>
+						<p class="discipline-desc">3D character animations, rigging tests, turntables, and production reels.</p>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<!-- 03. Technical Art, Writing & Information -->
+		<section class="home-section" aria-labelledby="section-directory-title">
+			<div class="section-header">
+				<div class="section-heading-group">
+					<span class="section-index">03</span>
+					<h2 id="section-directory-title" class="section-title">Tools, Writing &amp; Information</h2>
+				</div>
+				<p class="section-note">Tutorials, downloadable Maya &amp; 3ds Max scripts, resume, and direct contact.</p>
+			</div>
+
+			<ul class="directory-list">
+				<li class="directory-row">
+					<a href="/tutorial.shtml" class="directory-link">
+						<span class="directory-num">01</span>
+						<span class="directory-title">Maya Modeling Tutorial</span>
+						<span class="directory-desc">Illustrated step-by-step edge-loop topology guide for modeling a realistic human head in Maya.</span>
+						<span class="directory-action" aria-hidden="true">Read guide &rarr;</span>
+					</a>
+				</li>
+				<li class="directory-row">
+					<a href="/scripts.shtml" class="directory-link">
+						<span class="directory-num">02</span>
+						<span class="directory-title">MEL &amp; Maxscript Tools</span>
+						<span class="directory-desc">15 downloadable production scripts for Maya and 3ds Max rigging, selection, and shader pipelines.</span>
+						<span class="directory-action" aria-hidden="true">Browse scripts &rarr;</span>
+					</a>
+				</li>
+				<li class="directory-row">
+					<a href="/resume.shtml" class="directory-link">
+						<span class="directory-num">03</span>
+						<span class="directory-title">Resume &amp; Curriculum Vitae</span>
+						<span class="directory-desc">Career history, software expertise, education, printable PDF view, and downloadable .doc file.</span>
+						<span class="directory-action" aria-hidden="true">View resume &rarr;</span>
+					</a>
+				</li>
+				<li class="directory-row">
+					<a href="/links.shtml" class="directory-link">
+						<span class="directory-num">04</span>
+						<span class="directory-title">Links &amp; Resources</span>
+						<span class="directory-desc">Curated references across 3D graphics, WebGL, shading, and technical artistry.</span>
+						<span class="directory-action" aria-hidden="true">Explore links &rarr;</span>
+					</a>
+				</li>
+				<li class="directory-row">
+					<a href="/contact.shtml" class="directory-link">
+						<span class="directory-num">05</span>
+						<span class="directory-title">Contact</span>
+						<span class="directory-desc">Direct email and professional profiles for WebGL engineering and technical art inquiries.</span>
+						<span class="directory-action" aria-hidden="true">Get in touch &rarr;</span>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<footer class="home-footer">
+			<p class="footer-note">Ben Bathen &middot; 3D Technical Art &amp; WebGL Engineering</p>
+			<div class="footer-links">
+				<a href="/3DFullscreen/demon_fs.shtml">3D Showcase</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/galleryPages/web_development.shtml">Web Development</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/tutorial.shtml">Tutorial</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/resume.shtml">Resume</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/contact.shtml">Contact</a>
+			</div>
+		</footer>
+	</main>
 </body>
+
 </html>

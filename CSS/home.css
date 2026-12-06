@@ -1,0 +1,916 @@
+:root {
+	--home-canvas: #0d0f12;
+	--home-surface: #141820;
+	--home-surface-hover: #191e28;
+	--home-ink: #f4f4f5;
+	--home-ink-secondary: #c5ccd6;
+	--home-ink-muted: #8b94a3;
+	--home-border: rgba(255, 255, 255, 0.09);
+	--home-border-strong: rgba(255, 255, 255, 0.18);
+	--home-accent: #e8a45c;
+	--home-accent-hover: #f2b777;
+	--home-accent-soft: rgba(232, 164, 92, 0.14);
+	--home-radius: 14px;
+	--home-radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--home-canvas);
+	color: var(--home-ink);
+	scroll-behavior: smooth;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(960px 540px at 78% -8%, rgba(232, 164, 92, 0.065), transparent 64%),
+		radial-gradient(760px 480px at 12% 18%, rgba(120, 145, 185, 0.045), transparent 65%),
+		var(--home-canvas);
+	color: var(--home-ink);
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+.home-page {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 48px 28px 80px;
+}
+
+.meta-sep {
+	color: rgba(255, 255, 255, 0.28);
+	margin: 0 8px;
+}
+
+/* ==========================================================================
+   Split-Screen Editorial Hero
+   ========================================================================== */
+.hero-section {
+	padding-bottom: 56px;
+}
+
+.hero-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+	gap: 48px;
+	align-items: stretch;
+}
+
+.hero-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 8px 0;
+}
+
+.editorial-kicker {
+	margin: 0 0 18px;
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--home-accent);
+}
+
+.hero-title {
+	margin: 0 0 22px;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	font-size: clamp(2.3rem, 4.15vw, 3.55rem);
+	font-weight: 700;
+	line-height: 1.07;
+	letter-spacing: -0.032em;
+	color: var(--home-ink);
+}
+
+.hero-title-italic {
+	font-family: 'Fraunces', Georgia, serif;
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	color: #f7dfc2;
+}
+
+.hero-lead {
+	margin: 0 0 32px;
+	max-width: 54ch;
+	font-size: 15.5px;
+	line-height: 1.72;
+	color: var(--home-ink-secondary);
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	height: 44px;
+	padding: 0 22px;
+	border-radius: 9px;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	font-size: 13.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.btn-primary {
+	background: var(--home-accent);
+	border: 1px solid var(--home-accent);
+	color: #0d0f12;
+}
+
+.btn-primary:hover {
+	background: var(--home-accent-hover);
+	border-color: var(--home-accent-hover);
+	color: #0d0f12;
+	transform: translateY(-1px);
+}
+
+.btn-secondary {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid var(--home-border-strong);
+	color: var(--home-ink);
+}
+
+.btn-secondary:hover {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.3);
+	color: #ffffff;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 3px;
+}
+
+.btn-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+/* Dominant Hero Visual Plate */
+.hero-visual {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	border-radius: var(--home-radius);
+	border: 1px solid var(--home-border);
+	background: var(--home-surface);
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	min-height: 380px;
+	transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.hero-visual:hover {
+	border-color: rgba(232, 164, 92, 0.45);
+}
+
+.hero-visual:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 3px;
+}
+
+.hero-visual-media {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 310px;
+	overflow: hidden;
+	background: #101319;
+}
+
+.hero-visual-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 22%;
+	transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visual:hover .hero-visual-media img {
+	transform: scale(1.035);
+}
+
+.hero-visual-media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(13, 15, 18, 0) 58%, rgba(13, 15, 18, 0.72) 100%);
+	pointer-events: none;
+}
+
+.hero-visual-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 18px;
+	border-top: 1px solid var(--home-border);
+	background: rgba(16, 19, 25, 0.94);
+}
+
+.hero-visual-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.hero-visual-label {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--home-ink-muted);
+}
+
+.hero-visual-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--home-ink);
+}
+
+.hero-visual-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--home-accent);
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: transform 180ms ease;
+}
+
+.hero-visual:hover .hero-visual-cta {
+	transform: translateX(2px);
+}
+
+/* Full-Width Studio Summary Strip (below split hero) */
+.hero-metrics {
+	margin-top: 40px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	border-top: 1px solid var(--home-border);
+	border-bottom: 1px solid var(--home-border);
+}
+
+.metric-cell {
+	padding: 20px 20px 20px 0;
+}
+
+.metric-cell + .metric-cell {
+	padding-left: 24px;
+	border-left: 1px solid var(--home-border);
+}
+
+.metric-value {
+	margin: 0 0 4px;
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--home-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.metric-value--studios {
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--home-ink);
+}
+
+.metric-label {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--home-ink-muted);
+}
+
+/* ==========================================================================
+   Shared Editorial Section Header
+   ========================================================================== */
+.home-section {
+	padding: 56px 0;
+	border-top: 1px solid var(--home-border);
+}
+
+.section-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 28px;
+}
+
+.section-heading-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.section-index {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--home-accent);
+}
+
+.section-title {
+	margin: 0;
+	font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	line-height: 1.18;
+	color: var(--home-ink);
+}
+
+.section-note {
+	margin: 0;
+	max-width: 38ch;
+	font-size: 13.5px;
+	color: var(--home-ink-muted);
+	text-align: right;
+}
+
+/* ==========================================================================
+   Section 01: Interactive 3D WebGL Showcase (12-col Bento Grid)
+   ========================================================================== */
+.scene-bento {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.scene-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--home-radius);
+	border: 1px solid var(--home-border);
+	background: var(--home-surface);
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.scene-card:hover {
+	border-color: rgba(232, 164, 92, 0.44);
+	background: var(--home-surface-hover);
+	transform: translateY(-2px);
+}
+
+.scene-card:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 3px;
+}
+
+.scene-card--lead {
+	grid-column: span 7;
+}
+
+.scene-card--feature {
+	grid-column: span 5;
+}
+
+.scene-card--compact {
+	grid-column: span 4;
+}
+
+.scene-media {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #101319;
+}
+
+.scene-card--lead .scene-media,
+.scene-card--feature .scene-media {
+	height: 320px;
+}
+
+.scene-card--compact .scene-media {
+	aspect-ratio: 4 / 3;
+}
+
+.scene-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scene-card:hover .scene-media img {
+	transform: scale(1.04);
+}
+
+.scene-img--demon {
+	object-position: center 24%;
+}
+
+.scene-img--head {
+	object-position: center 18%;
+}
+
+.scene-img--center {
+	object-position: center center;
+}
+
+.scene-caption {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 18px 18px;
+	border-top: 1px solid var(--home-border);
+	flex: 1 1 auto;
+}
+
+.scene-caption-text {
+	min-width: 0;
+}
+
+.scene-meta {
+	margin: 0 0 4px;
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	color: var(--home-ink-muted);
+}
+
+.scene-name {
+	margin: 0;
+	font-size: 16.5px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--home-ink);
+}
+
+.scene-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--home-ink-secondary);
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: color 160ms ease, transform 160ms ease;
+}
+
+.scene-card:hover .scene-arrow {
+	color: var(--home-accent);
+	transform: translateX(2px);
+}
+
+/* Shader & Slideshow Secondary Strip */
+.shader-strip {
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid var(--home-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 28px;
+}
+
+.shader-strip-label {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--home-ink-muted);
+}
+
+.shader-strip-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 24px;
+}
+
+.shader-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--home-ink-secondary);
+	text-decoration: none;
+	padding: 4px 0;
+	transition: color 150ms ease;
+}
+
+.shader-link:hover {
+	color: var(--home-accent);
+}
+
+.shader-link:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.shader-link-arrow {
+	width: 14px;
+	height: 14px;
+	opacity: 0.65;
+	transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.shader-link:hover .shader-link-arrow {
+	transform: translate(2px, -1px);
+	opacity: 1;
+}
+
+/* ==========================================================================
+   Section 02: Galleries & Disciplines (Curated Visual Grid)
+   ========================================================================== */
+.gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.discipline-card {
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--home-radius);
+	border: 1px solid var(--home-border);
+	background: var(--home-surface);
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.discipline-card:hover {
+	border-color: rgba(232, 164, 92, 0.42);
+	background: var(--home-surface-hover);
+	transform: translateY(-2px);
+}
+
+.discipline-card:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 3px;
+}
+
+.discipline-card--wide {
+	grid-column: span 6;
+}
+
+.discipline-card--third {
+	grid-column: span 4;
+}
+
+.discipline-media {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #101319;
+}
+
+.discipline-card--wide .discipline-media {
+	aspect-ratio: 16 / 10;
+}
+
+.discipline-card--third .discipline-media {
+	aspect-ratio: 4 / 3;
+}
+
+.discipline-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.discipline-card:hover .discipline-media img {
+	transform: scale(1.04);
+}
+
+.discipline-body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 18px 20px 20px;
+	border-top: 1px solid var(--home-border);
+	flex: 1 1 auto;
+}
+
+.discipline-top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.discipline-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--home-ink);
+}
+
+.discipline-count {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 11px;
+	letter-spacing: 0.05em;
+	color: var(--home-accent);
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.discipline-desc {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: var(--home-ink-muted);
+}
+
+/* ==========================================================================
+   Section 03: Technical Art, Writing & Directory (Hairline Editorial Index)
+   ========================================================================== */
+.directory-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--home-border);
+}
+
+.directory-row {
+	border-bottom: 1px solid var(--home-border);
+}
+
+.directory-link {
+	display: grid;
+	grid-template-columns: 56px minmax(200px, 0.9fr) minmax(0, 1.5fr) auto;
+	align-items: baseline;
+	gap: 12px 24px;
+	padding: 20px 10px;
+	text-decoration: none;
+	color: inherit;
+	border-radius: 6px;
+	transition: background-color 150ms ease;
+}
+
+.directory-link:hover {
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.directory-link:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: -2px;
+}
+
+.directory-num {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-size: 12px;
+	color: var(--home-ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.directory-title {
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--home-ink);
+	transition: color 150ms ease;
+}
+
+.directory-link:hover .directory-title {
+	color: var(--home-accent);
+}
+
+.directory-desc {
+	font-size: 14px;
+	color: var(--home-ink-muted);
+}
+
+.directory-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--home-ink-secondary);
+	white-space: nowrap;
+	transition: color 150ms ease, transform 150ms ease;
+}
+
+.directory-link:hover .directory-action {
+	color: var(--home-accent);
+	transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Quiet Editorial Footer
+   ========================================================================== */
+.home-footer {
+	margin-top: 24px;
+	padding-top: 28px;
+	border-top: 1px solid var(--home-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 24px;
+}
+
+.footer-note {
+	margin: 0;
+	font-size: 13px;
+	color: var(--home-ink-muted);
+}
+
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+}
+
+.footer-links a {
+	color: var(--home-ink-secondary);
+	text-decoration: none;
+	transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+	color: var(--home-accent);
+}
+
+.footer-links a:focus-visible {
+	outline: 2px solid var(--home-accent);
+	outline-offset: 3px;
+	border-radius: 3px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.hero-split {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.hero-visual {
+		min-height: 0;
+	}
+
+	.hero-visual-media {
+		aspect-ratio: 16 / 10;
+		min-height: 0;
+	}
+
+	.hero-metrics {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.metric-cell:nth-child(odd) {
+		padding-left: 0;
+		border-left: none;
+	}
+
+	.metric-cell:nth-child(n + 3) {
+		border-top: 1px solid var(--home-border);
+	}
+
+	.scene-card--lead,
+	.scene-card--feature {
+		grid-column: span 6;
+	}
+
+	.scene-card--lead .scene-media,
+	.scene-card--feature .scene-media {
+		height: 270px;
+	}
+
+	.directory-link {
+		grid-template-columns: 44px minmax(0, 1fr) auto;
+	}
+
+	.directory-desc {
+		grid-column: 2 / -1;
+	}
+}
+
+@media (max-width: 720px) {
+	.home-page {
+		padding: 32px 20px 64px;
+	}
+
+	.hero-section {
+		padding-bottom: 40px;
+	}
+
+	.home-section {
+		padding: 40px 0;
+	}
+
+	.section-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.section-note {
+		text-align: left;
+	}
+
+	.scene-card--lead,
+	.scene-card--feature,
+	.scene-card--compact,
+	.discipline-card--wide,
+	.discipline-card--third {
+		grid-column: span 12;
+	}
+
+	.scene-card--lead .scene-media,
+	.scene-card--feature .scene-media {
+		height: auto;
+		aspect-ratio: 4 / 3;
+	}
+
+	.hero-metrics {
+		grid-template-columns: 1fr;
+	}
+
+	.metric-cell,
+	.metric-cell + .metric-cell {
+		padding: 16px 0;
+		border-left: none;
+		border-top: 1px solid var(--home-border);
+	}
+
+	.metric-cell:first-child {
+		border-top: none;
+	}
+
+	.directory-link {
+		grid-template-columns: 36px minmax(0, 1fr);
+		gap: 6px 14px;
+		padding: 18px 4px;
+	}
+
+	.directory-action {
+		grid-column: 2 / -1;
+		margin-top: 4px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+
+	.hero-visual:hover .hero-visual-media img,
+	.scene-card:hover .scene-media img,
+	.discipline-card:hover .discipline-media img,
+	.btn-primary:hover,
+	.scene-card:hover,
+	.discipline-card:hover {
+		transform: none;
+	}
+}

@@ -24,7 +24,7 @@
 		for (var i = 0; i < links.length; i++) {
 			var link = links[i];
 			var href = (link.getAttribute('href') || '').toLowerCase();
-			if (href === path || (href === '/' && (path === '' || path === '/index.shtml'))) {
+			if (href === path || (href === '/' && (path === '' || path === '/index.shtml' || path === '/index.html'))) {
 				link.classList.add('is-active');
 				link.setAttribute('aria-current', 'page');
 			}
