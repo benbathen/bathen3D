@@ -1,0 +1,183 @@
+
+canvas
+{ 
+	width: 100%; height: 100% 
+}
+
+body
+{ 
+	background-color: #555555;
+	margin-left: Auto;
+	margin-right: Auto;
+	margin-top: Auto;
+	margin-bottom: Auto;
+	overflow-y: hidden;
+	overflow-x: hidden;
+}
+
+h1
+{
+	color: white;
+	opacity: 0.4;
+	position: absolute; 
+	left: 20px; 
+	top: 20px;	
+	z-index: 1; 
+	opacity: 0.4;
+	padding: 5px;
+	text-decoration: none; 
+	text-align: left;
+	font-size: 200%;
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+	border-style: solid;
+	border-width: 1px;
+	border-color: white;
+}
+
+h2
+{
+	position: absolute;
+	right: 40px;
+	bottom: 20px;
+	color: white;
+	opacity: 0.4;
+	z-index: 1; 
+	opacity: 0.4;
+	padding: 5px;
+	text-decoration: none; 
+	text-align: left;
+	font-size: 30px;
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+	border-style: solid;
+	border-width: 1px;
+	border-color: white;
+}
+
+h2:hover
+{
+	color: white;
+	opacity: 0.7;
+	font-size: 32px;
+	font-weight: bold; 
+	font-style: italic; 
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+
+}
+
+h3
+{
+	color: white;
+	opacity: 0.4;
+	position: absolute; 
+	right: 20px; 
+	top: 100px;	
+	z-index: 1; 
+	opacity: 0.4;
+	padding: 5px;
+	text-decoration: none; 
+	text-align: right;
+	font-size: 15px;
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+	border-style: solid;
+	border-width: 1px;
+	border-color: white;
+}
+
+ul
+{
+	position: absolute; 
+	z-index: 1; 
+	left: 20px; 
+	top: 100px;
+	opacity: 0.6;
+	width: 150;
+	padding: 5px;
+	list-style-type: none;
+	border-style: solid;
+	border-width: 1px;
+	border-color: white;
+}
+
+A:link
+{
+	color: white;
+	opacity: 0.4;
+	font-weight: bold;
+	text-decoration: none; 
+	text-align: left;
+	font-size: 150%;
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+}
+
+
+A:active
+{
+	color: white;
+	opacity: 0.4; 
+	text-decoration: none; 
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+}
+
+
+A:visited
+{
+	color: white;
+	opacity: 0.2; 
+	text-decoration: none; 
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+}
+
+
+A:hover
+{
+	color: white;
+	opacity: 0.8;
+	font-size: 32px;
+	font-weight: bold; 
+	font-style: italic; 
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+}
+
+#loading
+{
+	color: white;
+	opacity: .5;
+	position: absolute; 
+	top: 20%;
+    left: 50%;
+	width: 1000px;
+	height: 60px;
+	margin-left: -500px;
+	margin-top: -30px;
+	z-index: 1; 
+	text-decoration: none; 
+	text-align: center;
+	vertical-align: middle;
+	font-size: 175%;
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+}
+
+#stats *{
+	font-family: Arial, "Arial Black", Verdana, "Myriad Roman", sans-serif;
+	background-color: transparent;
+	color: white;
+	font-size: 90%;
+	opacity: 0.8;
+}
+
+#percentage{
+	font-size: 130%;
+}
+
+#assets
+{
+	font-size: 85%;
+}
+
+
+
+
+
+
+
+

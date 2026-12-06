@@ -1,0 +1,52 @@
+<html>
+	<head>
+		<title>Smoke</title>
+		<meta charset="UTF-8"> 
+		<style>
+			body { 
+				margin: 0; 
+			}
+			canvas { 
+				width: 100%; 
+				height: 100% 
+				}
+		</style>
+		
+		<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+		<script src="js/three.min.js"></script>
+		<script src="js/smoke.js"></script>
+		<script src="js/BB_Utils.js"></script>
+	</head>
+	<body>
+		<script>
+			importGLSL('glsl/smokeVertexShader.glsl', 'glsl/smokeFragmentShader.glsl');
+
+
+			function generateScene() {
+				var scene = new THREE.Scene();
+				var camera = new THREE.PerspectiveCamera( 75, window.innerWidth/window.innerHeight, 0.1, 1000 );
+
+				var renderer = new THREE.WebGLRenderer( { alpha: true } );
+				renderer.setClearColor('rgba(0,0,0, 0.5)');
+				renderer.setSize( window.innerWidth, window.innerHeight );
+				document.body.appendChild( renderer.domElement );
+
+				var smk = new smoke(1000, camera, 'glsl/smokeVertexShader.glsl', 'glsl/smokeFragmentShader.glsl', 'sourceimages/particle/sparkle.png');
+				scene.add(smk.points);
+				
+				camera.position.set(0, 70, 50);
+				camera.lookAt(new THREE.Vector3(0, 50, 0));
+
+				var render = function () {
+					smk.animate();
+					requestAnimationFrame( render );
+					renderer.render(scene, camera);
+				};
+
+				render();
+			}
+
+			setTimeout(generateScene(), 5000);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,31 @@
+//This script was written by Ben Bathen
+//www.benbathen.com
+
+global proc scrollDown()
+
+{
+
+string $sel[];
+string $input[];
+
+
+$sel = `ls -sl`;
+print $sel[0];
+
+$input = `listConnections ($sel[0] + ".inputPolymesh")`;
+print $input[0];
+
+string $type = `nodeType $input[0]`;
+
+if ($type == "polyPlanarProj")
+	{
+	select -d $sel[0];
+	select  -addFirst $input[0];
+	}
+else
+	{
+	print "you have reached the end of the string of projections.";
+	}
+
+
+}

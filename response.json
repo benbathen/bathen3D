@@ -1,0 +1,18 @@
+{"movies": [
+    {
+    "title": "Star Wars",
+    "releaseDate": "1977",
+    "rating": "4/5"
+  },
+  {
+    "title": "Empire Strikes Back",
+    "releaseDate": "1980",
+    "rating": "5/5"
+  },
+  {
+    "title": "Return of the Jedi",
+    "releaseDate": "1983",
+    "rating": "5/5"
+  }
+]
+}

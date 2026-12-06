@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CONTACT BEN BATHEN</title>
+    <meta charset="utf-8">
+    <link REL=StyleSheet HREF="/CSS/contact.css" type="text/css" MEDIA=screen>
+	    <link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen>
+    <link rel="stylesheet" href="/CSS/header_style.css" MEDIA=screen>
+</head>
+
+<body>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r71/three.min.js"></script>
+    <script src="/3DFullscreen/js/fade_3dmenu.js"></script>
+	<script src="/js/webgl_detect.js"></script>
+
+
+
+    <!--#include virtual="/includes/header.html" -->
+
+
+
+
+			<div id="contactText">
+				<p>
+					This website contains examples of my work in computer graphics. It uses webGL thanks to Mr.Doob's amazing open source javascript api, <a href="https://threejs.org/">THREE.JS.</a>
+					Over the past fifteen years I've worked as a Disney Animator, Senior Technical artist on the rock band series of video games, back end java developer and front end developer. 
+					I'm proficient in a number of languages including java, HTML5, CSS, Javascript, as well as javascript libraries and frameworks like Angular and Jquery.  I'm very proficient in 
+					coming up with creative ways to both used technology and pay the rent on short notice.				
+				</p>
+
+				<p>
+					Ben Bathen
+					<br/>
+					<a href="mailto:ben@benbathen.com">ben@benbathen.com</a>
+					<br/>
+				</p>
+			</div>
+
+    <!--#include virtual="/includes/footer.html" -->
+
+    <!-- script>
+	function render3D(){
+        var scene = new THREE.Scene();
+        var renderer;
+
+        container = document.getElementById('canvas3D');
+
+        renderer = new THREE.WebGLRenderer({
+            antialiasing: true,
+			alpha: true
+        });
+        renderer.sortObjects = false;
+        renderer.setSize(window.innerWidth , window.innerHeight );
+        renderer.setClearColor(0x777777, 1);
+        container.appendChild(renderer.domElement);
+
+        var loader = new THREE.JSONLoader(); // init the loader util
+        var group = new THREE.Object3D();
+
+        var tex = THREE.ImageUtils.loadTexture('/3DFullscreen/sourceimages/links/RealisticHead_Wireframe.jpg');
+        var material = new THREE.MeshBasicMaterial({
+            map: tex,
+            wireframe: true,
+            transparent: false,
+            opacity: 0.5,
+            side: THREE.FrontSide
+        });
+		
+		var material2 = new THREE.MeshBasicMaterial({
+            color: 0xBBBBBB,
+            wireframe: false,
+            transparent: false,
+            opacity: 0.4,
+            side: THREE.FrontSide
+        });
+		
+		var material3 = new THREE.MeshBasicMaterial({
+            color: 0x777777,
+            wireframe: false,
+            transparent: false,
+            opacity: 0.4,
+            side: THREE.FrontSide
+        });
+		
+		
+
+
+        // load the head mesh
+        loader.load('/3DFullscreen/models/links/head_cage.json', function(geometry) {
+            headmesh = new THREE.Mesh(geometry, material);
+            group.add(headmesh);
+        });
+		
+		/*// load the head mesh
+        loader.load('/3DFullscreen/models/links/head_outerline.json', function(geometry) {
+            headmesh = new THREE.Mesh(geometry, material2);
+            group.add(headmesh);
+        });*/
+
+
+        //load the eye corners
+        loader.load('/3DFullscreen/models/realistichead/eye_corners.js', function(geometry) {
+            cornermesh = new THREE.Mesh(geometry, material3);
+            group.add(cornermesh);
+        });
+
+        //load the eye mesh
+        loader.load('/3DFullscreen/models/realistichead/eye_r.js', function(geometry) {
+            eyemesh = new THREE.Mesh(geometry, material3);
+            group.add(eyemesh);
+        });
+
+        //load the other eye mesh
+        loader.load('/3DFullscreen/models/realistichead/eye_l.js', function(geometry) {
+            eyemesh = new THREE.Mesh(geometry, material3);
+            group.add(eyemesh);
+        });
+
+        scene.add(group);
+
+        // create a camera
+        var camera = new THREE.PerspectiveCamera(35, 1 / 1, 0.1, 50);
+        camera.position.set(0, -1, 3);
+        camera.lookAt(0, -1, 0);
+		camera.aspect = window.innerWidth / window.innerHeight;
+		camera.aspect = window.innerWidth / window.innerHeight;
+		camera.updateProjectionMatrix();
+		renderer.setSize( window.innerWidth, window.innerHeight );
+		
+
+        window.onresize = function(event) {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            location.reload(true);
+        }
+
+        var render = function() {
+			camera.aspect = window.innerWidth / window.innerHeight;
+			camera.updateProjectionMatrix();
+			renderer.setSize( window.innerWidth, window.innerHeight );
+			
+            requestAnimationFrame(render);
+            group.rotation.y += 0.01;
+            renderer.render(scene, camera);
+            renderer.autoClear = false;
+            renderer.clear();
+            renderer.render(scene, camera);
+        };
+
+        render();
+	}
+    
+	if(webgl_detect()){
+		render3D();
+	}else{
+		document.getElementById("canvas3D").innerHTML="<img src='/images/ContactImages/RealisticHead_Wireframe_Thick.jpg'></img>"; 
+	}
+	</script-->
+
+
+
+</body>
+
+</html>

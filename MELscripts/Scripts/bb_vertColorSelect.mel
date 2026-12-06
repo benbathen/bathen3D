@@ -1,0 +1,336 @@
+//This script selects all the vertex faces in a scene with the same vertex color.
+
+global proc bb_vertColorSelect()
+
+{
+
+//This creates the interface.
+
+global string $vCT_Window;
+global string $colorSlider;
+global string $colorGainSlider;
+global string $toleranceSlider;
+
+if (`window -ex $vCT_Window`)
+	{
+		deleteUI -window $vCT_Window;
+	}
+
+$vCT_Window = `window -title vertexColorTool -width 250 -height 250 -s 0`;
+columnLayout;
+	frameLayout -label "vertexFaceColorSelector" -labelAlign "center";
+		columnLayout -cal "center";
+			$colorSlider = `colorSliderGrp -dragCommand "applyColor"`;
+			button -width 240 -label "Load Color" -command "getColor";
+			button -width 240 -label "Select Vertex faces With Color" -command "selectVtxFaceColor";
+			button -width 240 -label "Apply Color" -command "applyColor";
+			button -width 240 -label "screenColorSampler" -command "sampleScreenColor";
+
+		setParent ..;
+
+	setParent ..;
+	frameLayout -label "colorGainTools" -borderStyle "etchedIn" -labelAlign "center";
+		columnLayout -cal "center";
+			$colorGainSlider = `colorSliderGrp -dragCommand "adjustColorGain"`;
+			button -width 240 -label "Load Color Gain From Face" -command "getColorGain";
+			button -width 240 -label "select file textures with same color gain" -command "getColorGainFiles";
+			button -width 240 -label "apply color gain to selected textures" -command "adjustColorGain";
+		setParent ..;
+	setParent ..;
+	columnLayout;
+	text -label "selection tolerance";
+ 	$toleranceSlider = `floatSliderGrp  -field true -minValue 0 -maxValue .5 -fieldMinValue 0 -fieldMaxValue .5 -value 0.001 -step .001`;
+
+
+showWindow $vCT_Window;
+
+//make sure the window is the right size
+window -e -width 250 -height 370 -s 0 $vCT_Window;
+}
+
+
+
+
+
+//this procedure grabs the color from a vertexFace
+global proc getColor()
+{
+	global string $colorSlider;
+
+	string $sel[] = `ls -sl`;
+
+	int $count = `size $sel`;
+	if ($count == 0)
+		{
+			error "please select a vertex face to sample";
+		}
+
+	if (`gmatch $sel[0] "*.vtxFace*"` || `gmatch $sel[0] "*.vtx*"`)
+		{
+			float $color[] = `polyColorPerVertex -q -rgb $sel[0]`;
+			colorSliderGrp -e -rgb $color[0] $color[1] $color[2] $colorSlider;
+		}
+
+
+	if (`gmatch $sel[0] "*.f*"`)
+		{
+			string $vertFaces[] = `polyListComponentConversion -ff -tvf $sel[0]`;
+			float $color[] = `polyColorPerVertex -q -rgb $vertFaces[0]`;
+			colorSliderGrp -e -rgb $color[0] $color[1] $color[2] $colorSlider;
+		}
+
+	if (`gmatch $sel[0] "*.e*"`)
+		{
+			string $vertFaces[] = `polyListComponentConversion -fe -tvf $sel[0]`;
+			float $color[] = `polyColorPerVertex -q -rgb $vertFaces[0]`;
+			colorSliderGrp -e -rgb $color[0] $color[1] $color[2] $colorSlider;
+		}
+
+	else 
+		{
+			error "please select a polygon component";
+		}
+}
+
+
+
+//This procedure selects all the verts on a mesh that have a specific vertex color.
+global proc selectVtxFaceColor ()
+{
+
+	global string $colorSlider;
+
+	global string $toleranceSlider;
+
+	float $tolerance = `floatSliderGrp -q -v $toleranceSlider`;
+
+	//create a string array to hold the names of the vertex faces you want to select later;
+	string $vertFacesToSelect[];
+	int $a = 0;
+
+	//get the color from the color slider in the user interface.
+	float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+	vector $colorVector = <<$color[0], $color[1], $color[2]>>;
+
+
+	//load the selected objects into a string array
+	string $sel[] = `ls -sl`;
+	int $i;
+
+	//for each selected object...
+	for ($each in $sel)
+		{
+			//find out how many faces there are in the mesh
+			int $faceCount[] = `polyEvaluate -f $each`;
+			
+			//convert the faces to vertex faces.
+			string $vertexFaces[] = `polyListComponentConversion -ff -tvf ( $each + ".f[0:" + $faceCount[0] + "]")`;
+			select -r $vertexFaces;
+
+			//flatten the list of vertex faces.
+			string $vertexFacesFlat[] = `ls -sl -fl`;
+			
+			select -cl;
+
+			//for each vertex face
+			for ($all in $vertexFacesFlat)
+				{
+					float $vertexColor[] = `polyColorPerVertex -q -rgb $all`;
+					
+					vector $vertexColorVector = <<$vertexColor[0], $vertexColor[1], $vertexColor[2]>>;
+
+					vector $colorDifference = $vertexColorVector - $colorVector;
+
+					
+					//if the color of the vertex face is within the tolerance select it.
+					if (`mag $colorDifference` < $tolerance)
+						{
+							 $vertFacesToSelect[$a] = $all;
+							 $a++;
+						}
+				}
+
+		
+		}
+
+	select -r $vertFacesToSelect;
+	clear $vertFacesToSelect;
+
+}
+
+
+
+//This procedure executes applies color to either a face on a mesh or a vertex face.
+
+global proc applyColor()
+{
+
+	global string $colorSlider;
+
+	string $sel[] = `ls -sl`;
+
+	for ($each in $sel)
+		{
+
+
+			//check to see if it's a face
+			if (`gmatch $each "*.f*"`)
+				{
+					string $vertexFaces[] = `polyListComponentConversion -ff -tvf $each`;
+					select -r  $vertexFaces;
+					float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+
+					polyColorPerVertex -rgb $color[0] $color[1] $color[2] ;
+					select -r $sel;
+				}
+
+			//check to see if it's a vertex face
+			else if (`gmatch $each "*.vtxFace*"`)
+				{
+					float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+					polyColorPerVertex -rgb $color[0] $color[1] $color[2] ;
+				}
+				
+			//check to see if it's a vertex
+			else if (`gmatch $each "*.vtx*"`)
+				{
+					float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+					polyColorPerVertex -rgb $color[0] $color[1] $color[2] ;
+				}
+			else if (`gmatch $each "*.e*"`)
+				{
+					string $vertexFaces[] = `polyListComponentConversion -fe -tvf $each`;
+					select -r  $vertexFaces;
+					float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+
+					polyColorPerVertex -rgb $color[0] $color[1] $color[2] ;
+					select -r $sel;
+				}
+
+
+			//if it isn't any of those things see if it's a transform.
+			else
+				{
+					if (`nodeType $each` == "transform")
+						{
+							//if it is a transform find the shape and make sure that it's a polygon object.
+
+							string $shape[] = `listRelatives -s -f $each `;
+
+							if (`nodeType $shape[0]` == "mesh")
+								{
+									int $vertCount1[] = `polyEvaluate -v $shape[0]`;
+									select -r ($each + ".vtx[0:" + $vertCount1[0] + "]");
+									
+									float $color[] = `colorSliderGrp -q -rgb $colorSlider`;
+									polyColorPerVertex -rgb $color[0] $color[1] $color[2];
+									select -r $sel;
+								}
+							else 
+								{
+									error "sorry dude this script only works on polygonal meshes";
+								}
+						}
+
+				}
+
+
+		}
+
+}
+
+
+
+
+global proc getColorGain()
+
+{
+
+	global string $colorGainSlider;
+
+	string $selFace[] = `ls -sl`;
+
+	if (`size $selFace` == 0)
+		{
+			error "please select a face on a polygonal mesh";
+		}
+
+	string $shaderGroup[] = `listSets -type 1 -o $selFace[0]`;
+		
+	string $shader[] = `listConnections -d off -s on ($shaderGroup[0] + ".surfaceShader")`;
+
+	string $fileTexture[] = `listConnections -d off -s on ($shader[0] + ".color")`;
+
+	float $colorGain[] = `getAttr ($fileTexture[0] + ".colorGain")`;
+
+	colorSliderGrp -e -rgb $colorGain[0] $colorGain[1] $colorGain[2] $colorGainSlider;
+
+}
+
+
+
+
+global proc adjustColorGain()
+{
+
+	global string $colorGainSlider;
+
+	string $sel[] = `ls -sl -type "file"`;
+	float $color[] = `colorSliderGrp -q -rgb $colorGainSlider`;
+
+	for ($each in $sel)
+		{
+		setAttr ($each + ".colorGain") $color[0] $color[1] $color[2];
+		}
+
+}
+
+
+
+
+
+global proc getColorGainFiles()
+{
+
+	global string $colorGainSlider;
+	global string $toleranceSlider;
+
+	float $tolerance = `floatSliderGrp -q -v $toleranceSlider`;
+	float $color[] = `colorSliderGrp -q -rgb $colorGainSlider`;
+	vector $colorVector = <<$color[0], $color[1], $color[2]>>;
+
+	string $files[] = `ls -type "file"`;
+
+	if (`size $files` == 0)
+		{
+		error "no files in scene";
+		}
+
+	select -cl;
+
+
+	for ($each in $files)
+		{
+			float $fileTextureGain1[] = `getAttr ($each + ".colorGain")`;
+			vector $fileTextureGainVector = <<$fileTextureGain1[0], $fileTextureGain1[1], $fileTextureGain1[2]>>;
+
+				if (`mag ($fileTextureGainVector - $colorVector)` < $tolerance)
+				{
+					select -add $each;
+				}
+
+
+		}
+
+}
+
+
+
+
+
+global proc sampleScreenColor ()
+	{
+	global string $colorSlider;
+	float $screenColor[] = `grabColor -rgb`;
+	colorSliderGrp -e -rgb $screenColor[0] $screenColor[1] $screenColor[2] $colorSlider;
+	}

@@ -1,0 +1,183 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <title>Alleluia Greetings</title>
+  <meta name="description" content="High Quality Religious Greeting Cards">
+  <meta name="author" content="Ben Bathen">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--[if lt IE 9]>
+    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+  	<script src="https://ajax.googleapis.com/ajax/libs/threejs/r76/three.min.js"></script>
+  	<script src="js/scripts.js"></script>
+</head>
+
+<body>
+	<script type="x-shader/x-vertex" id="cloudVertex">
+		varying vec3 fragPosition;
+		varying vec2 vUv;
+		uniform sampler2D colorMap;
+		uniform float opacity;
+		
+		void main() {
+			fragPosition = position;
+			vUv = uv;
+			gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+		}
+	</script>
+
+	<script type="x-shader/x-fragment" id="cloudFragment">
+		varying vec3 fragPosition;
+		varying vec2 vUv;
+		uniform sampler2D colorMap;
+		uniform float opacity;
+
+		void main() {
+			vec4 color = texture2D(colorMap, vUv);
+			gl_FragColor = vec4(color.r, color.g, color.b, (opacity * color.r) / 5.0);
+		}
+	</script>
+	
+	<script>
+		var scene = new THREE.Scene();
+		var camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+		camera.position.z = 100;
+
+		var renderer = new THREE.WebGLRenderer();
+		renderer.setSize( window.innerWidth, window.innerHeight );
+		renderer.setClearColor(0x99CCEE);
+		document.body.appendChild( renderer.domElement );
+		var loader = new THREE.TextureLoader();
+		
+
+		var directionalLight = new THREE.DirectionalLight( 0xffffff, 0.5 );
+		directionalLight.position.set( 0, 1, 0 );
+		directionalLight.lookAt(new THREE.Vector3(0, 0, 0));
+		scene.add( directionalLight );
+
+		function randVal(max){
+			return (Math.random() * max) - (max / 2);
+		}
+		
+		function getRandomInt(min, max) {
+			return Math.floor(Math.random() * (max - min + 1)) + min;
+		}
+		
+		var cloudTexArr = new Array();
+		cloudTexArr.push('images/3D/cloud_00.jpg');
+		cloudTexArr.push('images/3D/cloud_01.jpg');
+		cloudTexArr.push('images/3D/cloud_02.jpg');
+		cloudTexArr.push('images/3D/cloud_03.jpg');
+		var cloudArr = new Array();
+		for(var i = 0; i < 20; i ++){
+			console.log(cloudTexArr[getRandomInt(0, 3)]);
+			var cloudTex = new loader.load( cloudTexArr[getRandomInt(0, 3)] );
+			var material = new THREE.ShaderMaterial( {
+													uniforms: { colorMap: {type: 't', value: cloudTex}, opacity: {type: 'f', value: 1} },
+													vertexShader: document.getElementById( 'cloudVertex' ).textContent,
+													fragmentShader: document.getElementById( 'cloudFragment' ).textContent,
+													blending : THREE.AdditiveBlending,
+													transparent : true
+
+												} );
+			var geometry = new THREE.PlaneGeometry( 30, 20, 1, 1);;
+			var plane = new THREE.Mesh( geometry, material );
+			plane.position.set(randVal(200), (Math.random() * -50), randVal(100));
+			plane.randVec = (Math.random() + 0.1) / 4.0;
+			plane.opacity = 1;
+			var rs = (Math.random() * 5) + 2;
+			plane.scale.set(rs, rs, rs);
+			cloudArr.push(plane);
+			scene.add( plane );
+		}
+		
+		var skyMap = new loader.load( 'images/3D/sky.jpg' );
+		var skyMat = new THREE.MeshBasicMaterial( {map: skyMap } );
+		var geometry = new THREE.PlaneGeometry( 900, 600, 1, 1);
+		var skyPlane = new THREE.Mesh( geometry, skyMat );
+		skyPlane.position.z = -200;
+		scene.add(skyPlane);
+			
+		
+		function render() {
+			requestAnimationFrame( render );
+			for(var i = 0; i < cloudArr.length; i++){
+				if(cloudArr[i].position.z < 100){
+					cloudArr[i].position.z += cloudArr[i].randVec;
+					//cloudArr[i].lookAt(camera.position);
+					cloudArr[i].material.uniforms.opacity.value = 1 - (Math.abs(cloudArr[i].position.z) / 100);
+				}else{
+					cloudArr[i].position.z = -100;
+				}
+			}
+			renderer.render( scene, camera );
+		}
+		render();
+	</script>
+	
+	<div id='title'>
+		Alleluia Greetings LLC
+	</div>
+	<div id='desc'>
+		High Quality Religious Greeting Cards
+	</div>
+
+	<div id='navigation' class="bevel">
+		<div class='nav' onClick="showSection('about')">About Alleluia Greetings, LLC</div>
+		<div class='nav' onClick="showSection('viewCards')">View Cards</div>
+		<div class='nav' onClick="showSection('aboutTheArtists')">About the Artists</div>
+		<div class='nav' onClick="showSection('orderOnline')">Order Online</div>
+		<div class='nav' onClick="showSection('contact')">Contact</div>
+	</div>
+	<div id='logo'>
+		<img src="images/logos/logo_03.svg" >
+	</div>
+	<div id='about' class="bevel">
+		<div id='text'>
+			<h1>About Alleluia Greetings LLC:</h1>
+			<p>
+				Alleluia Greetings, LLC, is a greeting card company that utilizes original artwork and messages of faith and values on greeting cards that help parents, grandparents, godparents, etc., to share and pass on family values, morals, faith and virtues to younger generations.
+			</p>
+			<p>
+				When our youngest daughter was being confirmed, her aunt and sponsor reminded our daughter that she not only inherited her Great-Grandmother's name, she inherited her family's faith.
+			</p>
+			<p>
+				Everyone loves to get mail-nice mail.  Quality, inexpensive greeting cards is one way for relatives and friends to keep in contact with each other with written communication.
+			</p>
+			<p>
+				Although there are numerous greeting cards available in print and greeting cards that can be sent over the internet, Alleluia Greetings, LLC, offers original work and simple stories that will assist adults in sharing and passing forward lessons in faith and values with younger generations of different ages and interests.
+			</p>
+			<p>
+				The cards are illustrated and written to share traditional values in today's world and are suitable for framing.
+			</p>
+			<p>
+				No need to wait for a holiday to send a nice note -
+			</p>
+			<p>
+				Send an Alleluia Greeting!
+			</p>
+		</div>
+		<img id="card" src="images/cardImages/StPatrick-2.jpg" >
+	</div>
+	<div id='viewCards' class="bevel">
+		<img id="card1" src="images/cardImages/StPatrick-2.jpg" >
+		<img id="card2" src="images/cardImages/DE-Angels at High School.jpg" >
+		<img id="card3" src="images/cardImages/HG-Angel2-Cyrus-3.jpg" >
+	</div>
+	<div id='aboutTheArtists' class="bevel"></div>
+	<div id='orderOnline' class="bevel"></div>
+	<div id='contact' class="bevel">
+		<div id="contactBkg" class="bevel">
+			<span id='contactText'>To contact us or order cards directly:<br/>
+				carol@alleluiagreetings.com</span>
+		</div>
+	</div>
+
+</body>
+</html>

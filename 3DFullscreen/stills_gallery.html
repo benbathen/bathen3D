@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BEN BATHEN'S 3D PORTFOLIO</title>
+		<meta charset="utf-8">
+		<link REL=StyleSheet HREF="../CSS/style3D.css" type="text/css" MEDIA=screen>
+	</head>
+	<body>
+		<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+		<script src="js/three.min.js"></script> 
+		<script src="js/buildNavMenu.js"></script>
+		<!-- The noUiSlider script and stylesheet -->
+
+		<script>
+			buildNavMenu();
+			var controls;
+			
+			var scene = new THREE.Scene();
+			var camera = new THREE.PerspectiveCamera(100, window.innerWidth/(window.innerHeight -50), 0.1, 2000); 
+			camera.position.set(0, 2, 12);
+			camera.lookAt(new THREE.Vector3(0,0,0));
+			
+			var renderer = new THREE.WebGLRenderer();
+			renderer.setSize(window.innerWidth, window.innerHeight - 50);
+			renderer.setClearColor(0x708A8C, 1);
+			document.body.appendChild( renderer.domElement );
+			
+			var loader = new THREE.JSONLoader();
+			var textureLoader = new THREE.TextureLoader();
+			
+
+			
+			//make an AJAX call to get the list of files as an xml object
+			var response = '';
+			$.ajax({ type: "GET",   
+					 url: "sourceimages/gallery_images/Stills/filelist.xml",   
+					 async: false,
+					 success : function(text)
+					 {
+						 response = text;
+					 }
+			});
+			
+			//store each image element from the xml object in an array as a string
+			var imageArray = new Array();
+			$(response).find('image').each(function(){
+				imageArray.push(new String($( this ).text()));
+			});
+			
+			var group = new THREE.Object3D();
+			
+			//create a ground plane
+			var shadow_tex = textureLoader.load('sourceimages/gallery_images/diamond_metal.jpg');
+			var plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({map: shadow_tex,  transparent: true, opacity: .99}));
+			plane.overdraw = true;
+			plane.rotation.set(Math.PI/-2,0,0);
+			plane.scale.set(10,10,10);
+			plane.position.set(0,-1,0);
+			group.add(plane);
+			
+			//recursive function to run on each image path
+			function createSprite(i){
+				if(i < imageArray.length){
+					var geometry = new THREE.PlaneGeometry( 1, 1 ); 
+					var URL = imageArray[i];
+					var tex = textureLoader.load(URL);
+					
+					var material = new THREE.SpriteMaterial({map: tex, transparent: true, opacity: 0.75, fog: true});
+					material.side = THREE.DoubleSide;
+					var sprite = new THREE.Sprite( material );
+					
+					var img = new Image();
+					img.onload = function() {
+						var aspect = this.width / this.height;
+						var ratio = (i / imageArray.length) * 2 * Math.PI;
+						var radius = 10;
+						var Xpos = (Math.cos(ratio)) * radius;
+						var Ypos = 0;
+						var Zpos = (Math.sin(ratio)) * radius;
+						sprite.position.set(Xpos, Ypos, Zpos);
+						sprite.scale.set(aspect, 1, 1);
+						group.add( sprite );
+					}
+					img.src = URL;
+					i++;
+					createSprite(i);
+				}else{
+					return;
+				}
+			}
+			createSprite(0);
+			
+			scene.add(group);
+			group.rotation.y = 3.14;
+			
+			scene.fog = new THREE.Fog(0x708A8C, 0, 24);
+			
+			// create a point light
+			var pointLight2 = new THREE.PointLight(0xFFFFFF);
+			pointLight2.position.set(10, 10, 10);
+			pointLight2.intensity = 1;
+			scene.add(pointLight2);	
+		
+			$(function() {
+				$( "#slider" ).noUiSlider();
+			});
+
+			var render = function () { 
+				renderer.clear();
+				requestAnimationFrame(render);	
+				renderer.render(scene, camera); 
+			}
+		render();
+		</script>
+
+		<div id="sliderwidth">
+			<div class="slider" ></div>
+		</div>
+
+		<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+		<script src="js/jquery.nouislider.js"></script>
+		<link href="css/jquery.nouislider.css" rel="stylesheet">
+
+		<script>
+
+			 // On document ready, initialize noUiSlider.
+			$(function(){
+				$('.slider').noUiSlider({
+					start: 3.14,
+					behavior: "drag",
+					range: {
+						'min': 0,
+						'max': 6.28
+					}
+				});
+			});
+			
+			$('.slider').on({
+				 slide: function(){ group.rotation.y = $('.slider').val(); }
+			});
+
+		</script>
+
+	</body>
+</html>

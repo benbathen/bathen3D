@@ -1,0 +1,91 @@
+<!doctype html>
+
+<html ng-app="aircraftApp" lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <title>QUEUE OF AIRCRAFT</title>
+    <meta name="description" content="The HTML5 Herald">
+    <meta name="author" content="SitePoint">
+
+    <link rel="stylesheet" href="css/aircraft.css?v=1.0">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="js/angular.js"></script>
+    <script src="js/d3.js"></script>
+    <script src="js/app.js"></script>
+	
+
+</head>
+
+<body ng-controller="MainController">
+    <div id="background">
+        <div id="qlabel"> AIR-TRAFFIC CONTROL SYSTEM AC - 1.0 MANAGE A QUEUE OF AIRCRAFT IN AN AIRPORT</div>
+
+        <div id="output">
+            <div id="columnLabels">
+                <div class="nameCol columnTitle">Name</div>
+                <div class="numberCol columnTitle">number</div>
+                <div class="typeCol columnTitle">type</div>
+                <div class="sizeCol columnTitle">size</div>
+                <div class="dateCol columnTitle">enqueued date/time</div>
+            </div>
+            <div class="aircraftDom" ng-repeat="ac in atcs.queue">
+                <div class="nameCol">{{ac.name}}</div>
+                <div class="numberCol">{{"#" + ac.number}}</div>
+                <div class="typeCol">{{ac.type}}</div>
+                <div class="sizeCol">{{ac.size}}</div>
+                <div class="dateCol">{{ac.datestring}}</div>
+            </div>
+            <div id="systemMsg"></div>
+        </div>
+        <div id="cntrlGroup">
+            <div id="chart">
+				<div id="colorKey">
+					<div><div class="keyElement" style="background-color: darkgreen;"></div>passenger large</div>
+					<div><div class="keyElement" style="background-color: lightgreen;"></div> passenger small</div>
+					<div><div class="keyElement" style="background-color: darkblue;"></div>cargo large</div>
+					<div><div class="keyElement" style="background-color: lightblue;"></div>cargo small</div>
+				</div>
+				<div id="dataLabels">
+					<div id='stats'>passengerLarge: </div>
+				</div>
+			</div>
+			<script src="js/donut.js"></script>
+            <div id="rbtGroup">
+                <div class="button" id="boot" ng-click="boot()">
+                    <span class="center">REBOOT THE SYSTEM</span>
+                </div>
+            </div>
+            <div id="enqGroup">
+                <div class="button" id="enqueue" ng-click="enqueue()">ENQUEUE</div>
+                <form id="optionsForm" title="options">
+                    <select id="typeSelector" name="type" ng-model="type">
+						<option value="passenger">passenger</option>
+						<option value="cargo">cargo</option>
+					</select>
+
+                    <select id="sizeSelector" name="size" ng-model="size">
+						<option value="small">small</option>
+						<option value="large">large</option>
+					</select>
+                </form>
+            </div>
+            <div id="dqGroup">
+                <div class="button" id="dequeue" ng-click="dequeue()">DEQUEUE</div>
+                <div id="dequeuedDiv">
+                    <div class="aircraftDom" ng-repeat="ac in atcs.dequeued">
+                        <div class="nameCol dq">{{ac.name}}</div>
+                        <div class="numberCol dq">{{"#" + ac.number}}</div>
+                        <div class="typeCol dq">{{ac.type}}</div>
+                        <div class="sizeCol dq">{{ac.size}}</div>
+                        <div class="sizeCol dq">{{ac.datedqstring}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

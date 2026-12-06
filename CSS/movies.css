@@ -1,0 +1,13 @@
+#movieBKGDIV{
+	width: 33%;
+	background-color: black;
+	padding: 3%;
+	margin-left: auto;
+	margin-right: auto;
+	margin- top: 10%;
+}
+
+#movieDIV{
+	background-color: grey;
+	text-align: center;
+}

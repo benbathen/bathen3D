@@ -1,0 +1,374 @@
+@font-face {
+    font-family: myFirstFont;
+    src: url('/fonts/Venera-500.otf');
+    font-weight: bold;
+}
+
+
+/*responsive design classes for mobile */
+@-webkit-viewport {width:device-width;}
+@-moz-viewport {width:device-width;}
+@-ms-viewport {width:device-width;}
+@-o-viewport {width:device-width;}
+@viewport {width:device-width;}
+/*responsive design classes for mobile */
+
+
+/* for the index page */
+
+
+#indexNavBkg{
+	display:block;
+	background-color: #000000;
+	width: 640px;
+	height: 640px;
+	max-height: 640px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 0px;
+	text-align: center ;
+	vertical-align: 50% !important;
+	overflow: hidden;
+}
+
+.center{
+	vertical-align: center !important;
+	margin-top: 40%;
+}
+
+#\33 DEnabled, #\33 DDisabled{
+	font-size: 12px;
+	background-color: #000000;
+	width: 70%;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 30px;
+	text-align: center ;
+	visibility: hidden;
+	line-height: 20px;
+	color: white;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.indexNavDiv{
+	display: inline-block;
+	background-image: url("/images/IndexImages/index_pattern.jpg");
+	background-position: center;
+	background-color: #777777;
+	width: 30%;
+	height: 200px;
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-top: 20%;
+	text-align: center ;
+	vertical-align: middle;
+}
+
+.indexText{
+	line-height: 200px;
+	font-weight: bold;
+	color: white !important;
+}
+
+
+
+/*  for the stills gallery page and maybe more  */
+#galleryTable{
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+}
+
+.galleryNav{
+	float: left;
+	width: 140px;
+	height: auto;
+	background-color: black;
+}
+
+.galleryNavIcon{
+	width: 140px;
+	background-color: grey;
+}
+
+.galleryMainImageDiv{
+	margin-left: auto;
+	margin-right: auto;
+	width: Auto;
+	height: 500px;
+	background-color: black;
+}
+
+.galleryMainImage{
+	margin-top: 60px;
+	width: 500px;
+	height: 375px;
+}
+
+.iconTable{
+	padding: 0px;
+    border: 0px;
+    margin: 0px;
+	border-spacing: 0px;
+}
+
+.icon{
+	padding: 0px;
+    border: 1px;
+    margin: 0px;
+	border-spacing: 0px;
+}
+
+
+
+.stillsBKG{
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 640px;
+	height: 540px;
+	border: 0px;
+	padding: 0px;
+	border-spacing: 0;
+	background-color: #000000;
+	z-index: -10;
+}
+
+
+
+
+
+/* for the header page that gets included at the top of other pages */
+
+table.header{
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+	width: 640px;
+	background-color: black;
+	border-spacing: 0px;
+	border: 0px;
+	padding: 0px;
+}
+
+td.link{
+	background-color: grey;
+	margin: 0px 0px 0px 0px;
+	width: 62px;
+}
+
+td.name{
+	background-color: grey;
+	margin: 0px 0px 0px 0px;
+	width: 200px;
+	font-size: 150%;
+}
+
+td.title{
+	background-color: grey;
+	margin: 0px 0px 0px 0px;
+	width: 200px;
+	font-size: 100%;
+}
+
+#fadeshow1{
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	background-color: #000000;
+	width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+	z-index: -1000;
+	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.75);
+}
+
+
+/* for everything else */
+
+body
+{ 
+	background: -webkit-linear-gradient(left, #101010 , grey, #101010 ); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(left, #101010 , grey, #101010 ); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(left, #101010 , grey, #101010 ); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(left, #101010 , grey, #101010 ); /* Standard syntax (must be last) */
+	background: url('/images/background.jpg');
+	background-attachment:fixed;
+	background-position:center; 
+	background-color: #000000;
+	background-size: 100%;
+	margin-left: Auto;
+	margin-right: Auto;
+	margin-top: 30px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+canvas
+{
+	border-width: 0px;
+	padding-left: 0px;
+	padding-right: 0px;
+	margin-left: auto;
+	margin-right: auto;
+	display: block;
+	width: 638; 
+	height: 638;
+}
+
+#orbit_directions
+{
+	text-align: center;
+	vertical-align: middle;
+}
+
+h1
+{
+	text-align: center;
+	font-size: 13px;
+	color: white;
+	opacity: 0.4;
+	font-weight: bold;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+#canvastable
+{
+	border-width: 0px;
+}
+
+A:link
+{
+	color: black;
+	text-decoration: none; 
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+A:active
+{
+	color: black; 
+	text-decoration: none; 
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+A:visited
+{
+	color: black; 
+	text-decoration: none; 
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+A:hover
+{
+	color: silver; 
+	text-decoration: none; 
+	font-weight: bold; 
+	font-style: italic; 
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+#video_cell
+{
+	width: 100;
+	height: 100;
+	font-size: 12px;
+	text-align: center;
+	padding: 5;
+	background-repeat: none;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+#errormsg
+{
+	font-size: 60px;
+	font-weight: bold;
+	font-style: italic;
+}
+
+#redirect2D
+{
+	font-size: 24px;
+	color: white;
+}
+
+.directions
+{
+	border: 2px solid black;
+	padding: 10;
+	margin-left: Auto;
+	margin-right: Auto;
+	margin-top: 0;
+	margin-bottom: Auto;
+	width: 616; 
+	min-height: 600px;
+	height: Auto!important;
+	font-size: 18px;
+	text-align: left;
+	list-style-type: none;
+	color: silver;
+	font-family: Arial, Helvetica, sans-serif;
+	background-color: #333333;
+}
+
+
+
+
+
+
+/* CSS class for the custom error page. */
+
+#errorBKG{
+	position: absolute;
+	transform: translate(-50%, -50%);
+	left: 50%;
+	top: 50%;
+	width: 75vh;
+	height: 75vh;
+	background-color: black;
+	text-align: center;
+}
+
+
+#HAL{
+	position: absolute;
+	transform: translate(-50%, -50%);
+	left: 50%;
+	top: 50%;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+
+
+/*below is to style slider bars across the application*/
+::-webkit-scrollbar {
+    width: 8px;
+}
+ 
+::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3); 
+    border-radius: 10px;
+}
+ 
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.5); 
+}
+
+
+#footer{
+	position: absolute;
+	bottom: 0px;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 0.5em;
+	color: white;
+}

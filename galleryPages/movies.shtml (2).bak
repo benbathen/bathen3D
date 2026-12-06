@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Ben Bathen's Videos</title>
+    <meta charset="utf-8">
+    <meta name="description" content="This website contains examples of my 3D animation.  It uses WebGL for the first page, thanks to 	Three.js.  I'm available as a contract 3D artist and I also have a background in computer science.  I have examples of drawing, painting, 3D modeling, animation, and Mel , Maxscript, and Python for both Maya and 3ds Max.  
+		
+		I love 3D animation whether it is for prerendered graphics or game development. I've worked for studios such as Rockstar, High Moon, Sony, Disney, and Harmonix Music Systems.  I was a Senior Technical Artist on Rock Band 2, the Beatles Rock Band, and Rock Band 3.  I worked in the games industry for over ten years and since then I've become a Java software engineer by going to night school at Harvard Extension.">
+    <meta name="keywords" content="WebGL, Three.js, 3D Animation, MEL Scripts, Maya, Python, 3ds Max, Maxscript, MEL script, animation">
+    <meta name="copyright" content="Copyright 2015 ">
+    <meta name="author" content="Benjamin Bathen">
+    <link REL=StyleSheet HREF="/CSS/style.css" type="text/css" MEDIA=screen>
+    <link rel="stylesheet" href="../CSS/header_style.css">
+    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+    <script src="../js/galleryFunctions.js"></script>
+    <script src="../js/dropdown_script.js"></script>
+</head>
+
+<body>
+    <!--#include virtual="/includes/header.html" -->
+    <table id="movieTbl">
+        <tr>
+            <td>
+                <p> The Beatles Rock Band
+                    <br>a Hard Days Night </p>
+                <p>A Song from the PS3/Xbox360 game we just completed. I was a technical artist on this project. I helped maintain the character rigs, wrote scripts to fix the art assets. Rigged the guitars and helped make things work. </p>
+
+                <a href="#" onClick="MM_openBrWindow('../movies/HardDaysNightSmall/HardDaysNightSmall.html','SpaceShipExplosion','status=yes,width=320,height=300')">View the <br>Flash Video<br>version</a>
+            </td>
+
+        
+        <td>
+            <p> Pirates of the Carribean
+                <br> Online Trailer </p>
+            <p>This is one of the official trailers for Pirates of the Carribean Online. I modeled both Jack Sparrow and Jolly Roger. 9 megs</p>
+
+            <a href="#" onClick="MM_openBrWindow('../movies/POTCO_TV2_Final_Teen.mov','pirates_trailer','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+        </td>
+		</tr>
+        <tr>
+            <td>
+                Modeling
+                <br>Demo Reel
+                <br>
+                <br> A demo reel of my environment and character models.
+                <br> available in quicktime format.
+                <br>
+                <br>
+
+                <a href="#" onClick="MM_openBrWindow('../movies/Reel_01.07.06.mov','ThroughTheDrinkingGlass','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+            </td>
+            <td>
+                <p> Through the drinking glass </p>
+                <p>A short animation that took third place in the vanilla coke commercial competition. I was responsible for character modeling, environment modeling, particle effects and rendering.</p>
+
+                <a href="#" onClick="MM_openBrWindow('../movies/VanillaCoke_Sorenson3.mov','ThroughTheDrinkingGlass','status=yes,width=320,height=256')">
+								View 
+								the<br>
+								Quicktime<br>
+								version </a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p> Pirates of the Carribean Online Reel </p>
+                <p>A small selection of my contributions to Pirates of the Carribean Online, a Massively Multiplayer Online Game for Disney. 4.65 megs</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/Bathen_Pirates_Reel.mov','DiningRoom','status=yes,width=320,height=256')">View 
+									the<br>
+									Quicktime<br>
+									version </a>
+            </td>
+            <td>
+                <p> Dining Room </p>
+                <p>An interior environment with raytracing rendered in mental ray</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/DiningRoom.mov','DiningRoom','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p> Demon Character Rig </p>
+                <p>A real time character and rig created with 3500 tris and 2 X 512 texture maps. The rig is built to work in a game engine</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/Bathen_Demon_Reel.mov','Demon','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+            </td>
+
+            <td>
+                <p> Real Time Environment </p>
+                <p>A real time environment for an unreleased Playstation 2 title.</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/RealTimeEnvironment.mov','Demon','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <p> Satellite Explosion </p>
+                <p>A short animation I did using maya and after effects. I was responsible for creating this from concept to completion.</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/SatelliteExplosion.mov','SatelliteExplosion','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+
+            </td>
+
+            <td>
+                <p> Particle Instancing </p>
+                <p>A test with Maya's Particle instancer.
+                    <br> Each character is a paticle with expressions to control it's animation cycles. </p>
+                <a href="#" onClick="MM_openBrWindow('../movies/ItsRainingMen.mov','particle_instancing','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <p> telephoneWires </p>
+                <p>This is an example of a MEL script I wrote to create wires between telephone poles on an open world games environment. It also creates three levels of detail</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/telephoneWires.mov','Demon','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+            </td>
+
+            <td>
+                <p> bakeToSkin </p>
+                <p>Here's an example of a MEL script I did that bakes the weights on a wrap deformer onto a high res mesh. It should make it quite a bit easier to set skin weights.</p>
+                <a href="#" onClick="MM_openBrWindow('../movies/bakeToSkin.mov','Demon','status=yes,width=320,height=256')">View the<br>Quicktime<br>version </a>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

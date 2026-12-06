@@ -1,0 +1,18 @@
+alberto morales
+
+angular 1.0 on the front end
+ruby and scala on the back end
+roslyn, mclean
+on-site, and work from home.
+source control system? git/github
+jira.
+
+purpose of the application mobile/web
+native application
+
+commercial product. 
+35 employees.
+
+next step would be a programming exercise.
+
+javascript.

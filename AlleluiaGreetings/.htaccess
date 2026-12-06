@@ -1,0 +1,8 @@
+AuthName "benbathen.com"
+AuthType Basic
+AuthUserFile "/services/webpages/b/e/benbathen.com/public/AlleluiaGreetings/.htpasswd"
+require valid-user
+Order deny,allow
+Deny from all
+Allow from all
+###Allow from all

@@ -1,0 +1,90 @@
+@font-face {
+    font-family: myFirstFont;
+    src: url('/fonts/Venera-500.otf');
+    font-weight: bold;
+}
+
+.ddItem{
+	border: 1px solid black;
+	background-color: grey;
+	width: 100%;
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+}
+
+.ddItem:hover{
+	background-color: white;	
+}
+
+
+.btn{
+	display: inline-block;
+	color: white;
+	text-shadow: 0 0 3px white;
+	margin: 1%;
+	width: 10%;
+	height: 10%;
+	text-align: center;
+	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* Standard syntax */
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	border-radius: 5px;
+	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
+	z-index: 10;
+}
+
+#dropDown{
+	position: absolute;
+	left: 30%;
+	top: 10%;
+	background-color: grey;
+	display: none;
+	font-size: 0.9em;
+	padding: 5px;
+	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(0deg, rgba(255, 255, 255, 1), rgba(100, 100, 100, 1)); /* Standard syntax */
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
+	z-index: 2;
+}
+
+
+#navbar {
+	position: absolute;
+	left: 50%;
+	top: 0%;
+	transform: translate(-50%, 0%);
+    width: 100%;
+	background-color: transparent;
+	text-align: center;
+	vertical-align: middle;
+	z-index: 100;
+	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
+	background-color: rgba(0, 0, 0, 0.3);
+	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.5)); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.25)); /* Standard syntax */
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	z-index: 1;
+}
+
+

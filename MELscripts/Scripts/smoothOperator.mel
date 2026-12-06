@@ -1,0 +1,163 @@
+//this script was written by Ted Forgrave. Based on an idea by Ben Bathen
+//ted@megoodanimator.com
+
+///////////////////////////////////////////////////////////////////////////////////////
+//SmoothOperator opens a window wich functions as an interface for 
+//creating control objects to change the smooth level of Polygonal Geometry.
+
+///////////////////////////////////////////////////////////////////////////////////////
+//Directions:
+//Select any number of polygonal objects with smooth nodes in their history.  
+//select an object to use as a control.
+//execute smoothOperator;
+//Hit the link button.
+
+
+//select the control object again.
+//hit the different numbers to change the smooth level of the objects up and down.
+
+/////////////////////////////////////////////////////////////////////////////////////
+
+
+
+////////////////////////////
+global proc smoothOperator()
+////////////////////////////
+{
+	string $winName = "smoothOperator";
+
+	if (`window -exists $winName`)
+	{
+		deleteUI $winName;
+		//windowPref -r $winName;
+	}
+
+	window -w 250 -h 86 -t "Smooth Operator" $winName;
+	string $smoothForm = `formLayout`;
+
+	string $smoothChoice = `radioButtonGrp -numberOfRadioButtons 3
+		-cw4 90 50 50 50
+		-cat 1 left 0
+		-label "Smooth Level" 
+		-labelArray3 "0" "1" "2"
+		-onCommand1 "changeSmooth 0"
+		-onCommand2 "changeSmooth 1"
+		-onCommand3 "changeSmooth 2"
+		-ann "Select controler then choose smooth level."`;
+	    
+
+	string $linkButton = `button -w 90 -h 20 -l "LINK" 
+			-c "linkSmoothGeo"
+			-ann "Select geometry first and control node last"`;
+
+	string $refreshButton = `button -w 50 -h 20 -l "Refresh" 
+			-c "smoothOperator"`;
+
+	formLayout -e
+		-attachForm $smoothChoice "top" 5
+		-attachForm $smoothChoice "left" 5
+
+		-attachControl $linkButton "top" 10 $smoothChoice
+		-attachControl $linkButton "right" 2 $refreshButton
+
+		-attachControl $refreshButton "top" 10 $smoothChoice
+		-attachForm $refreshButton "right" 5
+
+		$smoothForm;
+
+	showWindow $winName;
+}
+
+
+///////////////////////////
+global proc linkSmoothGeo()
+///////////////////////////
+{
+	//list selected
+	string $sel[] =`ls -sl`;
+
+	//check for pre-existing attribute
+	if (!`attributeExists "smoothGeo" ($sel[size($sel)- 1])`)
+		{
+		//add multi attribute to hold all the smoothed geometry names
+		addAttr -longName "smoothGeo" -at "message" -multi -indexMatters 0 ($sel[size($sel)- 1]);
+		}
+ 
+
+
+	//loop through selected and add to attribute on last selected
+	for ($x=0;$x<(size($sel)-1);$x++)
+		{
+		//get a list of connections out of the message attribute
+		string $connections[] = `listConnections -d 1 -p 1 ($sel[$x] + ".message")`;
+
+		//loop through and test if they are connected to a smoothGeo attribute
+		for ($currentConnection in $connections)
+			{
+			if (`gmatch $currentConnection "*smoothGeo*"`)
+				{
+				//if so, delete the connection
+				delete -icn $currentConnection;
+				}	
+			}
+			
+		//connect message to "smoothGeo" attribute
+		connectAttr -force -nextAvailable ($sel[$x] + ".message") (($sel[size($sel)- 1]) + ".smoothGeo");
+		}
+
+
+
+}
+		
+
+/////////////////////////////////////////
+global proc changeSmooth(int $smoothLevel)
+/////////////////////////////////////////
+{
+	
+
+	//list selected
+	string $sel[] =`ls -sl`;
+
+	//print error if more than one object is selected
+	if ((`size $sel`) != 1)
+	{
+	error "Select only 1 control node before setting smooth level.";
+	}
+
+	//print error if node does not have the right connections
+	if (!`attributeExists "smoothGeo" $sel[0]`)
+	{
+	error "Select a control node before setting smooth level.";
+	}
+
+	//get the list of connected geometry
+	string $connGeo[] =`listConnections ($sel[0] + ".smoothGeo")`;
+
+	//loop through selection
+	for ($x=0; $x < size($connGeo); $x++)
+	{
+		select -r $connGeo[$x];
+
+		pickWalk -d down;
+		string $selShape[] = `ls -sl`;
+
+		//list all history instead of just inMesh connection
+		string $allHistory[] = `listHistory`;
+		
+		//loop through history searching for smooth node
+		for ($y=0; $y < size($allHistory); $y++)
+			{
+
+			string $historyType = `nodeType $allHistory[$y]`;
+
+			//if the connection is type polySmoothFace then connect it to smooth attribute
+			if (`gmatch $historyType "polySmoothFace"`)
+				{
+				setAttr ($allHistory[$y] + ".divisions") $smoothLevel;
+				}
+			}
+	}
+	//return selection
+	select -r $sel[0];
+}

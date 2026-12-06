@@ -1,0 +1,92 @@
+/* css classes for the scripts page below... */
+
+.cntrLnk{
+	position: relative;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+body{
+	padding: 5%;
+}
+
+
+
+#codePen{
+	position: absolute;
+	left: 50%;
+	top: 15%;
+	width: 30%;
+	height: 30px;
+	border-radius: 10px;
+	transform: translate(-50%, 0%);
+	background-color: rgba(230, 230, 230, 0.5);
+	border: 1px solid black;
+	color: white !important;
+	text-align: center;
+	background: rgba(0, 0, 0, 0.5); /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.5), rgba(100, 100, 100, 0.75)); /* Standard syntax */
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
+	
+}
+
+.scriptTable {
+	position: absolute;
+	left: 50%;
+	top: 20%;
+	transform: translate(-50%, 0%);
+	background-color: black;
+	width: 75%;
+	height: auto;
+	border: 1px solid black;
+	border-spacing: 10px;
+	z-index: -1000;
+	margin-bottom: 10%;
+}
+
+.scriptTd{
+	display: inline-block;
+	height: 100px;
+	width: 25%;
+	float: left;
+	vertical-align: middle;
+	background-color: #666666;
+	text-align: center;
+	padding: 10px;
+	margin: 0px;
+	background-color: grey;
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
+	vertical-align: middle;
+}
+
+.scriptDesc{
+	display: inline-block;
+	height: 100px;
+	width: 68%;
+	float: right;
+	vertical-align: middle;
+	background-color: #666666;
+	text-align: center;
+	padding: 10px;
+	margin: 0px;
+	border: 1px solid black;
+	background-color: grey;
+	border-top: 1px solid white;
+	border-left: 1px solid grey;
+	border-bottom: 1px solid darkgrey;
+	border-bottom: 1px solid black;
+	box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.85);
+	vertical-align: middle;
+}

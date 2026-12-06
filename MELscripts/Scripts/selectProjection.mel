@@ -1,0 +1,21 @@
+//This script was written by ted Forgrave.  
+//ted@megoodanimator.com
+
+
+///////////////////////////////
+global proc selectProjection()
+///////////////////////////////
+{
+string $sel[] = `ls -sl`;
+SelectToggleMode;
+string $obj[] = `ls -sl`;
+
+string $shaderGroupName[] = `listSets -type 1 -o $sel[0]`;
+
+string $shaderName[] = `listConnections -d 0 -s 1 ($shaderGroupName[0] + ".surfaceShader")`;
+
+select $obj;
+
+select -addFirst `getAttr ($shaderName[0] + ".projectionName")`;
+
+}

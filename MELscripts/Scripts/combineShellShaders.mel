@@ -1,0 +1,75 @@
+//This script was written by Ben Bathen.
+//www.benbathen.com
+
+//This script copy's the shader from the first face selected to the shell of the next faces selected.
+//It is intended to be used with autocolor and autoShellAssign to speed up the texturing process.
+
+//select the face with the shader you want first then select one face on each additional shell you want the shader on.
+
+
+global proc combineShellShaders()
+{
+
+//put the selected faces into a string
+string $faces[] = `orderedComponents`;
+
+//find the shader group on the first face in the string
+string $shaderGroup[] = `listSets -type 1 -o $faces[0]`;
+
+
+//select the first face
+select $faces;
+
+//convert the selection to UVs
+PolySelectConvert 4;
+
+//select the shell that contains the selected UVs
+polySelectBorderShell 0;
+
+//convert the selected shell back to faces
+PolySelectConvert 1;
+
+//assign the shader on the first face to the entire shell
+sets -e  -forceElement $shaderGroup[0];
+
+//select the faces you had selected originally so nobody can tell what happened.
+select $faces;
+
+//delete unused nodes.
+hyperShadePanelMenuCommand("hyperShadePanel1", "deleteUnusedNodes");
+
+//print a comment so you can tell if the script was successful.
+print "shader was successfully copied";
+
+}
+
+
+
+global proc string[] orderedComponents() 
+{ 
+
+	string $selectionAll[] = `ls -sl`; 
+	string $selection[]; 
+	string $realSelection[]; 
+	string $buffer[]; 
+	string $lastCommand = `undoInfo -q -un`; 
+	int $counter = 0; 
+
+	while (`match "select" $lastCommand` != "") 
+	{ 
+	$lastCommand = `undoInfo -q -un`; 
+		if (`match "select" $lastCommand` != "") 
+		{ 
+		tokenize $lastCommand " " $buffer; 
+		$selection [$counter] = $buffer[2]; 
+		$counter++; 
+		undo; 
+		} 
+	} 
+	select $selectionAll; 
+
+	for ($i = 0; $i < (`size $selection`); $i++) 
+	$realSelection [$i] = $selection[(`size $selection` - $i)-1]; 
+
+	return $realSelection; 
+} 

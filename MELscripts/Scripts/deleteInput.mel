@@ -1,0 +1,29 @@
+//This script was written by Ted Forgrave.
+//ted@megoodanimator.com
+
+//Procedure Name: deleteInput
+//
+//This procedure deletes an input node.
+//
+//To use:
+//		1. Select an object.
+//		2. Select input name in channel box.
+//		3. Type "deleteInput" in script editor or at command line.
+//
+//
+//
+
+global proc deleteInput() 
+{ 
+
+string $sel[] = `channelBox -q -hol mainChannelBox`; 
+
+for ($x = 0; $x < size($sel); $x++)
+	{
+	//if ((`nodeType $sel[$x]`) == "polySmoothFace")
+		//{
+		delete $sel[$x]; 
+		//}
+	}
+
+}

@@ -1,0 +1,24 @@
+<html>
+	<head>
+	</head>
+	<body>
+		<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+		<script>
+			$(document).ready(function(){	
+				var navList = document.createElement("ul");
+				document.body.appendChild(navList);
+			
+				$.ajax({
+					type: "GET",
+					url: "filelist.xml",
+					dataType: "xml",
+					success: function(xml) {
+						$(xml).find('image').each(function(){
+								navList.innerHTML += "<li ><img src='"+ $(this).text()+"'</img></li>";
+						});
+					}
+				});
+			});
+		</script>
+	</body>
+</html>

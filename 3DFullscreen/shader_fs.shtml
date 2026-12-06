@@ -1,0 +1,47 @@
+<html>
+
+	<head>
+		<title>My first three.js app</title>
+		<link rel="stylesheet" type="text/css" href="css/3d.css">
+	</head>
+
+	<body>
+		<script src="js/three.min.js"></script>
+		
+		<script id="vertexShader" type="x-shader/x-vertex">
+			uniform vec3 camPos;
+			varying float facingRatio;
+			varying vec2 vUv;
+			varying vec3 facingVector;
+			uniform sampler2D texture;
+			uniform float offset;
+
+			void main()
+			{
+				vUv = uv;
+				facingVector = normalize(position - camPos);
+				vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
+				facingRatio = 1.0 - dot(vec3(facingVector), vec3(0.0, 0.0, 1.0));
+				gl_Position = projectionMatrix * mvPosition;
+			}
+
+		</script>
+		
+		<script id="fragmentShader" type="x-shader/x-fragment">
+			uniform vec3 camPos;
+			uniform float offset;
+			varying vec2 vUv;
+			varying float facingRatio;
+			uniform sampler2D texture;
+
+			void main( void ) {
+				float uvx = vUv.x + offset;
+				vec4 tex = texture2D(texture, vec2(uvx, vUv.y) * 4.0);
+				gl_FragColor = vec4 (facingRatio, facingRatio, facingRatio, tex.r * facingRatio);
+			}
+		</script >
+
+		<script src="js/customShader.js"></script>
+	</body>
+
+</html>

@@ -1,0 +1,38 @@
+( function( $ ) {
+$( document ).ready(function() {
+    var activeElement = $('#dropdown_menu>ul>li:first');
+
+    $('#dropdown_menu>ul>li').each(function() {
+        if ($(this).hasClass('active')) {
+            activeElement = $(this);
+        }
+    });
+
+
+
+	var element, leftPos, indicator = $('#dropdown_menu');
+	
+	$("#dropdown_menu>ul>li").hover(function() {
+        element = $(this);
+        var w = element.width();
+        if ($(this).hasClass('has-sub'))
+        {
+        	leftPos = element.position().left + w/2 - 12;
+        }
+        else {
+        	leftPos = element.position().left + w/2 - 6;
+        }
+    });
+    
+
+	$('#dropdown_menu>ul').prepend('<li id="menu-button"><a>Menu</a></li>');
+	$( "#menu-button" ).click(function(){
+    		if ($(this).parent().hasClass('open')) {
+    			$(this).parent().removeClass('open');
+    		}
+    		else {
+    			$(this).parent().addClass('open');
+    		}
+    	});
+});
+} )( jQuery );
