@@ -97,6 +97,26 @@
 			if (event.key === 'ArrowRight') showIndex(currentIndex + 1);
 		});
 
+		// Touch swipe support on gallery stage
+		var stageFrame = stageImg.parentElement;
+		var swipeStartX = null;
+		if (stageFrame) {
+			stageFrame.addEventListener('touchstart', function (event) {
+				if (event.touches && event.touches.length === 1) {
+					swipeStartX = event.touches[0].clientX;
+				}
+			}, { passive: true });
+
+			stageFrame.addEventListener('touchend', function (event) {
+				if (swipeStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+				var dx = event.changedTouches[0].clientX - swipeStartX;
+				swipeStartX = null;
+				if (Math.abs(dx) > 40) {
+					showIndex(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+				}
+			}, { passive: true });
+		}
+
 		showIndex(0);
 	}
 

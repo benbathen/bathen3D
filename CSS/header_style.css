@@ -297,7 +297,10 @@
 #navbar .site-mobile-drawer {
 	border-top: 1px solid rgba(255, 255, 255, 0.08);
 	background: rgba(13, 15, 18, 0.98);
-	padding: 12px 20px 18px;
+	padding: 12px max(20px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+	max-height: calc(100dvh - 60px);
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
 }
 
 #navbar .site-mobile-drawer[hidden] {
@@ -313,11 +316,13 @@
 #navbar .site-mobile-nav a,
 #navbar .site-mobile-nav a:link,
 #navbar .site-mobile-nav a:visited {
-	display: block;
+	display: flex;
+	align-items: center;
+	min-height: 44px;
 	padding: 10px 12px;
 	border-radius: 8px;
 	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-	font-size: 14px;
+	font-size: 14.5px;
 	font-weight: 500;
 	color: #d1d5db;
 	text-decoration: none;
@@ -332,9 +337,19 @@
 	font-weight: 500;
 }
 
+@media (max-width: 1060px) {
+	#navbar .site-header-inner {
+		gap: 20px;
+	}
+
+	#navbar .site-nav {
+		gap: 18px;
+	}
+}
+
 @media (max-width: 960px) {
 	#navbar .site-header-inner {
-		padding: 0 20px;
+		padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
 		gap: 16px;
 	}
 
@@ -344,23 +359,51 @@
 
 	#navbar .site-mobile-toggle {
 		display: inline-flex;
+		width: 44px;
+		height: 44px;
 	}
 }
 
 @media (max-width: 480px) {
+	#navbar .site-header-inner {
+		padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+		gap: 10px;
+	}
+
 	#navbar a.site-brand,
 	#navbar a.site-brand:link,
 	#navbar a.site-brand:visited {
 		font-size: 11.5px;
-		letter-spacing: 0.11em;
+		letter-spacing: 0.1em;
 	}
 
 	#navbar a.site-cta,
 	#navbar a.site-cta:link,
 	#navbar a.site-cta:visited {
-		height: 34px;
-		padding: 0 12px;
+		height: 36px;
+		padding: 0 11px;
 		font-size: 12px;
+	}
+}
+
+@media (max-width: 360px) {
+	#navbar .site-header-inner {
+		padding: 0 12px;
+		gap: 8px;
+	}
+
+	#navbar a.site-brand,
+	#navbar a.site-brand:link,
+	#navbar a.site-brand:visited {
+		font-size: 10.5px;
+		letter-spacing: 0.08em;
+	}
+
+	#navbar a.site-cta,
+	#navbar a.site-cta:link,
+	#navbar a.site-cta:visited {
+		padding: 0 9px;
+		font-size: 11.5px;
 	}
 }
 

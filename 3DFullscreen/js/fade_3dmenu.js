@@ -138,6 +138,14 @@
 		var helpLegend = document.getElementById("hud-controls-legend");
 		if (helpToggle && helpLegend && !helpToggle.dataset.bound) {
 			helpToggle.dataset.bound = "true";
+			if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+				var keys = helpLegend.querySelectorAll(".hud-control-key");
+				if (keys.length >= 3) {
+					keys[0].textContent = "1-finger";
+					keys[1].textContent = "Pinch";
+					keys[2].textContent = "2-finger";
+				}
+			}
 			if (window.innerWidth <= 720) {
 				helpToggle.setAttribute("aria-expanded", "false");
 				helpLegend.classList.add("is-collapsed");
@@ -147,6 +155,28 @@
 				helpToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
 				helpLegend.classList.toggle("is-collapsed", expanded);
 			});
+		}
+
+		// On compact screens, tapping the 3D canvas dismisses open HUD popovers
+		if (!document.documentElement.dataset.hudOutsideBound) {
+			document.documentElement.dataset.hudOutsideBound = "true";
+			document.addEventListener("pointerdown", function (event) {
+				if (window.innerWidth > 768) return;
+				var brandCluster = document.querySelector('[id="3d_ui"] .hud-brand-cluster');
+				if (navToggle && navPanel && !navPanel.classList.contains("is-collapsed")) {
+					if (!brandCluster || !brandCluster.contains(event.target)) {
+						navToggle.setAttribute("aria-expanded", "false");
+						navPanel.classList.add("is-collapsed");
+					}
+				}
+				var controlsCluster = document.getElementById("hud-controls-cluster");
+				if (helpToggle && helpLegend && !helpLegend.classList.contains("is-collapsed")) {
+					if (!controlsCluster || !controlsCluster.contains(event.target)) {
+						helpToggle.setAttribute("aria-expanded", "false");
+						helpLegend.classList.add("is-collapsed");
+					}
+				}
+			}, { passive: true });
 		}
 
 		revealCanvas();

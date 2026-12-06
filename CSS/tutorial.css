@@ -318,6 +318,7 @@ body {
 	border-radius: 5px;
 	background: var(--code-bg);
 	color: #f0c693;
+	overflow-wrap: anywhere;
 }
 
 .tut-article kbd {
@@ -614,5 +615,26 @@ body {
 	.pros-cons-grid {
 		grid-template-columns: 1fr;
 		gap: 28px;
+	}
+}
+
+@media (max-width: 480px) {
+	.tut-page {
+		padding: 26px 14px 60px;
+	}
+
+	.callout-box {
+		padding: 16px 16px;
+	}
+
+	.plate-light,
+	.figure-frame,
+	.tut-figure--compact .figure-frame {
+		padding: 10px;
+	}
+
+	.tut-section {
+		padding-bottom: 40px;
+		margin-bottom: 40px;
 	}
 }

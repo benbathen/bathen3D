@@ -468,6 +468,7 @@ body {
 	.resume-hero {
 		grid-template-columns: 1fr;
 		gap: 32px;
+		padding-bottom: 40px;
 	}
 
 	.resume-portrait {
@@ -478,6 +479,41 @@ body {
 	.education-grid {
 		grid-template-columns: 1fr;
 		gap: 32px;
+	}
+}
+
+@media (max-width: 480px) {
+	.resume-page {
+		padding: 28px 16px 64px;
+	}
+
+	.resume-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.btn-primary,
+	.btn-secondary {
+		width: 100%;
+	}
+
+	.resume-portrait {
+		max-width: 240px;
+		margin: 0 auto;
+	}
+
+	.resume-section {
+		padding: 36px 0;
+	}
+
+	.experience-item {
+		padding: 22px 0;
+	}
+}
+
+@media (max-width: 380px) {
+	.software-list {
+		grid-template-columns: 1fr;
 	}
 }
 

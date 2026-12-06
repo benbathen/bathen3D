@@ -282,8 +282,9 @@ body {
 
 .footer-links {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
+	gap: 10px 12px;
 }
 
 .footer-links a,
@@ -397,10 +398,49 @@ body {
 		gap: 24px;
 		padding: 36px 0;
 	}
+
+	.project-media--triptych {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 600px) {
+	.webdev-page {
+		padding: 28px 16px 60px;
+	}
+
 	.project-media--triptych {
 		grid-template-columns: 1fr;
+	}
+
+	.project-media--compact {
+		max-width: min(260px, 100%);
+	}
+
+	.project-link,
+	.project-link:link,
+	.project-link:visited {
+		min-height: 40px;
+	}
+
+	.lightbox-overlay {
+		padding: 12px;
+	}
+
+	.lightbox-dialog {
+		max-width: 96vw;
+		max-height: 92dvh;
+		padding: 10px;
+	}
+
+	.lightbox-close {
+		width: 44px;
+		height: 44px;
+		top: 8px;
+		right: 8px;
+	}
+
+	.lightbox-img {
+		max-height: calc(92dvh - 72px);
 	}
 }

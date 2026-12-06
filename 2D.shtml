@@ -1,53 +1,213 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>Ben Bathen's ONLINE Portfolio</title>
-		<meta charset="UTF-8">
-		<meta NAME="keywords" CONTENT="WebGL, 3D animation, 3D modeling, Maya, maya, 3ds max, MEL, technical artist, 3D artist, computer, animation, ben bathen">
-		<meta name="description" CONTENT="technical artist in the video game industry with experience in maya and 3ds max, creating artwork and writing custom tools in MEL Maxscript and Python">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-		<link REL=StyleSheet HREF="CSS/style.css" type="text/css" MEDIA=screen>
-		<link rel="stylesheet" href="../CSS/header_style.css">
-		<script src="https://code.jquery.com/jquery-latest.min.js" type="text/javascript" crossorigin="anonymous"></script>
-		<script src="../js/dropdown_script.js"></script>
-		<script type="text/javascript" src="js/fadeslideshow.js"></script>
-		<script type="text/javascript">
-			var mygallery = new fadeSlideShow({
-				wrapperid: "fadeshow1", //ID of blank DIV on page to house Slideshow
-				dimensions: [640, 640], //width/height of gallery in pixels. Should reflect dimensions of largest image
-				imagearray: [
-					["images/IndexImages/IndexHead.jpg", "", "", "A high res model for use with normal maps"],
-					["images/IndexImages/demon.jpg", "", "", "A low Polygon character 3500 triangles 2 X 512 maps"],
-					["images/IndexImages/dining_room.jpg", "", "", "A high res environment render with Mental Ray"],
-					["images/IndexImages/femalehead.jpg", "", "", "a high res model for generating normal maps"],
-					["images/IndexImages/IguanaMan.jpg", "", "", "A high res pre rendered character model"],
-					["images/IndexImages/palace.jpg", "", "", "A high res pre rendered environment"],
-					["images/IndexImages/SpaceShip.jpg", "", "", "A low poly vehicle for use in a real time game engine"],
-					["images/IndexImages/pantheon.jpg", "", "", "A low poly environment for use in a game engine"],
-					["images/IndexImages/AOR.jpg", "", "", "A high res model for a children's animated CD rom"],
-					["images/IndexImages/environment_render.jpg", "", "", "A real time low poly environment for PS2"]
-				],
-				displaymode: {
-					type: 'auto',
-					pause: 2000,
-					cycles: 0,
-					wraparound: false
-				},
-				persist: true, //remember last viewed slide and recall within same session?
-				randomize: true,
-				fadeduration: 2000, //transition duration (milliseconds)
-				descreveal: "peekaboo",
-				togglerid: ""
-			})
-		</script>
-	</head>
-	<body>
+<html lang="en">
 
-		<!--#include virtual="/includes/header.html" -->
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ben Bathen — 2D Artwork Slideshow</title>
+	<meta name="keywords" content="WebGL, 3D animation, 3D modeling, Maya, 3ds max, MEL, technical artist, 3D artist, animation, ben bathen">
+	<meta name="description" content="Responsive 2D artwork slideshow showcasing character models, architectural environments, and real-time game assets by Ben Bathen.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/CSS/header_style.css" type="text/css">
+	<link rel="stylesheet" href="/CSS/pages.css" type="text/css">
+	<script src="/js/dropdown_script.js" defer></script>
+</head>
 
-		<div id="fadeshow1"></div>
-		<!--#include virtual="/includes/footer.html" -->
-	</body>
+<body>
+	<!--#include virtual="/includes/header.html" -->
+
+	<main class="page-shell">
+		<header class="page-hero">
+			<p class="editorial-kicker">2D Showcase &middot; 10 Selected Works</p>
+			<h1 class="page-title">2D Artwork Slideshow</h1>
+			<p class="page-lead">
+				Highlighted pre-rendered character models, Mental Ray environments, and real-time game assets. Use the controls, keyboard arrow keys, or swipe on touchscreens to step through the collection.
+			</p>
+		</header>
+
+		<section class="slideshow-layout" aria-label="2D artwork slideshow">
+			<div class="slideshow-stage">
+				<div class="slideshow-viewport" id="slideshow-viewport">
+					<img class="slideshow-img is-visible" src="/images/IndexImages/IndexHead.jpg" alt="A high res model for use with normal maps" width="640" height="640" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/demon.jpg" alt="A low Polygon character 3500 triangles 2 X 512 maps" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/dining_room.jpg" alt="A high res environment render with Mental Ray" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/femalehead.jpg" alt="A high res model for generating normal maps" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/IguanaMan.jpg" alt="A high res pre rendered character model" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/palace.jpg" alt="A high res pre rendered environment" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/SpaceShip.jpg" alt="A low poly vehicle for use in a real time game engine" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/pantheon.jpg" alt="A low poly environment for use in a game engine" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/AOR.jpg" alt="A high res model for a children's animated CD rom" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+					<img class="slideshow-img" src="/images/IndexImages/environment_render.jpg" alt="A real time low poly environment for PS2" width="640" height="640" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+				</div>
+
+				<div class="slideshow-caption-bar">
+					<p class="slideshow-caption" id="slideshow-caption" aria-live="polite">A high res model for use with normal maps</p>
+					<span class="slideshow-counter" id="slideshow-counter">01 / 10</span>
+				</div>
+
+				<div class="slideshow-controls">
+					<button type="button" class="stage-nav-btn" id="slideshow-prev" aria-label="Previous slide">&larr; Previous</button>
+					<button type="button" class="stage-nav-btn" id="slideshow-toggle" aria-pressed="false">Pause</button>
+					<button type="button" class="stage-nav-btn" id="slideshow-next" aria-label="Next slide">Next &rarr;</button>
+				</div>
+			</div>
+
+			<aside class="slideshow-sidebar" aria-label="Jump to slide">
+				<h2 class="thumbs-heading">Jump to Artwork</h2>
+				<div class="gallery-thumb-grid" id="slideshow-thumbs">
+					<button type="button" class="gallery-thumb-btn is-active" data-slide-index="0" aria-label="Slide 1: Realistic Head"><img src="/images/IndexImages/IndexHead.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="1" aria-label="Slide 2: Demon"><img src="/images/IndexImages/demon.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="2" aria-label="Slide 3: Dining Room"><img src="/images/IndexImages/dining_room.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="3" aria-label="Slide 4: Female Head"><img src="/images/IndexImages/femalehead.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="4" aria-label="Slide 5: Iguana Man"><img src="/images/IndexImages/IguanaMan.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="5" aria-label="Slide 6: Palace"><img src="/images/IndexImages/palace.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="6" aria-label="Slide 7: Spaceship"><img src="/images/IndexImages/SpaceShip.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="7" aria-label="Slide 8: Pantheon"><img src="/images/IndexImages/pantheon.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="8" aria-label="Slide 9: AOR Character"><img src="/images/IndexImages/AOR.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+					<button type="button" class="gallery-thumb-btn" data-slide-index="9" aria-label="Slide 10: PS2 Environment"><img src="/images/IndexImages/environment_render.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
+				</div>
+			</aside>
+		</section>
+
+		<footer class="page-footer">
+			<p class="footer-note">Ben Bathen &middot; 3D Technical Art &amp; WebGL Engineering</p>
+			<div class="footer-links">
+				<a href="/3DFullscreen/demon_fs.shtml">Interactive 3D Showcase</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/galleryPages/stills.shtml">3D Stills</a>
+				<span class="meta-sep" aria-hidden="true">/</span>
+				<a href="/resume.shtml">Resume</a>
+			</div>
+		</footer>
+	</main>
+
+	<script>
+		(function () {
+			'use strict';
+
+			var slides = Array.prototype.slice.call(document.querySelectorAll('#slideshow-viewport .slideshow-img'));
+			var thumbs = Array.prototype.slice.call(document.querySelectorAll('#slideshow-thumbs .gallery-thumb-btn'));
+			var captionEl = document.getElementById('slideshow-caption');
+			var counterEl = document.getElementById('slideshow-counter');
+			var prevBtn = document.getElementById('slideshow-prev');
+			var nextBtn = document.getElementById('slideshow-next');
+			var toggleBtn = document.getElementById('slideshow-toggle');
+			var viewport = document.getElementById('slideshow-viewport');
+
+			if (!slides.length) return;
+
+			var current = 0;
+			var playing = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+			var timerId = null;
+
+			function pad(n) {
+				return n < 10 ? '0' + n : String(n);
+			}
+
+			function showSlide(index) {
+				var total = slides.length;
+				current = ((index % total) + total) % total;
+				for (var i = 0; i < total; i++) {
+					slides[i].classList.toggle('is-visible', i === current);
+					if (thumbs[i]) {
+						thumbs[i].classList.toggle('is-active', i === current);
+						thumbs[i].setAttribute('aria-current', i === current ? 'true' : 'false');
+					}
+				}
+				if (captionEl) captionEl.textContent = slides[current].alt || '';
+				if (counterEl) counterEl.textContent = pad(current + 1) + ' / ' + pad(total);
+			}
+
+			function scheduleNext() {
+				clearTimeout(timerId);
+				if (!playing || document.hidden) return;
+				timerId = setTimeout(function () {
+					showSlide(current + 1);
+					scheduleNext();
+				}, 3800);
+			}
+
+			function setPlaying(nextState) {
+				playing = nextState;
+				if (toggleBtn) {
+					toggleBtn.textContent = playing ? 'Pause' : 'Play';
+					toggleBtn.setAttribute('aria-pressed', String(!playing));
+				}
+				if (playing) scheduleNext();
+				else clearTimeout(timerId);
+			}
+
+			if (prevBtn) {
+				prevBtn.addEventListener('click', function () {
+					showSlide(current - 1);
+					scheduleNext();
+				});
+			}
+
+			if (nextBtn) {
+				nextBtn.addEventListener('click', function () {
+					showSlide(current + 1);
+					scheduleNext();
+				});
+			}
+
+			if (toggleBtn) {
+				toggleBtn.addEventListener('click', function () {
+					setPlaying(!playing);
+				});
+			}
+
+			thumbs.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var idx = parseInt(btn.getAttribute('data-slide-index'), 10);
+					if (!isNaN(idx)) {
+						showSlide(idx);
+						scheduleNext();
+					}
+				});
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'ArrowLeft') {
+					showSlide(current - 1);
+					scheduleNext();
+				} else if (e.key === 'ArrowRight') {
+					showSlide(current + 1);
+					scheduleNext();
+				}
+			});
+
+			// Touch swipe support on mobile/tablet
+			var touchStartX = null;
+			if (viewport) {
+				viewport.addEventListener('touchstart', function (e) {
+					if (e.touches && e.touches.length === 1) {
+						touchStartX = e.touches[0].clientX;
+					}
+				}, { passive: true });
+
+				viewport.addEventListener('touchend', function (e) {
+					if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+					var dx = e.changedTouches[0].clientX - touchStartX;
+					touchStartX = null;
+					if (Math.abs(dx) > 40) {
+						showSlide(dx < 0 ? current + 1 : current - 1);
+						scheduleNext();
+					}
+				}, { passive: true });
+			}
+
+			document.addEventListener('visibilitychange', function () {
+				if (document.hidden) clearTimeout(timerId);
+				else if (playing) scheduleNext();
+			});
+
+			showSlide(0);
+			setPlaying(playing);
+		})();
+	</script>
+</body>
+
 </html>
